@@ -331,10 +331,11 @@ begin
       begin
          AddToInt(@pUObstacle^.TeamVision[player^.team],MinVisionTime);
 
-         g_local_randomI:=byte(g_tick+word(unum));
+         g_Random_SeedSave;
+         g_Random_SeedSet(g_tick+word(unum));
          if((pUObstacle^.x=x)and(pUObstacle^.y=y))then
          begin
-            case g_local_random(4) of
+            case g_random(4) of
             0: unit_SetXY(pUnit,x-ud,y   ,mvxy_none,isfly);
             1: unit_SetXY(pUnit,x+ud,y   ,mvxy_none,isfly);
             2: unit_SetXY(pUnit,x   ,y-ud,mvxy_none,isfly);
@@ -342,10 +343,9 @@ begin
             end;
          end
          else
-         begin
-            unit_SetXY(pUnit,x+round(uds*(pUObstacle^.x-x)/t)+g_local_randomr(2),
-                             y+round(uds*(pUObstacle^.y-y)/t)+g_local_randomr(2),mvxy_none,isfly);
-         end;
+            unit_SetXY(pUnit,x+round(uds*(pUObstacle^.x-x)/t)+g_randomr(2),
+                             y+round(uds*(pUObstacle^.y-y)/t)+g_randomr(2),mvxy_none,isfly);
+         g_Random_SeedRestore;
 
          vstp+=round(uds/speed*UnitStepTicks);
 
@@ -384,18 +384,20 @@ begin
 
       udi:=round(uds);
 
-      g_local_randomI:=byte(g_tick+word(unum));
+      g_Random_SeedSave;
+      g_Random_SeedSet(g_tick+word(unum));
       if((pObstacle^.o_x=x)and(pObstacle^.o_y=y))then
       begin
-         case g_local_random(4) of
+         case g_random(4) of
          0: unit_SetXY(pu,x-udi,y   ,mvxy_none,false);
          1: unit_SetXY(pu,x+udi,y   ,mvxy_none,false);
          2: unit_SetXY(pu,x   ,y-udi,mvxy_none,false);
          3: unit_SetXY(pu,x   ,y+udi,mvxy_none,false);
          end;
       end
-      else unit_SetXY(pu,x+round(udi*(pObstacle^.o_x-x)/t)+g_local_randomr(2),
-                         y+round(udi*(pObstacle^.o_y-y)/t)+g_local_randomr(2),mvxy_none,false);
+      else unit_SetXY(pu,x+round(udi*(pObstacle^.o_x-x)/t)+g_randomr(2),
+                         y+round(udi*(pObstacle^.o_y-y)/t)+g_randomr(2),mvxy_none,false);
+      g_Random_SeedRestore;
 
       vstp+=round(uds/speed*UnitStepTicks);
 
@@ -1090,9 +1092,11 @@ begin
         pTransport^.buffs[ub_SpecPause]:=fr_fpsq;
         pTransport^.transportC-=uid^.uid_TransportSize;
         transportU:=0;
-        g_local_randomI:=byte(g_tick+word(unum));
-        x     :=pTransport^.x-g_local_randomr(pTransport^.uid^.uid_missileR1);
-        y     :=pTransport^.y-g_local_randomr(pTransport^.uid^.uid_missileR1);
+        g_Random_SeedSave;
+        g_Random_SeedSet(g_tick+word(unum));
+        x     :=pTransport^.x-g_randomr(pTransport^.uid^.uid_missileR1);
+        y     :=pTransport^.y-g_randomr(pTransport^.uid^.uid_missileR1);
+        g_Random_SeedRestore;
         uo_x  :=x;
         uo_y  :=y;
         uo_tar:=0;
@@ -1143,9 +1147,12 @@ begin
               if(cycle_order=g_cycle_regen)then
               begin
                  uo_id:=ua_amove;
-                 g_local_randomI:=byte(g_tick+word(unum));
-                 uo_x :=kp_x+g_local_randomr(kp_RCapture div 2);
-                 uo_y :=kp_y;
+                 g_Random_SeedSave;
+                 g_Random_SeedSet(g_tick+word(unum));
+                 tdm:=kp_RCapture div 2;
+                 uo_x :=kp_x+g_randomr(tdm);
+                 uo_y :=kp_y+g_randomr(tdm);
+                 g_Random_SeedRestore;
               end;
      end
      else
@@ -1389,9 +1396,11 @@ begin
                            if(not attackinmove)or(uo_bx<=0)then
                              if(x=pTarget^.x)and(y=pTarget^.y)then
                              begin
-                                g_local_randomI:=byte(g_tick+word(unum));
-                                move_x:=x-g_local_randomr(2);
-                                move_y:=y-g_local_randomr(2);
+                                g_Random_SeedSave;
+                                g_Random_SeedSet(g_tick+word(unum));
+                                move_x:=x-g_randomr(2);
+                                move_y:=y-g_randomr(2);
+                                g_Random_SeedRestore;
                              end
                              else
                              begin

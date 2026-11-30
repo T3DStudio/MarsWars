@@ -151,8 +151,12 @@ begin
    with menu_items[mi] do
      if(mi_state>as_off)then
      begin
-        MakeLogListForDraw(LocalPlayer,mi_charw,MaxPlayerLog,0,lmts_menu_chat);
-        menu_ChatSize:=ui_log_n;
+        menu_ChatSize:=0;
+        for i:=0 to MaxPlayerLog do
+          with g_PlayersGame[LocalPlayer] do
+            if(log_l[i].lm_type in lmts_menu_chat)then menu_ChatSize+=1;
+
+        if(menu_ChatSize=0)then exit;
 
         drawmenu_ScrollBar(tar,mi,menu_ChatScroll,menu_ChatListH,menu_ChatSize,true);
         MakeLogListForDraw(LocalPlayer,mi_charw,menu_ChatListH,menu_ChatScroll,lmts_menu_chat);
@@ -947,6 +951,7 @@ begin
    draw_sdlsurface(vid_screen,menu_Background_x,menu_Background_y,menu_BackgroundSC);
 
    if(vid_ShowFPS)then draw_text(vid_screen,vid_vw,2,'FPS: '+c2s(fr_FPSSecondC)+'('+c2s(fr_FPSSecondU)+')',ta_RU,255,c_white);
+   draw_text(vid_screen,vid_vw,vid_vh,str_version,ta_RB,255,c_white);
 
    draw_sdlsurface(vid_screen,mouse_x,mouse_y,spr_cursor);
    draw_UIMouseActHint;

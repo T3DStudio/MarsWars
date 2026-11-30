@@ -29,16 +29,16 @@ begin
         if(ow<0)then
         begin
            if(ox=x)
-           then uo_x:=ox+g_global_randomr(-ow)
-           else uo_x:=ox+(sign(ox-x)*g_global_random(-ow));
+           then uo_x:=ox+g_randomr(-ow)
+           else uo_x:=ox+(sign(ox-x)*g_random(-ow));
            if(oy=y)
-           then uo_x:=oy+g_global_randomr(-ow)
-           else uo_y:=oy+(sign(oy-y)*g_global_random(-ow));
+           then uo_x:=oy+g_randomr(-ow)
+           else uo_y:=oy+(sign(oy-y)*g_random(-ow));
         end
         else
         begin
-           uo_x:=ox-g_global_randomr(ow);
-           uo_y:=oy-g_global_randomr(ow);
+           uo_x:=ox-g_randomr(ow);
+           uo_y:=oy-g_randomr(ow);
         end;
       uo_tar:=0;
    end;
@@ -54,8 +54,8 @@ begin
       or(force)
       or(not isfly and (mapZone<>map_GetZone(uo_x,uo_y)))
       or(game_CheckRoyalBattlePoint(uo_x,uo_y,base_r1))
-      then ai_RunTo(pu,nil,g_global_random(map_Size1),
-                           g_global_random(map_Size1),NOTSET,0);
+      then ai_RunTo(pu,nil,g_random(map_Size1),
+                           g_random(map_Size1),NOTSET,0);
    end;
 end;
 
@@ -86,8 +86,8 @@ begin
          then ai_RunTo(pu,nil,aiu_alarm_x,aiu_alarm_y,aiu_alarm_d,0)
          else
            if(point_dist_rint(x,y,uo_x,uo_y)<idle_r)then
-             ai_RunTo(pu,nil,g_global_random(map_Size1),
-                             g_global_random(map_Size1),NOTSET,0);
+             ai_RunTo(pu,nil,g_random(map_Size1),
+                             g_random(map_Size1),NOTSET,0);
 end;
 
 procedure ai_RunFrom(pu,tu:PTUnit;tx,ty,td:integer);
@@ -393,11 +393,11 @@ begin
                             end;
 
                           if(cd<NOTSET)
-                          then ai_ability_TowerBlink2Dir(pCaster,cx,cy,cd,g_global_randomr(30))  //srange
+                          then ai_ability_TowerBlink2Dir(pCaster,cx,cy,cd,g_randomr(30))  //srange
                           else
                             if(srange<ai_BaseOwn_d)and(ai_BaseOwn_d<NOTSET)then
                               if(aiu_alarm_d=NOTSET)then
-                                ai_ability_TowerBlink2Dir(pCaster,ai_BaseOwn_u^.x,ai_BaseOwn_u^.y,min2i(cd,srange),g_global_randomr(30));
+                                ai_ability_TowerBlink2Dir(pCaster,ai_BaseOwn_u^.x,ai_BaseOwn_u^.y,min2i(cd,srange),g_randomr(30));
                        end;
      UID_HTeleport   : if(ai_enemy_battle_d<base_r1h)and(ai_HTeleportRecall_u<>nil)then
                          if(ai_HTeleportRecall_u^.aiu_alarm_d>base_r2)then
@@ -525,7 +525,7 @@ begin
                       end;
 
                       if(aiu_alarm_d=NOTSET)then
-                        ai_UnitAbility(pCaster,uab_UACScan,0,g_global_random(map_Size1),g_global_random(map_Size1));
+                        ai_UnitAbility(pCaster,uab_UACScan,0,g_random(map_Size1),g_random(map_Size1));
                    end;
      end;
 end;
@@ -584,16 +584,18 @@ begin
                        end;
                 end;
    end;
-
-   with pBuilder^ do
-     if(not ai_KotH)
-     or(ai_keypoint_d>keyPoint_KotHR)then
-       if (ai_enemy_d<base_r2)
-       and(hits<uid^.uid_MaxHitsh)then
-       begin
-          moveEventType:=met_hits;
-          exit;
-       end;
+   {$IFDEF _FULLGAME}
+   if(g_type=gt_scirmish)then
+   {$ENDIF}
+     with pBuilder^ do
+       if(not ai_KotH)
+       or(ai_keypoint_d>keyPoint_KotHR)then
+         if (ai_enemy_d<base_r2)
+         and(hits<uid^.uid_MaxHitsh)then
+         begin
+            moveEventType:=met_hits;
+            exit;
+         end;
 
    with pBuilder^ do
      if(not pBuilder^.isfly)then
@@ -638,20 +640,18 @@ begin
        end
        else
        begin
-          uo_x:=lx-g_global_randomr(lr);
-          uo_y:=ly-g_global_randomr(lr);
+          uo_x:=lx-g_randomr(lr);
+          uo_y:=ly-g_randomr(lr);
           math_push_out(uo_x,uo_y,uid_r,unum,@uo_x,@uo_y,true,playeri );
        end;
 end;
 begin
-   if((pBuilder^.player^.aip_flags and aif_base_BuilderMove )>0)
-   then alarmType:=moveEventType
-   else exit;
    {if(pBuilder^.isselected)then
    begin
       writeln('alarmType ',alarmType,' ',ai_choosen,' ',u_royal_d,' ',base_r1h,' ',(u_royal_d<base_r1h));
       //writeln('ai_choosen ',ai_choosen,' (map_scenario=mc_koth)=',(map_scenario=mc_koth),' ai_keypoint_d=',ai_keypoint_d);
    end;}
+   alarmType:=moveEventType;
    with pBuilder^ do
    with uid^    do
    with player^ do
@@ -659,22 +659,22 @@ begin
      UID_HKeep,
      UID_HAKeep         : case alarmType of
                           met_koth  : with ai_keypoint_kp^ do
-                                        ai_ability_KeepShift(pBuilder,kp_x+g_global_randomr(keyPoint_KotHRW),
-                                                                      kp_y+g_global_randomr(keyPoint_KotHRW));
+                                        ai_ability_KeepShift(pBuilder,kp_x+g_randomr(keyPoint_KotHRW),
+                                                                      kp_y+g_randomr(keyPoint_KotHRW));
                           met_royale: begin
                                          lx:=RoyalCR;
                                          if(lx<u_royal_cd)then
-                                           ai_ability_KeepShift(pBuilder,g_royal_Rx+g_global_randomr(lx),
-                                                                         g_royal_Ry+g_global_randomr(lx));
+                                           ai_ability_KeepShift(pBuilder,g_royal_Rx+g_randomr(lx),
+                                                                         g_royal_Ry+g_randomr(lx));
                                       end;
                           met_hits  : begin
-                                         lx:=g_global_random(map_size1);
-                                         ly:=g_global_random(map_size1);
+                                         lx:=g_random(map_size1);
+                                         ly:=g_random(map_size1);
                                          if(ai_BaseAlly_d<NOTSET)then
                                            if(ai_BaseAlly_u^.aiu_alarm_d>base_r2)then
                                            begin
-                                              lx:=ai_BaseAlly_u^.x+g_global_randomr(base_r2);
-                                              ly:=ai_BaseAlly_u^.y+g_global_randomr(base_r2);
+                                              lx:=ai_BaseAlly_u^.x+g_randomr(base_r2);
+                                              ly:=ai_BaseAlly_u^.y+g_randomr(base_r2);
                                            end;
                                          if (not ai_alarm_CheckPoint(pBuilder,lx,ly,base_r2))
                                          and(not game_CheckRoyalBattlePoint(lx,ly,base_r2))then
@@ -682,8 +682,8 @@ begin
                                       end;
                           met_build : begin
                                          if(aiu_alarm_d<base_r4)
-                                         then ldir:=point_dir(aiu_alarm_x,aiu_alarm_y,x,y)-g_global_randomr(45)
-                                         else ldir:=g_global_random(360);
+                                         then ldir:=point_dir(aiu_alarm_x,aiu_alarm_y,x,y)-g_randomr(45)
+                                         else ldir:=g_random(360);
                                          ai_ability_KeepShift(pBuilder,
                                             x+trunc((srange+uid_r)*cos(ldir*degtorad)),
                                             y-trunc((srange+uid_r)*sin(ldir*degtorad)));
@@ -828,7 +828,8 @@ begin
 
       if(aip_pause_detection>=0)and(aip_timer_detection=0)then
         if((aip_flags and aif_ability_detection)>0)then ai_AbilitiesDetection(pu);
-      if(uid_isbuilder)then                             ai_AbilitiesBuilderMove(pu);
+      if(uid_isbuilder)then
+        if((aip_flags and aif_base_BuilderMove )>0)then ai_AbilitiesBuilderMove(pu);
       if((aip_flags and aif_ability_other      )>0)then ai_AbilitiesOther(pu);
    end;
 end;
@@ -847,8 +848,9 @@ end;
 //
 
 procedure ai_Local_Code(pu:PTUnit);
-var i:integer;
-    l:longint;
+var
+i:integer;
+l:longint;
 begin
    with pu^     do
    with uid^    do
@@ -863,6 +865,8 @@ begin
       // correct alarm in position
       i:=max2i(200,srange);
       if(ai_enemy_d>=srange)then ai_Alarm_SetForTeam(team,x,y,0,i,false,0);// erase alarm point here
+
+      // set current alarm
       if(ai_enemy_d<NOTSET)then
       begin
          with ai_enemy_u^ do
@@ -882,9 +886,13 @@ begin
             or(aia_zone=mapZone)
             or(uid_isbarrack)
             or(uid_ability_isradar)
-            or((uid_race=r_hell)and(uid_isbuilding)and(uid_CanAttack)and((map_template=mapt_canyon)or(map_template=mapt_temple)))then
-              ai_Local_SetCurrentAlarm(pu,nil,aia_x,aia_y,point_dist_int(aia_x,aia_y,x,y),aia_zone);
+            or( (uid_race=r_hell)and
+                (uid_isbuilding )and
+                (uid_CanAttack  )and
+                ((map_template=mapt_canyon)or(map_template=mapt_temple)) )then
+               ai_Local_SetCurrentAlarm(pu,nil,aia_x,aia_y,point_dist_int(aia_x,aia_y,x,y),aia_zone);
 
+      // alarm counters
       case(aiu_alarm_d<base_r2)of
       true : if(aiu_alarm_timer<0)
              then aiu_alarm_timer:=0
@@ -963,11 +971,14 @@ begin
       uo_bx:=-1;
       uo_by:=-1;
 
+      {$IFDEF _FULLGAME}
+      if(g_type=gt_campaing)then
+        g_Random_SeedSet(g_tick+word(unum));
+      {$ENDIF}
+
       if(uid_isbuilding)
       then ai_Global_Buildings(pu)
       else ai_Global_Units    (pu);
-
-      //if(isselected)then writeln((ai_need_heye_u<>nil),' ',(ai_enemy_inv_u<>nil),' ',ai_need_detect);
    end;
 end;
 

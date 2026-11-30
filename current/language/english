@@ -591,11 +591,11 @@ str_name[UID_SSergant]          = 'SuperShotguner'
 str_dscr[UID_SSergant]          = ''
 str_name[UID_Commando]          = 'Commando'
 str_dscr[UID_Commando]          = ''
-str_name[UID_Antiaircrafter]    = 'Antiaircrafter'
+str_name[UID_Antiaircrafter]    = 'Anti-Aircrafter'
 str_dscr[UID_Antiaircrafter]    = ''
 str_name[UID_SiegeMarine]       = 'Siege Marine'
 str_dscr[UID_SiegeMarine]       = ''
-str_name[UID_FPlasmagunner]     = 'Plasmaguner'
+str_name[UID_FPlasmagunner]     = 'Plasmagunner'
 str_dscr[UID_FPlasmagunner]     = ''
 str_name[UID_BFGMarine]         = 'BFG Marine'
 str_dscr[UID_BFGMarine]         = ''
@@ -632,7 +632,7 @@ str_name[UID_USPort]            = 'Launch pad'
 str_dscr[UID_USPort]            = ''
 
 BalanceHint_BFG                 = 'due to big splash damage - good against big groups of ['+str_attr_bio+'] units'
-BalanceHint_PainState           = 'due to "pain state" effect, this unit can be bad againt frequent attacks'
+BalanceHint_PainState           = 'due to "pain state" effect this unit can be bad againt frequent attacks'
 
 /////////////////////////////////////////////////////////////////////////////
 //  ABILITIES
@@ -640,22 +640,22 @@ BalanceHint_PainState           = 'due to "pain state" effect, this unit can be 
 str_tmp1 = 'The ability`s cooldown is multiplied by the target`s limit.'
 
 str_name[uab_Teleport]           = 'Teleportation'
-str_dscr[uab_Teleport]           = 'Transfers units directed at it to the specified allied unit-beacon. '+str_tmp1
+str_dscr[uab_Teleport]           = 'Transfers units instantly to the specified allied unit-beacon. '+str_tmp1
 str_name[uab_Recall]             = 'Recall'
 str_dscr[uab_Recall]             = 'Transfers target unit to the Teleport. '+str_tmp1
 str_name[uab_UACScan]            = 'Scan'
 str_dscr[uab_UACScan]            = 'Reveals units (including invisible ones) in the target area for '+str_detection_time_sec+' seconds'
 str_name[uab_UACStrike]          = 'Missile strike'
-str_dscr[uab_UACStrike]          = 'Strikes a taktical rocket missile that deal '+tc_red+UACStrike_base_damage+tc_default+' damage(explode size: '+UACStrike_size+','+str_uarm_SplashDamageR+UACStrike_base_SplashR+')'+str_uarm_Factor+UACStrike_dm_RSMShot
+str_dscr[uab_UACStrike]          = 'Strikes a tactical rocket missile that deal '+tc_red+UACStrike_base_damage+tc_default+' damage(explode size: '+UACStrike_size+','+str_uarm_SplashDamageR+UACStrike_base_SplashR+')'+str_uarm_Factor+UACStrike_dm_RSMShot
                                    '. Note: launching a missile reveals the building to all players for '+UACStrike_Revealing_sec+' seconds'
 str_name[uab_HEyeSpawn]          = 'Spawn "'+str_name[UID_HEye]+'"'
-str_dscr[uab_HEyeSpawn]          = 'Spawns the Evil Eye at target point. There must be at least one Hell unit allied with you around the point target'
+str_dscr[uab_HEyeSpawn]          = 'Spawns the Evil Eye at specified point. At least one Hell unit needs to be within the point area.'
 str_name[uab_HEyeVision]         = 'Hell Vision'
-str_dscr[uab_HEyeVision]         = 'Gives allied target ability to detect invisible units for '+str_detection_time_sec+' seconds'
+str_dscr[uab_HEyeVision]         = 'Gives allies a target ability to detect invisible units for '+str_detection_time_sec+' seconds'
 str_name[uab_HTowerBlink]        = 'Planar Jump'
 str_dscr[uab_HTowerBlink]        = 'Short-range teleportation'
 str_name[uab_HKeepShift]         = 'Dimension Shift'
-str_dscr[uab_HKeepShift]         = 'The building teleport itself to target location. Required upgrade canceled after teleportation'
+str_dscr[uab_HKeepShift]         = 'The building teleports itself to a target location. Upgrade repurchase required for subsequent teleportation'
 str_name[uab_HKeepAura]          = 'Decay Aura'
 str_dscr[uab_HKeepAura]          = 'Deals damage('+tc_red+str_DecayAuraDamage+tc_default+' hits 2 times per sec.) to all non-building enemy units around. Damage ignores units armor.'
 str_name[uab_SpawnLost]          = 'Spawn "'+str_name[UID_LostSoul]+'"'
@@ -665,22 +665,22 @@ str_dscr[uab_SpawnLostTo]        = ''
 str_name[uab_SphereSoul]         = 'Soul Sphere'
 str_dscr[uab_SphereSoul]         = 'Restores '+str_soul_maxHeal+' health to the target over '+str_soul_time_sec+' seconds'
 str_name[uab_SphereInvis]        = 'Invisibility Sphere'
-str_dscr[uab_SphereInvis]        = 'Makes target invisible for '+str_invis_time_sec+' seconds'
+str_dscr[uab_SphereInvis]        = 'Makes the target invisible for '+str_invis_time_sec+' seconds'
 str_name[uab_SphereInvuln]       = 'Invulnerability Sphere'
-str_dscr[uab_SphereInvuln]       = 'Makes target invulnerable for '+str_invuln_time_sec+' seconds'
+str_dscr[uab_SphereInvuln]       = 'Makes the target invulnerable for '+str_invuln_time_sec+' seconds'
 str_name[uab_SphereRDamage]      = 'Damage Resistance Sphere'
 str_dscr[uab_SphereRDamage]      = 'Halves damage to the target for '+str_rdamage_time_sec+' seconds. Makes the target immune to the PainState effect.'
 str_name[uab_SphereDDamage]      = 'Double Damage Sphere'
 str_dscr[uab_SphereDDamage]      = 'Doubles the target`s damage for '+str_ddamage_time_sec+' seconds.'
 str_name[uab_SphereTurbo]        = 'Turbo Sphere'
-str_dscr[uab_SphereTurbo]        = 'Speeds up all target parameters by 2 times for '+str_dturbo_time_sec+' seconds.'
+str_dscr[uab_SphereTurbo]        = 'Speeds up all target`s parameters by 2 times for '+str_dturbo_time_sec+' seconds.'
 str_name[uab_UACGeneral]         = 'UAC General Rank'
 str_dscr[uab_UACGeneral]         = 'Valid targets: non-heroic allied UAC units. Makes the target a "['+str_attr_heroic
-                                   ']", which increases the damage it deal by 1.5 times and reduces the damage it take by a third. There can be a maximum of '+str_UACGeneralsMax+' "['+str_attr_heroic+']" units in your army.'
+                                   ']", which increases the damage it deals by 1.5 times and reduces the damage it takes by a third. There can be a maximum of '+str_UACGeneralsMax+' "['+str_attr_heroic+']" units in your army.'
 str_name[uab_Bribe]              = 'Bribe'
-str_dscr[uab_Bribe]              = 'Valid targets: non-heroic enemy UAC units. Turns the target to your side. There must be at least one UAC unit allied with you around the target'
+str_dscr[uab_Bribe]              = 'Valid targets: non-heroic enemy UAC units. Changes the target side to yours. There must be at least one UAC unit allied with you around the target'
 str_name[uab_Hack]               = 'System Hack'
-str_dscr[uab_Hack]               = 'Valid targets: completed enemy UAC buildings. Turns the target to your side. There must be at least one UAC unit allied with you around the target'
+str_dscr[uab_Hack]               = 'Valid targets: completed enemy UAC buildings. Changes the target side to yours. There must be at least one UAC unit allied with you around the target'
 str_name[uab_UACCCLand]          = 'Land/Take-off'
 str_dscr[uab_UACCCLand]          = ''
 str_name[uab_UACCCLandTo]        = 'Land to point'
@@ -700,7 +700,7 @@ str_dscr[uab_HStealth]           = str_dscr[uab_HSpecter]
 str_name[uab_HHTShroud]          = 'Shroud of Horror'
 str_dscr[uab_HHTShroud]          = str_dscr[uab_HSpecter]
 str_name[uab_HT2TNoCD]           = 'Portal link'
-str_dscr[uab_HT2TNoCD]           = 'If the destination is another Teleport, the teleportation occurs without cooldown'
+str_dscr[uab_HT2TNoCD]           = 'If the destination is another Teleport, the teleportation occurs without a cooldown'
 str_name[uab_UAASplash]          = 'Ainti-air Fragmentation Missiles'
 str_dscr[uab_UAASplash]          = 'Anti-air missiles do extra damage around the target'    
 
@@ -772,21 +772,21 @@ str_dscr[upgr_hell_DecayAura]      = 'Unlocks "'+str_name[uab_HKeepAura]+'" abil
 str_name[upgr_hell_BuilderR]       = 'Builder Range Upgrade'
 str_dscr[upgr_hell_BuilderR]       = 'Increases range of sight for '+str_tmp1
 str_name[upgr_hell_Spectre]        = str_name[uab_HSpecter]
-str_dscr[upgr_hell_Spectre]        = 'Pinky Demon becomes invisible'
+str_dscr[upgr_hell_Spectre]        = 'All Pinky Demons become invisible'
 str_name[upgr_hell_UnitSightR]     = 'Hell Sight'
 str_dscr[upgr_hell_UnitSightR]     = 'Increases the sight range of all Hell units'
 str_name[upgr_hell_Phantoms]       = 'Phantoms'
-str_dscr[upgr_hell_Phantoms]       = 'Pain Elemental spawns Phantoms instead of Lost Soul'
+str_dscr[upgr_hell_Phantoms]       = 'Pain Elemental spawns Phantoms instead of Lost Souls'
 str_name[upgr_hell_DistDamage2]    = 'Demon`s Weapons upgrade'
 str_dscr[upgr_hell_DistDamage2]    = 'Increases the damage of ranged attacks for '+str_upgr_hell_DistDamage2_uids
 str_name[upgr_hell_TeleportCD]     = 'Teleport Upgrade'
-str_dscr[upgr_hell_TeleportCD]     = 'Reduces the cooldown of the Teleport abilities'
+str_dscr[upgr_hell_TeleportCD]     = 'Reduces the cooldown of Teleport abilities'
 str_name[upgr_hell_T2TNoCD]        = str_name[uab_HT2TNoCD]
 str_dscr[upgr_hell_T2TNoCD]        = str_dscr[uab_HT2TNoCD]
 str_name[upgr_hell_EvilEyeR]       = 'Evil Sensitivity'
-str_dscr[upgr_hell_EvilEyeR]       = 'Increases the sight range of Evil Eye'
+str_dscr[upgr_hell_EvilEyeR]       = 'Increases the sight range of Evil Eyes'
 str_name[upgr_hell_TotemInvis]     = str_name[uab_HHTShroud]
-str_dscr[upgr_hell_TotemInvis]     = 'Totem of Horror becomes invisible'
+str_dscr[upgr_hell_TotemInvis]     = 'All Totem of Horrors become invisible'
 str_name[upgr_hell_BuildRestore]   = 'Building Restoration'
 str_dscr[upgr_hell_BuildRestore]   = 'Health regeneration upgrade for all Hell buildings'
 str_tmp1=str_UnitsNamesList([UID_HFTower,UID_HTotem])
@@ -800,13 +800,13 @@ str_dscr[upgr_hell_Resurrect]      = 'Unlocks resurrection weapon for '+str_name
 str_name[upgr_uac_DistDamage]      = 'UAC Weapons Upgrade'
 str_dscr[upgr_uac_DistDamage]      = 'Increases the damage of ranged attacks for all UAC units and defensive structures'
 str_name[upgr_uac_BioArmor]        = 'Infantry Combat Armor Upgrade'
-str_dscr[upgr_uac_BioArmor]        = 'Increases the armor of all Barrack`s units'
+str_dscr[upgr_uac_BioArmor]        = 'Increases the armor of all Barrack produced units'
 str_name[upgr_uac_BuildArmor]      = 'Improved Concrete Walls'
 str_dscr[upgr_uac_BuildArmor]      = 'Increases the armor of all UAC buildings'
 str_name[upgr_uac_RepairTools]     = 'Advanced Tools'
 str_dscr[upgr_uac_RepairTools]     = 'Increases repair/healing efficiency for '+str_UnitsNamesList([UID_Medic,UID_Engineer])
 str_name[upgr_uac_BioSpeed]        = 'Lightweight Infantry Armor'
-str_dscr[upgr_uac_BioSpeed]        = 'Increases the movement speed of all Barrack`s units'
+str_dscr[upgr_uac_BioSpeed]        = 'Increases the movement speed of all Barrack produced units'
 str_name[upgr_uac_SSMWeapon]       = 'Surface-to-Surface Missiles'
 str_dscr[upgr_uac_SSMWeapon]       = 'Anti-ground weapon for '+str_name[UID_Antiaircrafter]
 str_name[upgr_uac_ADetection]      = str_name[uab_UACScan]
@@ -861,12 +861,12 @@ str_dscr[iAct_Control_UProdCncl]   = 'Cancel production'
 str_dscr[iAct_Control_UDestroy]    = 'Self-destruction'
 
 str_dscr[iAct_Control_USelBase]    = 'Select all builders'
-str_dscr[iAct_Control_USelArmy]    = 'Select all not busy battle units; "not busy battle units" criterias:'+tc_nl+
-                                     '- alive, completed, can attack, can move, NOT ['+str_attr_building+'];'+tc_nl+
-                                     '- no "Patrol, *" or "'+str_dscr[iAct_Control_UStop]+'" orders;'+tc_nl+
-                                     '- no order to capture a Key Point or Generator;'+tc_nl+
-                                     '- no order to use an ability;'+tc_nl+
-                                     '- no order to teleport or transport;'
+str_dscr[iAct_Control_USelArmy]    = 'Select all non-busy battle units:'+tc_nl+
+                                     '-alive, can attack, can move, NOT ['+str_attr_building+']'+tc_nl+
+                                     '-no "Patrol,*" or "'+str_dscr[iAct_Control_UStop]+'" orders'+tc_nl+
+                                     '-no order to capture a Key Point or Generator'+tc_nl+
+                                     '-no order to use an ability'+tc_nl+
+                                     '-no order to teleport or transport'
 str_dscr[iAct_Control_USetRPoint]  = 'Set rally point'
 
 str_dscr[iAct_Control_MarkLook]    = 'Map mark: look here'
@@ -991,9 +991,9 @@ tc_docbr
 DocHelp_BaseControls = 
 tc_orange+'BASIC GAME CONTROLS'+tc_default+tc_doccpt
 tc_docbr
-'The majority of your control during the game is through using your mouse. The mouse performs the following actions:'
+'The majority of your controls during the game is by using your mouse. The mouse allows for following actions:'
 tc_docbr+'- SELECTION: the "'+iAct_1_hk+'" is used to select units, buildings, command buttons and points of action (locations where orders are carried out).'
-tc_docbr+'- AUTO COMMANDS: when you have a unit or group selected, the "'+iAct_2_hk+'" can be used to issue intelligent commands that will automatically be carried out.'
+tc_docbr+'- AUTO COMMANDS: when you have a unit or a group selected the "'+iAct_2_hk+'" can be used to issue intelligent commands that will be carried out automatically.'
 tc_docbr
 tc_docbr
 tc_orange+'CAMERA MOVEMENT'+tc_default+tc_doccpt
@@ -1007,33 +1007,33 @@ tc_docbr
 tc_docbr
 tc_orange+'BASE CONSTRUCTION'+tc_default+tc_doccpt
 tc_docbr
-'You must have at least one builder to build a base. Switch the control panel to "'+str_ui_Tab[tab_Buildings]+'" tab and click on the building icon to select the type of building you need(or press the associated hotkey).'
-'If the requirements for the selected building type are not met, the game will display an error message; otherwise, the game will draw the building`s sprite and a circle around the mouse cursor.'
+'You must have at least one builder to build a base. Switch the control panel to "'+str_ui_Tab[tab_Buildings]+'" tab and click on the building icon to select the type of building you need (or press the associated hotkey).'
+'If the requirements for the selected building type are not met, the game will display an error message; otherwise, the game will draw the building sprite and a circle around the mouse cursor.'
 'The radius of the circle is the radius of the building. If the circle is red - the building needs more space, if it is blue - the build place is too far away from the nearest builder, if it is green - the building can be built here.'
 'To deselect a building type, press "'+iAct_2_hk+'".'
 str_ui_BuildHint
 'To cancel the construction of a building, select it and issue the "'+str_dscr[iAct_Control_UProdCncl]+'" or "'+str_dscr[iAct_Control_UDestroy]+'" order.'
 str_doc_NoteMaxBuilders+'.'
-tc_docbr+'NOTE: losing your buildings affect your construction system into short cooldown effect.'
+tc_docbr+'NOTE: losing your buildings affect your construction system into a short cooldown effect.'
 tc_docbr+str_ui_BuildTip
 tc_docbr
 tc_docbr
 tc_orange+'UNIT PRODUCTION'+tc_default+tc_doccpt
 tc_docbr
-'Any unit may be built if the player has at least one building capable of producing that type of unit, and the unit`s other requirements are met.'
-'Switch the control panel to "'+str_ui_Tab[tab_Units]+'" tab and click on the unit icon(or press the associated hotkey or hover your mouse over the unit icon and scroll the "'+iAct_4_hk+'").'
+'Any unit can be built if the player has at least one building capable of producing that type of unit, and all other requirements for that unit are met.'
+'Switch the control panel to "'+str_ui_Tab[tab_Units]+'" tab and click on the unit icon (or press the associated hotkey, or hover your mouse over the unit icon and scroll the "'+iAct_4_hk+'").'
 'If the requirements for the selected unit type are not met, the game will display an error message.'
-'If no unit production building is selected - the game sends the production order to nearest* unbusy production building, otherwise it sends the order to nearest* unbusy selected production buildings.'
-'It is impossible to create a unit production queue.'
-'To cancel unit production process, click "'+iAct_2_hk+'" on the unit icon or select production buildings and issue then "'+str_dscr[iAct_Control_UProdCncl]+'" order (or hover your mouse over the unit icon and scroll the "'+iAct_5_hk+'").'
+'If no unit production building is selected - the game sends the production order to nearest* avaliable production building, otherwise it sends the order to nearest* avaliable selected production buildings.'
+'There is no unit production queue.'
+'To cancel unit production process, click "'+iAct_2_hk+'" on the unit icon or select production buildings and issue a "'+str_dscr[iAct_Control_UProdCncl]+'" order (or hover your mouse over the unit icon and scroll the "'+iAct_5_hk+'").'
 tc_docbr
 tc_docbr
 tc_orange+'UPGRADES PRODUCTION'+tc_default+tc_doccpt
 tc_docbr
 'Go to the "'+str_ui_Tab[tab_Upgrades]+'" tab in the Control Panel and click the upgrade icon. If the requirements for the selected upgrade type are not met, the game will display an error message.'
-'If no upgrade production facility is selected - the game sends the production order to any nearest* unbusy production facility, otherwise it sends the order to nearest* unbusy selected production facilities.'
-'It is impossible to create an upgrade production queue.'
-'To cancel upgrade production process, click "'+iAct_2_hk+'" on the upgrade icon or select production buildings and issue then "'+str_dscr[iAct_Control_UProdCncl]+'" order.'
+'If no upgrade production facility is selected - the game sends the production order to any nearest* avaliable production facility, otherwise it sends the order to nearest* avaliable selected production facilities.'
+'There is no upgrade production queue.'
+'To cancel upgrade production process, click "'+iAct_2_hk+'" on the upgrade icon or select production buildings and issue a "'+str_dscr[iAct_Control_UProdCncl]+'" order.'
 tc_docbr
 '* - nearest to screen center'
 tc_docbr
@@ -1063,7 +1063,7 @@ HK_USetGroup0        +'unassign currently selected units from any numbered contr
 tc_docbr
 HK_UAddGroups        +'add currently selected units to the numbered control group'
 tc_docbr
-HK_USelGroups        +'select units from the numbered control group; double tap - move camera to nearest unit from the group'
+HK_USelGroups        +'select units from the numbered control group; double tap to move the camera to nearest unit from the group'
 tc_docbr
 HK_UASlGroups        +'add to selection units from the numbered control group'
 tc_docbr
@@ -1072,7 +1072,7 @@ HK_Control_BaseMove  +'basic move/attack orders of selected units'
 HK_Control_UProdCncl +'cancel production in selected buildings'
 HK_Control_UDestroy  +'kill selected units'
 tc_docbr
-HK_Control_USelBase  +'select all builders; double tap - move camera to nearest builder'
+HK_Control_USelBase  +'select all builders; double tap to move the camera to nearest builder'
 HK_Control_USelArmy  +'select all not busy battle units; double tap - move camera to nearest unit'
 tc_docbr
 HK_Control_USetRPoint+'set rally point for unit-production or unit-teleportation buildings'
@@ -1191,13 +1191,13 @@ tc_docbr+tc_aqua  +'aqua'  +tc_default+' - remaining time until ability cooldown
 DocHelp_BaseMechanics = 
 tc_orange+'MAP SCENARIOS'+tc_default+tc_doccpt
 tc_docbr
-'* '+str_map_ScenarioL[mc_ffa3]+'-'+str_map_ScenarioL[mc_ffa8]+' - several free-for-all scenarios for different numbers of players; players team numbers can be changed.'
+'* '+str_map_ScenarioL[mc_ffa3]+'-'+str_map_ScenarioL[mc_ffa8]+' - several free-for-all scenarios for different number of players; players team numbers can be changed.'
 tc_docbr+'* '+str_map_ScenarioL[mc_1x1]+' - a classic 1x1 scenario;'
 tc_docbr+'* '+str_map_ScenarioL[mc_2x2]
 tc_docbr+'* '+str_map_ScenarioL[mc_3x3]
 tc_docbr+'* '+str_map_ScenarioL[mc_4x4]
 tc_docbr+'* '+str_map_ScenarioL[mc_2x2x2]
-tc_docbr+'* '+str_map_ScenarioL[mc_2x2x2x2]+' - various team skirmish; players team numbers cannot be changed;'
+tc_docbr+'* '+str_map_ScenarioL[mc_2x2x2x2]+' - various team skirmish; player team numbers cannot be changed;'
 tc_docbr+str_ui_objectives+':'
 tc_docbr+str_objective_Scirmish
 tc_docbr+'* '+str_map_ScenarioL[mc_KeyPoints]+' - a tactical scenario in which players must capture '+str_keyPoint_mcN+' moving key points(see "'+str_help_ImgKeyPoints+'").'
@@ -1311,20 +1311,20 @@ DocHelp_Other =
 tc_orange+'DEDICATED SERVER'+tc_default+tc_doccpt
 tc_docbr
 tc_docbr+'Dedicated server - a special version of the game that does not load any game resources and immediately starts working as a server. To start a dedicated server, run MarsWars_ded.exe.'
-tc_docbr+'The dedicated server have next optional start parameters:'
+tc_docbr+'The dedicated server has next optional launch parameters:'
 tc_docbr
 tc_docbr+'-netport [X] - UDP port(1-65535); default value is '+str_net_DefaultPort+'.'
 tc_docbr+'-lanadv [X] - LAN Advertise(0(off) or 1(on)); default value is 1.'
 tc_docbr+'-record [X] - record games(0(off) or 1(on)); default value is 0.'
 tc_docbr
-tc_docbr+'Any connected player can change the game settings in a dedicated server`s lobby.'
-tc_docbr+'The game will start automatically as soon as all players mark the "ready" option. The server will return to the lobby one minute after the game ends or immediately after all players leave the server.'
+tc_docbr+'Any connected player can change the game settings in a dedicated server lobby.'
+tc_docbr+'The game will start automatically as soon as all players enable the "ready" option. The server will return to the lobby one minute after the game ends or immediately after all players leave the server.'
 tc_docbr
 tc_docbr
 tc_orange+'AI BOT SKILL LEVELS'+tc_default+tc_doccpt
 tc_docbr
 tc_docbr+str_ps_AI+'1 - the easiest bot; '+str_ps_AI+'9 - the the hardest.'
-tc_docbr+str_ps_AI+'1-5 - bot operates under the same conditions as a player-human; there are no unfair advantages and it does not ignore the fog of war; '
+tc_docbr+str_ps_AI+'1-5 - bot operates under the same conditions as a human player; there are no unfair advantages and it does not ignore the fog of war; '
 'the difference is various size of army, super weapon or "magic" using, some micro-control abilities and build-order.'
 tc_docbr+str_ps_AI+'3+ - there is a chance of an early attack by a small group of units.'
 tc_docbr+str_ps_AI+'4+ - there is a chance of an super early attack by a first unit.'
@@ -1341,7 +1341,7 @@ str_Camp_DifficultyL[0]       = tc_aqua  +'I`m too young to die'+tc_default
 str_Camp_DifficultyL[1]       = tc_lime  +'Hey, not too rough'  +tc_default
 str_Camp_DifficultyL[2]       = tc_yellow+'Hurt me plenty'      +tc_default
 str_Camp_DifficultyL[3]       = tc_orange+'Ultra-Violence'      +tc_default
-str_Camp_DifficultyL[4]       = tc_red   +'Nightmare'           +tc_default
+str_Camp_DifficultyL[4]       = tc_red   +'Nightmare!'          +tc_default
 
 str_Camp_Campaign             = 'Campaign'
 str_Camp_Mission              = 'Mission'
@@ -1383,17 +1383,18 @@ str_camp_1_miss_1_obj  = '- '+tc_CO1+'Don`t lose the Hell Keep'
         tc_default+tc_nl+'- '+tc_CO5+'Destroy the '+str_Camp_HE_CoB
 
 str_camp_1_miss_1_plot = 
-'On a distant, unknown planet of the Hell Empire, there exists a long-standing tradition of "ascension":'
+'On a distant, unknown planet of the Hell Empire, there exists a long-standing tradition of the "ascension":'
 'once every few dozen cycles, the leaders of savage demonic tribes, eager to ascend to a higher position in the Empire, gather for a journey to a sacred place - the "Slough of Despair".'
-'The journey there is long and difficult - they must overcome canyons, caves, steppes, lakes, and - most importantly - their competitors! Only one will survive, only one will ascend to the rank of "General of Hell"!'
+'The journey there is long and difficult - they must overcome canyons, caves, steppes, lakes, and, most importantly, their competitors! Only one will survive, only one will ascend to the rank of the "General of Hell"!'
 tc_docbr
-'You are one of the ascension candidates. Your journey begins in a cave at the foot of the Mount Erebus. The first obstacle lies ahead - your rival`s outpost! Build a camp, summon your warriors, and crush the enemy!'
+'You are one of the candidates for the ascension. Your journey begins in a cave at the foot of the Mount Erebus. The first obstacle lies ahead - your rival`s outpost! Build a camp, summon your warriors and crush the enemy!'
 tc_docbr
 tc_docbr
 tc_lime+MISSION TIPS+tc_default+:
-tc_lime+*+tc_default+ In this mission, you need to learn the basic mechanics of the game: base building, unit creation, and how the economy works.
-tc_lime+*+tc_default+ You have no time limits - the generators will work forever, and the enemy will not start attacking until you summon the required number of Imps.
-tc_lime+*+tc_default+' If you encounter any difficulties, detailed information about the game`s controls and mechanics can be found in the "'+str_menu_Help+'" section, which is accessible at any time from the menu.'
+tc_lime+*+tc_default+ In this mission, you`ll need to learn the basic mechanics of the game: base building, unit creation, and how the economy works.
+tc_lime+*+tc_default+ You have no time limits - the generators will work forever and the enemy will not start attacking until you summon the required number of Imps.
+tc_lime+*+tc_default+' If you encounter any difficulties, detailed information about the game controls and mechanics can be found in the "'+str_menu_Help+'" section, which is accessible at any time from the menu.'
+tc_lime+*+tc_default+ Saving the game is the only way to record the progress of the campaign. The game will be automatically saved after successfully completing a mission.
 
 //////////     HELL VS HELL    2
 
@@ -1404,35 +1405,96 @@ str_camp_1_miss_2_obj  = '- '+tc_CO1+'At least 1 Hell Keep must survive'
         tc_default+tc_nl+'- '+tc_CO2+'Destroy the competitors' tribes'
 
 str_camp_1_miss_2_plot = 
-'It was a glorious victory! You enslave some Pinky Demons to strengthen your army, stole Fire Tower technology to defend your base and capture Hell Pools for upgrades!'
+'It was a glorious victory! You enslaved some Pinky Demons to strengthen your army, stole the Fire Tower technology to defend your base and captured the Hell Pools for upgrades!'
 tc_docbr
-'But there is no time to celebrate - an earthquake has occurred, and the ground behind you has begun to fill with lava. Your next challenge is to cross the Valley of Fear faster than the lava flow.'
+'But there is no time to celebrate - an earthquake has occurred and the ground beneath you has begun to fill with lava. Your next challenge is to cross the Valley of Fear faster than the flow of lava.'
 tc_docbr
-'There are two more opponents in this area - destroy them as well, adding their forces to yours.'
+'There are two more opponents in this area - destroy them as well adding their forces to yours.'
 tc_docbr
 tc_docbr
 tc_lime+MISSION TIPS+tc_default+:
-tc_lime+*+tc_default+ In this mission, you`ll need to act quickly - a wave of lava, destroying everything in its path, will spread from the upper left corner of the map. Capture nearby generators and develop your base as quickly as possible.
+tc_lime+*+tc_default+ In this mission you`ll need to act quickly - a wave of lava destroying everything in its path, will spread from the upper left corner of the map. Capture nearby generators and develop your base as quickly as possible.
 Your opponents will be busy fighting each other.
-tc_lime+*+tc_default+ Destroying one of the enemies will give you the opportunity to produce new types of units and buildings.
-tc_lime+*+tc_default+ The Hell Keep teleportation technology is not yet available to you, so the only way to save your base is to build new Hell Keeps towards the bottom right corner and rebuild production buildings further away from the wave.
-tc_lime+*+tc_default+ Game balance is largely based on the fact that some unit types deal more damage to others and take more damage from others.
-'Your opponents have different army compositions - your success depends on the right choice of counter-units. You can view balance information in the section "'+str_menu_Help+'" -> "'+str_help_BalanceTable+'".'
-tc_lime+*+tc_default+ Each unit has a special order - "self-destruct" - use it to clear the limit of useless units or buildings.
+tc_lime+*+tc_default+ Each enemy has several types of unique units and buildings - destroying it will give you access to those technologies.
+tc_lime+*+tc_default+ The teleportation technology of the Hell Keep is not yet available to you so the only way to save your base is to build new Hell Keeps towards the lower right corner and rebuild production buildings further from the wave.
+tc_lime+*+tc_default+ Each unit has a special order of "Self-destruction" - use it to destroy the Hell Keeps closest to the lava wave in order to rebuild them in a new location.
+This order can also be useful to free up the limit from unused units or buildings.
+tc_lime+*+tc_default+ The balance in the game is largely based on the fact that some types of units deal or recieve more damage to each other. Your opponents have different army compositions - your success depends on the right counter units.
+'You can view balance information in the section of "'+str_menu_Help+'" -> "'+str_help_BalanceTable+'".'
 tc_lime+*+tc_default+ Don`t forget to research upgrades for your army.
 
 //////////     HELL VS HELL    3
 
-str_camp_1_miss_3_name = 'Unholy Cathedral'
+str_camp_1_miss_3_name = 'Square of Victims'
 str_camp_1_miss_3_loc  = str_tmp1+str_camp_1_miss_3_name
+
+str_camp_1_miss_3_obj  = '- '+tc_CO1+'You and your allies must not lose all of the Hell Keeps'
+        tc_default+tc_nl+'- '+tc_CO2+'Destroy enemy tribes'
+
+str_camp_1_miss_3_plot = 
+Surviving the Valley of Fear, you approach the Square of Victims. According to legend, three leaders can pass through it by marking it with blood of their enemies.
+You see 5 camps near the square and three of them have already allied with each other.
+Looks like the situation is forcing you to join forces with the other two!
+tc_docbr
+tc_docbr
+tc_lime+MISSION TIPS+tc_default+:
+tc_lime+*+tc_default+ In this mission you need to learn two important things in the game:
+- interaction with allies - attack enemies more effectively together;
+- use of Teleport - technology of the Hell race to move troops to other areas of the map.
+tc_lime+*+tc_default+ Using Teleport: build several Teleports next to each other; order your units to move towards one of them; select all Teleports and
+point to the "rally point" (with the right mouse button or a special order) on your own or an allied unit that is located in the place where you want to move your units.
+The teleport has a "Recall" ability - use it to return troops to the base.
+tc_lime+*+tc_default+' New technologies available:'
+'- "'+str_name[UID_HKeep]+'" can be upgraded to "'+str_name[UID_HAKeep]+'" - opens access to air troops and Teleport;'
+'- "'+str_name[UID_HFortress]+'" - allows you to upgrade production buildings and research improvements for buildings;'
+'- "'+str_name[UID_HMonastery]+'" - allows you to create new types of troops and opens access to new improvements for units.'
+'Upgrading a building is its ability. Unit abilities are located on the "'+str_ui_Tab[tab_Controls]+'" tab.'
 
 //////////     HELL VS HELL    4
 
 str_camp_1_miss_4_name = 'House of Pain'
 str_camp_1_miss_4_loc  = str_tmp1+str_camp_1_miss_4_name
 
+str_camp_1_miss_4_obj  = '- '+tc_CO1+'At least 1 Hell Keep must survive'
+        tc_default+tc_nl+'- '+tc_CO2+'Capture all the keys'
+        tc_default+tc_nl+'- '+tc_CO3+'Don`t let your enemies capture the keys'
+
+str_camp_1_miss_4_plot = 
+'After achieving a victory over the enemy coalition you and your allies lead your troops further. In front of you is the House of Pain in which there is a teleportation device to the Slough of Despair. '
+'To activate it you need to capture several keys. But only one can advance to the final test which means your alliance is over!'
+Don`t waste time destroying enemies - capture the device as quickly as possible and leave them behind to deal with each other!
+tc_docbr
+tc_docbr
+tc_lime+MISSION TIPS+tc_default+:
+tc_lime+*+tc_default+ From this mission further the teleportation technology of the Hell Keep is available to you. Remember this when there is a risk of losing your base.
+tc_lime+*+tc_default+ Now you have access to the unique technologies of your opponents from the previous missions:
+'- "'+str_name[UID_Archvile]+'" - has a powerful attack and the ability to resurrect dead units;'
+'- "'+str_name[UID_Pain]+'" - capable of summoning fast Lost Souls which can be very useful for reconnaissance or capturing key points and generators;'
+'- "'+str_name[UID_HAltar]+'" - produces the resource of "'+str_ui_HellLoot+'" and uses them for enhancing spells;'
+'- "'+str_name[UID_HTotem]+'" is a powerful defensive structure upgraded from a "'+str_name[UID_HFTower]+'". Capable of becoming invisible.'
+tc_lime+*+tc_default+ Remember: in this mission you do not have to destroy enemy bases.
+
 //////////     HELL VS HELL    5
 
 str_camp_1_miss_5_name = 'Slough of Despair'
 str_camp_1_miss_5_loc  = str_tmp1+str_camp_1_miss_5_name
 
+str_camp_1_miss_5_obj  = '- '+tc_CO1+'At least 1 Hell Keep must survive'
+        tc_default+tc_nl+'- '+tc_CO2+'Capture and hold the center'
+        tc_default+tc_nl+'- '+tc_CO3+'Don`t let the enemy capture the center'
+
+str_camp_1_miss_5_plot = 
+Having outwitted your opponents in the House of Pain you were transported to the final point of your journey - the sacred place - the "Slough of Despair".
+You've found yourself on the shore of the lake at the same time as seven other commanders who had gone through the same path as you. In the center of the lake there is an island with a magic circle. Whoever captures it will attract the attention of the infernal gods and will be appointed as the General of Hell!
+tc_docbr
+tc_docbr
+tc_lime+MISSION TIPS+tc_default+:
+tc_lime+*+tc_default+ The last units of the Hell race have become available to you:
+- Mancubus - a powerful siege unit;
+- Arachnotron - a specialist in the destruction of enemy equipment;
+- Cyberdemon is another siege unit, the most versatile in the game;
+- Spider Mastermind is the strongest anti-biological unit.
+tc_lime+*+tc_default+ There is one last thing you need to learn in the game:
+using detection abilities (revealing invisible units) - now you able to build "'+ str_name[UID_HEyeNest] +'", that has required detection abilities.'
+'You also now able to research upgrades for permanent invisibility: "'+str_name[uab_HSpecter]+'" for "'+str_name[UID_Demon]+'" unit and "'+str_name[uab_HHTShroud]+'" for "'+str_name[UID_HTotem]+'" building.'
+Use everything to achieve vicrtory!

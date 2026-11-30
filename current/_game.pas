@@ -1485,8 +1485,7 @@ begin
                          end;
       {$IFDEF _FULLGAME}
                       end;
-         gt_campaing: if(g_cycle_regen=0)then
-                        cmp_MissionCode;
+         gt_campaing: cmp_MissionCode;
          end;
       end
       else Scenario_KeyPointsCodeClient;

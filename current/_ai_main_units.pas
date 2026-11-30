@@ -54,20 +54,22 @@ begin
      with ai_keypoint_kp^ do
      begin
         p:=ai_keypoint_d;
-        if(ai_KotH)then
-        begin
-           if(ai_keypoint_d>kp_RCapture)
-           then p:=p div 4
-           else p:=p*3;
-        end
-        else
-          if(map_scenario=mc_keypoints)
-          then p:=p div 2;
+        if(not ai_PlayerPrimary)then
+          if(ai_KotH)then
+          begin
+             if(ai_keypoint_d>kp_RCapture)
+             then p:=p div 5
+             else p:=p*3;
+          end
+          else
+            if(map_scenario=mc_keypoints)
+            then p:=p div 2;
 
         MainTargetSet(nil,kp_x,kp_y,ai_keypoint_d ,kp_zone,p,kp_RCapture);
      end;
    with pu^ do
      if(not ai_KotH)
+     or(ai_PlayerPrimary)
      or(aiu_alarm_d<base_r1h)then
        MainTargetSet(nil,aiu_alarm_x,aiu_alarm_y,aiu_alarm_d,aiu_alarm_zone,aiu_alarm_d,0);
    if(ai_BaseDef_d<NOTSET)then
@@ -319,6 +321,7 @@ begin
       ICanCaptureGenerators:=(ai_generator_d<NOTSET)
                           and(uid_AI_GenAssaultGroup)
                           and(ai_energy_future<aip_MaxEnergy)
+                          and(res_energyl_max<aip_MaxEnergy)
                           and(limit<=aip_MaxUnitMinPart);
      { if(isselected)then
       writeln('ICanCaptureGenerators=',ICanCaptureGenerators,
@@ -337,7 +340,8 @@ begin
    with player^ do
      if (ai_generator_d<base_r1)
      and(uid_AI_GenAssaultGroup)
-     and(ai_energy_future<aip_MaxEnergy)then
+     and(ai_energy_future<aip_MaxEnergy)
+     and(res_energyl_max<aip_MaxEnergy)then
        if (ai_generator_kp^.kp_LimitPlayerP[playeri]<ai_generator_kp^.kp_CaptureLimit)
        and(ai_nearGenDudesLimit<ai_generator_kp^.kp_CaptureLimit) then
        begin
@@ -480,7 +484,7 @@ begin
           aic_group_GenGuard       : if(ai_generator_d=NOTSET)
                                      then SetGroupFromNonAttack
                                      else
-                                       if (ai_energy_future>=aip_MaxEnergy)
+                                       if ((ai_energy_future>=aip_MaxEnergy)or(res_energyl_max>=aip_MaxEnergy))
                                        and(ai_generator_d<=ai_generator_kp^.kp_RCapture)
                                        and(ai_nearGenDudesLimit<ai_generator_kp^.kp_CaptureLimit)
                                        then SetGroupFromNonAttack

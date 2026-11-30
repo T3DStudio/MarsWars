@@ -205,7 +205,7 @@ g_GameStartTime        = fr_fps1*5+fr_fps1-1;
 //  BASE STRINGS
 //
 
-str_version            = 'v54b';
+str_version            = 'v54rc3';
 str_gcaption           = 'MarsWars: HELL & UAC';
 str_wcaption           : shortstring = str_gcaption+', '+str_version+#0;
 str_copyright          : shortstring = 'TGA[T3DStudio] (c) 2016-2026';
@@ -475,6 +475,8 @@ wtr_ground             : cardinal = 1 shl 12;
 wtr_fly                : cardinal = 1 shl 13;
 wtr_light              : cardinal = 1 shl 14;
 wtr_heavy              : cardinal = 1 shl 15;
+wtr_hell               : cardinal = 1 shl 16;
+wtr_uac                : cardinal = 1 shl 17;
 
 ////////////////////////////////////////////////////////////////////////////////
 //
@@ -529,6 +531,7 @@ aif_ability_TowerRush  : cardinal = 1 shl 17;
 aif_ability_invis      : cardinal = 1 shl 18;
 aif_cheat_VisBuildings : cardinal = 1 shl 19;
 aif_cheat_VisUnits     : cardinal = 1 shl 20;
+aif_camp_PlayerPrimary : cardinal = 1 shl 21;
 
 ////////////////////////////////////////////////////////////////////////////////
 //
@@ -693,24 +696,22 @@ LastUnitLevel          = MaxUnitLevel-1;  //0-3
 // damage modificator
 
 MaxDamageModFactors    = 2 ;
-LastDamageModFactor    = MaxDamageModFactors-1; //0..1
+LastDamageModFactor    = MaxDamageModFactors-1; //0..2
 
 dm_AntiUnitBioHeavy2   = 1 ; //   2*[unit bio heavy]
 dm_SSGShot2            = 2 ; //   2*[unit bio heavy] 0.5*[mech]
 dm_AntiUnitBioLight2   = 3 ; //   2*[unit bio light]
 dm_AntiUnitBio1h       = 4 ; // 1.5*[unit bio]       0.5*[buildings]
-dm_AntiUnitBio2        = 5 ; //   2*[unit bio]       0.5*[buildings]
-dm_AntiUnitMech2       = 6 ; //   2*[unit mech]
-dm_AntiUnitLight1h     = 7 ; // 1.5*[unit light]
-dm_AntiFly2            = 8 ; //   2*[fly]
-dm_AntiGroundLight2    = 9 ; //   2*[light ground]
-dm_RSMShot             = 10; //   2*[buildings]
-dm_Siege4              = 11; //   4*[buildings]
-dm_Lost                = 12; //                      0.5*[mech]
-dm_BFG                 = 13; // 0.5*[buildings]
-dm_AntiBio2            = 14; //   2*[unit bio]
-dm_AntiHeavy2          = 15; //   2*[unit heavy]
-dm_Mancubus            = 16; //   4*[buildings]      0.5*[units,ground,bio,heavy]
+dm_AntiUnitMech2       = 5 ; //   2*[unit mech]
+dm_AntiFly2            = 6 ; //   2*[fly]
+dm_RSMShot             = 8 ; //   2*[buildings]
+dm_Siege4              = 9 ; //   4*[buildings]
+dm_Lost                = 10; //                      0.5*[mech]
+dm_BFG                 = 11; // 0.5*[buildings]
+dm_AntiBio2            = 12; //   2*[unit bio]
+dm_AntiHeavy2          = 13; //   2*[unit heavy]
+dm_Mancubus            = 14; //   4*[buildings]      0.5*[units,ground,bio,heavy]
+dm_BaronKnight         = 15; // 1.5*[unit bio]       0.5*[buildings]  0.5*[unit hell]
 
 
 // LIMIT

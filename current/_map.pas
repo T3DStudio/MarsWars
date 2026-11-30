@@ -216,12 +216,9 @@ begin
    if(map_ObstacleR>map_Sizeh)then map_ObstacleR:=map_Sizeh;
 end;
 
-
-
 procedure map_Seed2RandomBase;
 begin
-   g_global_randomI:= word(map_seed);
-   g_global_randomP:= byte(map_seed);
+   g_random_SeedSet(integer(map_seed));
 end;
 
 procedure map_BaseVars(setRandom:boolean);
@@ -301,7 +298,7 @@ begin
    ro^:=t1;
    t0:=round(map_SizeH/2.5);
    t1:=round(map_SizeH/1.8);
-   ri^:=t0+g_global_random(t1-t0);
+   ri^:=t0+g_random(t1-t0);
 end;
 
 
@@ -612,8 +609,8 @@ begin
       while(attempts<max_attempts)do
       begin
          attempts+=1;
-         ix:=u+g_global_random(b);
-         iy:=u+g_global_random(b);
+         ix:=u+g_random(b);
+         iy:=u+g_random(b);
 
          map_symmetryPoints2(@ix,@iy,@sx,@sy,base_r1);
 
@@ -833,8 +830,8 @@ begin
          attempts+=1;
          if(attempts>=max_attempts)then exit;
 
-         ix:=bb0+g_global_random(bb1);
-         iy:=bb0+g_global_random(bb1);
+         ix:=bb0+g_random(bb1);
+         iy:=bb0+g_random(bb1);
 
          map_symmetryPoints(ix,iy,@sx,@sy);
 
@@ -949,8 +946,8 @@ begin
    while(attempts>0)do
    begin
       attempts-=1;
-      ix:=g_global_randomx(ix,map_Size1);
-      iy:=g_global_randomx(iy,map_Size1);
+      ix:=g_randomx(ix,map_Size1);
+      iy:=g_randomx(iy,map_Size1);
       borderDist:=min2i(min2i(ix-irO,map_size1-(ix+irO)),min2i(iy-irO,map_size1-(iy+irO)));
       if(0<=borderDist)and(borderDist<=map_ObstaclesGap)then continue;
 

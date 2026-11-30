@@ -42,7 +42,8 @@ ai_HaveTransport,
 ai_SmartTarget,
 ai_useInvis,
 ai_NeedMaxTowers,
-ai_KotH
+ai_KotH,
+ai_PlayerPrimary
                      : boolean;
 
 ai_generator_kp,
@@ -260,11 +261,11 @@ begin
 
       with ai_TeamAlarms[team,a] do
       begin
-         aia_x    :=ax;
-         aia_y    :=ay;
-         aia_limit:=alimit;
-         aia_base :=abase;
-         aia_zone :=apfzone;
+         aia_x     :=ax;
+         aia_y     :=ay;
+         aia_limit :=alimit;
+         aia_base  :=abase;
+         aia_zone  :=apfzone;
       end;
    end;
 end;
@@ -280,7 +281,11 @@ begin
            if(g_PlayersGame[i].state=ps_None)then continue;
            if(g_PlayersGame[i].team=g_PlayersGame[p].team)then continue;
         end;
-        ai_Alarm_SetForTeam(g_PlayersGame[p].team,map_PlayerStartX[i],map_PlayerStartY[i],1,base_r1,true,map_GetZone(map_PlayerStartX[i],map_PlayerStartY[i]));
+        ai_Alarm_SetForTeam(g_PlayersGame[p].team,
+                            map_PlayerStartX[i],
+                            map_PlayerStartY[i],
+                            1,base_r1,true,
+                            map_GetZone(map_PlayerStartX[i],map_PlayerStartY[i]));
      end;
 end;
 
@@ -560,6 +565,8 @@ begin
       ai_SmartTarget       :=((aip_flags and aif_army_smart_Target)>0)and(uid_CanAttack);
 
       ai_useInvis          :=((aip_flags and aif_ability_invis)>0);
+
+      ai_PlayerPrimary     :=((aip_flags and aif_camp_PlayerPrimary)>0);
    end;
 
    FillChar(ai_GroupAll_ucount,SizeOf(ai_GroupAll_ucount),0);
@@ -1382,10 +1389,11 @@ begin
          //writeln(playerN,' pause=',aip_pause_attack,' timer=',aip_timer_attack,' - armyL=',armylimit,' maxLimitB=',aic_MaxLimitBorder,' : curLimitC=',units_bld_lc[false],' MaxUnitLimit=',aip_MaxUnitLimit);
          //writeln(aip_timer_detection);
          //writeln(playerN,' ',aip_timer_attack,' ',(aip_flags and aif_army_early_attack0)>0,' ',(aip_flags and aif_army_early_attack1)>0,' ',aip_MaxUnitMinPart);
-         writeln(playerN,' delay_attack=',aip_delay_attack,' timer_attack=',aip_timer_attack,' aip_pause_attack=',aip_pause_attack,' MaxAttackLimit=',aip_MaxAttackLimit,' LP.units_bld_lc=',g_PlayersGame[LocalPlayer].units_bld_lc[false],' bld_l[true]=',units_bld_l[true],' bld_l[false]',units_bld_l[false]);
+         //writeln(playerN,' delay_attack=',aip_delay_attack,' timer_attack=',aip_timer_attack,' aip_pause_attack=',aip_pause_attack,' MaxAttackLimit=',aip_MaxAttackLimit,' LP.units_bld_lc=',g_PlayersGame[LocalPlayer].units_bld_lc[false],' bld_l[true]=',units_bld_l[true],' bld_l[false]',units_bld_l[false]);
+         //writeln(playerN,' res_energyl_cur=',res_energyl_cur,' res_energyl_max=',res_energyl_max,' aip_MaxEnergy=',aip_MaxEnergy);
         // writeln('aip_MaxUpgradeLevel=',aip_MaxUpgradeLevel,' isrevealed=',isrevealed);
         // writeln('aip_timer_detection=',aip_timer_detection,' aip_timer_magic=',aip_timer_magic,' aip_timer_superweapon=',aip_timer_superweapon);
-      end;   }
+      end; }
 
       if(aip_timer_detection  >0)then aip_timer_detection  -=1;
       if(aip_timer_magic      >0)then aip_timer_magic      -=1;

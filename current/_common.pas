@@ -585,6 +585,15 @@ end;
 procedure player_LogAdd(ptarget,amtype,adatat,adatau:byte;astr:shortstring;ax,ay:integer);
 {$IFDEF _FULLGAME}
 var POVPlayer:byte;
+function CheckUIReaction:boolean;
+begin
+   CheckUIReaction:=false;
+   case (POVPlayer<=LastPlayer) of
+   true : if(ptarget=POVPlayer)then
+            if(amtype in lmts_last_events)then CheckUIReaction:=true;
+   false: if(amtype in lmts_common_list)and(ptarget=0)then CheckUIReaction:=true;
+   end;
+end;
 {$ENDIF}
 begin
    if(ptarget>LastPlayer)then exit;
@@ -670,6 +679,10 @@ lmt_markAttack       : if(player_LogCheckNearEvent(ptarget,fr_fps1,ax,ay,[amtype
             rpls_log_c+=1;
 
         {$IFDEF _FULLGAME}
+        if(net_status<>ns_none)or(not g_started)
+        then POVPlayer:=LocalPlayer
+        else POVPlayer:=UIPlayer;
+
         if(not ServerSide)then
           case g_started of
           false: case amtype of
@@ -677,31 +690,28 @@ lmt_markAttack       : if(player_LogCheckNearEvent(ptarget,fr_fps1,ax,ay,[amtype
                  lmt_game_StartsIn     : g_LobbyTimer:=adatau*fr_fps1-1;
                  lmt_game_BreakStarting: g_LobbyTimer:=0;
                  end;
-          true : case amtype of
-                 lmt_player_leave,
-                 lmt_player_timeout  : if(adatau<=LastPlayer)then
-                                         with g_PlayersGame[adatau] do state:=ps_none;
-                 lmt_player_connected: if(adatau<=LastPlayer)then
-                                         with g_PlayersGame[adatau] do
-                                         begin
-                                            name      :=astr;
-                                            state     :=ps_human;
-                                            isobserver:=true;
-                                         end;
-                 lmt_other_UACStrike : with log_l[log_i] do
-                                         ability_UACStrike_missile(lm_data_u,c2i(lm_string[1]+lm_string[2]),
-                                                                             c2i(lm_string[3]+lm_string[4]),lm_x,lm_y);
-                 end;
+          true : if(CheckUIReaction)then
+                   case amtype of
+                   lmt_player_leave,
+                   lmt_player_timeout  : if(adatau<=LastPlayer)then
+                                           with g_PlayersGame[adatau] do state:=ps_none;
+                   lmt_player_connected: if(adatau<=LastPlayer)then
+                                           with g_PlayersGame[adatau] do
+                                           begin
+                                              name      :=astr;
+                                              state     :=ps_human;
+                                              isobserver:=true;
+                                           end;
+                   lmt_other_UACStrike : with log_l[log_i] do
+                                           ability_UACStrike_missile(lm_data_u,c2i(lm_string[1]+lm_string[2]),
+                                                                               c2i(lm_string[3]+lm_string[4]),lm_x,lm_y);
+                   end;
           end;
 
-        if(net_status<>ns_none)or(not g_started)
-        then POVPlayer:=LocalPlayer
-        else POVPlayer:=UIPlayer;
+        if(CheckUIReaction)then ui_log_LastTimer:=min2i(ui_log_LastTimer+ui_log_TimeLast,ui_log_TimeMax);
+
         if(ptarget=POVPlayer)then
         begin
-           if(amtype in lmts_last_events)then
-             ui_log_LastTimer:=min2i(ui_log_LastTimer+ui_log_TimeLast,ui_log_TimeMax);
-
            menu_update:=true;
 
            if(rpls_pstate<>rpls_read)
@@ -1336,50 +1346,49 @@ end;
 //   RANDOM
 //
 
-// GLOBAL
-
-function g_global_random(m:integer):integer;
+procedure g_random_SeedSet(seed:integer);
 begin
-   g_global_randomP+=1;
-   g_global_randomI:=g_global_randomI*g_random_a+g_random_table[g_global_randomP];
-   if(m=0)
-   then g_global_random:=0
-   else g_global_random:=abs(integer(g_global_randomI) mod m);
+   g_randomI:=word(seed);
+   g_randomP:=byte(seed);
 end;
 
-function g_global_randomx(x,m:integer):integer;
+procedure g_random_SeedSave;
+begin
+   g_randomIS:=g_randomI;
+   g_randomPS:=g_randomP;
+end;
+
+procedure g_random_SeedRestore;
+begin
+   g_randomI:=g_randomIS;
+   g_randomP:=g_randomPS;
+end;
+
+function g_random(m:integer):integer;
+begin
+   g_randomP+=1;
+   g_randomI:=g_randomI*g_random_a+g_random_table[g_randomP];
+   if(m=0)
+   then g_random:=0
+   else g_random:=abs(integer(g_randomI) mod m);
+end;
+
+function g_randomx(x,m:integer):integer;
 begin
    if(m=0)
-   then g_global_randomx:=0
+   then g_randomx:=0
    else
    begin
-      g_global_randomI+=word(x);
-      g_global_randomx:=g_global_random(m);
+      g_randomI+=word(x);
+      g_randomx:=g_random(m);
    end;
 end;
 
-function g_global_randomr(r:integer):integer;
+function g_randomr(r:integer):integer;
 begin
    if(r=0)
-   then g_global_randomr:=0
-   else g_global_randomr:=g_global_random(r)-g_global_random(r);
-end;
-
-// LOCAL
-
-function g_local_random(m:integer):integer;
-begin
-   g_local_RandomI+=1;
-   if(m=0)
-   then g_local_random:=0
-   else g_local_random:=g_random_table[g_local_RandomI] mod m;
-end;
-
-function g_local_randomR(r:integer):integer;
-begin
-   if(r=0)
-   then g_local_randomR:=0
-   else g_local_randomR:=g_local_random(r)-g_local_random(r);
+   then g_randomr:=0
+   else g_randomr:=g_random(r)-g_random(r);
 end;
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -1676,6 +1685,9 @@ begin
 
    if((flags and wtr_light   )=0)and    (tu^.uid^.uid_islight   )then exit;
    if((flags and wtr_heavy   )=0)and not(tu^.uid^.uid_islight   )then exit;
+
+   if((flags and wtr_hell    )=0)and   (tu^.uid^.uid_race=r_hell)then exit;
+   if((flags and wtr_uac     )=0)and   (tu^.uid^.uid_race=r_uac )then exit;
 
    if(not skipFlyCheck)then
    begin

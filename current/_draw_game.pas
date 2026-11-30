@@ -909,6 +909,16 @@ begin
          for iy:=0 to 11 do draw_text(vid_screen,ix,230+iy*10,b2s(units_ucl_e[false,iy])+' '+b2s(units_ucl_s [false,iy]), ta_LU,255, c);
       end; }
 
+   {if(UIPlayer<=LastPlayer)then
+     with g_PlayersGame[UIPlayer] do
+       for u:=0 to ai_LastAlarm do
+         with ai_TeamAlarms[team,u] do
+           if(aia_limit>0)then
+           begin
+              lineColor(vid_screen,aia_x-ui_cam_x,aia_y-ui_cam_y,vid_vw div 2,vid_vh div 2,c_yellow);
+              circleColor(vid_screen,aia_x-ui_cam_x,aia_y-ui_cam_y,100,c_yellow);
+           end;      }
+
    if(InputAction(iact_Control))then
    for u:=1 to MaxUnits do
     with g_units[u] do

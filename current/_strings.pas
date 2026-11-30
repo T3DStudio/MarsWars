@@ -674,14 +674,15 @@ begin
    str_BaseFlags2Str:='';
 
    CheckFlags(wtr_hits_d,wtr_hits_a+
-                         wtr_hits_h  ,@str_attr_dead  ,@str_attr_alive   ,false);
-   CheckFlags(wtr_unit  ,wtr_building,@str_attr_unit  ,@str_attr_building,false);
-   CheckFlags(wtr_bio   ,wtr_mech    ,@str_attr_bio   ,@str_attr_mech    ,false);
-   CheckFlags(wtr_light ,wtr_heavy   ,@str_attr_light ,@str_attr_heavy   ,false);
-   CheckFlags(wtr_ground,wtr_fly     ,@str_attr_ground,@str_attr_fly     ,false);
+                         wtr_hits_h  ,@str_attr_dead   ,@str_attr_alive   ,false);
+   CheckFlags(wtr_unit  ,wtr_building,@str_attr_unit   ,@str_attr_building,false);
+   CheckFlags(wtr_bio   ,wtr_mech    ,@str_attr_bio    ,@str_attr_mech    ,false);
+   CheckFlags(wtr_light ,wtr_heavy   ,@str_attr_light  ,@str_attr_heavy   ,false);
+   CheckFlags(wtr_ground,wtr_fly     ,@str_attr_ground ,@str_attr_fly     ,false);
+   CheckFlags(wtr_hell  ,wtr_uac     ,@str_race[r_hell],@str_race[r_uac]  ,false);
 
    if(length(str_BaseFlags2Str)=0)then
-   CheckFlags(wtr_ground,wtr_fly     ,@str_attr_ground,@str_attr_fly     ,true );
+   CheckFlags(wtr_ground,wtr_fly     ,@str_attr_ground ,@str_attr_fly     ,true );
 
    if(length(str_BaseFlags2Str)>0)then str_BaseFlags2Str:='['+str_BaseFlags2Str+tc_default+']';
 end;

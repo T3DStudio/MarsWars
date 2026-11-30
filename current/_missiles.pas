@@ -233,9 +233,11 @@ begin
 
               if(tu<>nil)then
               begin
-                 g_local_randomI:=byte(g_tick+word(m));
-                 m_tox-=sign(tu^.x-m_x)*g_local_random(tu^.uid^.uid_missileR1);
-                 m_toy-=sign(tu^.y-m_y)*g_local_random(tu^.uid^.uid_missileR1);
+                 g_Random_SeedSave;
+                 g_Random_SeedSet(g_tick+word(m));
+                 m_tox-=sign(tu^.x-m_x)*g_random(tu^.uid^.uid_missileR1);
+                 m_toy-=sign(tu^.y-m_y)*g_random(tu^.uid^.uid_missileR1);
+                 g_Random_SeedRestore;
               end;
 
               if(m_tar<=0)or(mid_base_SplashR>0)
@@ -323,7 +325,7 @@ begin
           if(tu^.buffs[ub_Teleported]>0)
           then m_homing:=mh_none
           else
-            if(max2i(abs(tu^.x-m_tox),abs(tu^.y-m_toy))>tu^.uid^.uid_missileR1)then
+            if(max2i(abs(tu^.x-m_tox),abs(tu^.y-m_toy))>tu^.uid^.uid_missileR1){or(tu^.speed>0)}then
               case m_homing of
               mh_magnetic : begin
                                m_tox:=tu^.x-(sign(tu^.x-m_tox)*tu^.uid^.uid_missileRh);

@@ -1586,7 +1586,7 @@ begin
 
    // Test mode
    {$IFDEF TESTMODE}
-   if(TestMode>0)then
+   if(TestMode>1)then
    begin
       //if(InputActionPressed(iAct_test_debug0))then debuglog_Clear;
       //if(InputActionPressed(iAct_test_debug1))then debuglog_Write;

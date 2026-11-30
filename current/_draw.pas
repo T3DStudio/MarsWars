@@ -36,7 +36,7 @@ begin
 end;
 
 procedure game_Draw;
-var n:integer;
+//var i,n:integer;
 begin
    ui_blink_timer1+=1;ui_blink_timer1:=ui_blink_timer1 mod ui_blink_period1;
    ui_blink_timer2+=1;ui_blink_timer2:=ui_blink_timer2 mod ui_blink_period2;
@@ -68,6 +68,13 @@ begin
    //_drawMWSModel(@spr_HCommandCenter);
    if(TestMode>1)then
    begin
+       //n:=0;
+     {
+     if(UIPlayer<=LastPlayer)then
+       with g_PlayersGame[UIPlayer] do
+         for i:=0 to ai_LastAlarm do
+           with ai_TeamAlarms[team,i] do
+             if(aia_limit>0)then n+=1;    }
 
      { if(InputAction(iact_Alt))then
       begin
@@ -96,7 +103,7 @@ begin
      i2s(m_brush),
      ta_RB,255, c_white);
 
-     n:=50;
+     //n:=50;
 
    draw_text(vid_screen,ui_cam_w,ui_cam_h-30,
     w2s(test_ScreenSpritesS)+' '+tc_nl1+

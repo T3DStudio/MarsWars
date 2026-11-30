@@ -2,9 +2,9 @@
 {$IFDEF _FULLGAME}   // FULL GAME
   {$APPTYPE CONSOLE}
   {$DEFINE TESTMODE}
-  //{$DEFINE NONETINTEST}
+  {$DEFINE NONETINTEST}
   //{$DEFINE DOCGEN}
-  //{$APPTYPE GUI}
+  {$APPTYPE GUI}
 {$ELSE}              // DED SERVER
   {$APPTYPE CONSOLE}
 {$ENDIF}
@@ -66,22 +66,8 @@ uses SysUtils, SDL, SDL_Net,crt
 
 {$R *.res}
 
-//var t:byte;
-
 begin
    game_Init;
-
-   {for t:=1 to length(str_menu_Scirmish) do
-     write(ord(str_menu_Scirmish[t]),' ');
-   writeln;
-
-   writeln('* ',length(str_menu_Scirmish),' ',str_menu_Scirmish);
-   writeln('* ',length(lang_UTF81b2b(str_menu_Scirmish)),' ',lang_UTF81b2b(str_menu_Scirmish,true));
-
-   readln;
-
-   halt; }
-
 
    while(game_Cycle)do
    begin

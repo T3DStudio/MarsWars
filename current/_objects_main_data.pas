@@ -119,7 +119,7 @@ begin
 UID_HKeep,
 UID_HAKeep:
 begin
-   uid_MaxHits1        := 12000;
+   uid_MaxHits1        := 15000;
    uid_req_EnergyLevel := 1000;
    uid_r               := 66;
    uid_uibtn           := 0;
@@ -153,7 +153,7 @@ end;
 // UNIT&UPGRADES PRODS
 UID_HGate:
 begin
-   uid_MaxHits1        := 8000;
+   uid_MaxHits1        := 10000;
    uid_req_EnergyLevel := 350;
    uid_r               := 60;
    uid_uibtn           := 1;
@@ -172,7 +172,7 @@ end;
 
 UID_HPools:
 begin
-   uid_MaxHits1        := 8000;
+   uid_MaxHits1        := 10000;
    uid_req_EnergyLevel := 350;
    uid_r               := 53;
    uid_uibtn           := 5;
@@ -190,7 +190,7 @@ end;
 // TECH
 UID_HMonastery:
 begin
-   uid_MaxHits1        := 12000;
+   uid_MaxHits1        := 15000;
    uid_req_EnergyLevel := 1200;
    uid_r               := 65;
    uid_uibtn           := 9;
@@ -204,7 +204,7 @@ begin
 end;
 UID_HPentagram:
 begin
-   uid_MaxHits1        := 12000;
+   uid_MaxHits1        := 15000;
    uid_req_EnergyLevel := 1200;
    uid_r               := 65;
    uid_uibtn           := 10;
@@ -219,7 +219,7 @@ begin
 end;
 UID_HFortress:
 begin
-   uid_MaxHits1        := 12000;
+   uid_MaxHits1        := 15000;
    uid_req_EnergyLevel := 1200;
    uid_r               := 86;
    uid_uibtn           := 11;
@@ -402,17 +402,15 @@ end;
 UID_Knight    :
 begin
    {
-   2 2000 2      20  400
-                 25  350
-                 30  300
    3 3000 3      60  200
                  40  400
+                 35  450
                  30  500 +
                  25  550
                  20  600
    }
    uid_MaxHits1        := 3000;
-   uid_req_EnergyLevel := 500;
+   uid_req_EnergyLevel := 450;
    uid_r               := 14;
    uid_MSpeed_Base     := 10;
    uid_Armor_upgr1     := upgr_hell_UnitArmor;
@@ -422,25 +420,25 @@ begin
    uid_uibtn           := 2;
    uid_PainState_Base  := 10;
    uid_PainState_upgr  := upgr_hell_PainFactor;
-   uid_ProdTimeSec     := ptime1h;
+   uid_ProdTimeSec     := ptime1h+ptimeq;
    uid_LimitUse        := ul3;
    uid_islight         := true;
-   uid_arms_BonusAntiUnitRange:=25;
-   SetWeapon(0,wpt_missle   ,aw_srange,0,0          ,fr_fpst2 ,MID_Baron,0,0,upgr_hell_DistDamage1,UpgradeDamageBonus1,wtrset_enemy_alive_ground,wpr_any,uids_all-[UID_Knight,UID_Baron],[],0,0,0,dm_AntiUnitLight1h);
-   SetWeapon(1,wpt_directdmg,aw_dmelee,0,BaseDamage2,fr_fpst2 ,0        ,0,0,upgr_hell_MeleeDamage,UpgradeDamageBonus1,wtrset_enemy_alive_ground,wpr_any,         [UID_Knight,UID_Baron],[],0,0,0,dm_AntiUnitLight1h);
+   SetWeapon(0,wpt_missle   ,aw_srange,0,0          ,fr_fpst2 ,MID_Baron,0,0,upgr_hell_DistDamage1,UpgradeDamageBonus1,wtrset_enemy_alive_ground,wpr_any,uids_all-[UID_Knight,UID_Baron],[],0,0,0,dm_BaronKnight);
+   SetWeapon(1,wpt_directdmg,aw_dmelee,0,BaseDamage2,fr_fpst2 ,0        ,0,0,upgr_hell_MeleeDamage,UpgradeDamageBonus1,wtrset_enemy_alive_ground,wpr_any,         [UID_Knight,UID_Baron],[],0,0,0,0);
 end;
 UID_Baron     :
 begin
    {
    4 4000 4      20 800
                  30 700 +
+                 35 650
                  40 600
                  60 400
                  80 200
      5000 3
    }
    uid_MaxHits1        := 5000;
-   uid_req_EnergyLevel := 700;
+   uid_req_EnergyLevel := 650;
    uid_r               := 14;
    uid_MSpeed_Base     := 10;
    uid_Armor_upgr1     := upgr_hell_UnitArmor;
@@ -450,12 +448,11 @@ begin
    uid_uibtn           := 3;
    uid_PainState_Base  := 12;
    uid_PainState_upgr  := upgr_hell_PainFactor;
-   uid_ProdTimeSec     := ptime1h;
+   uid_ProdTimeSec     := ptime1h+ptimeq;
    uid_LimitUse        := ul4;
    uid_islight         := false;
-   uid_arms_BonusAntiUnitRange:=50;
-   SetWeapon(0,wpt_missle   ,aw_srange,0,0          ,fr_fpst2  ,MID_Baron,0,0,upgr_hell_DistDamage1,UpgradeDamageBonus1,wtrset_enemy_alive_ground,wpr_any,uids_all-[UID_Knight,UID_Baron],[],0,0,0,dm_AntiUnitLight1h);
-   SetWeapon(1,wpt_directdmg,aw_dmelee,0,BaseDamage2,fr_fpst2  ,0        ,0,0,upgr_hell_MeleeDamage,UpgradeDamageBonus1,wtrset_enemy_alive_ground,wpr_any,         [UID_Knight,UID_Baron],[],0,0,0,dm_AntiUnitLight1h);
+   SetWeapon(0,wpt_missle   ,aw_srange,0,0          ,fr_fpst2  ,MID_Baron,0,0,upgr_hell_DistDamage1,UpgradeDamageBonus1,wtrset_enemy_alive       ,wpr_any,uids_all-[UID_Knight,UID_Baron],[],0,0,0,dm_BaronKnight);
+   SetWeapon(1,wpt_directdmg,aw_dmelee,0,BaseDamage2,fr_fpst2  ,0        ,0,0,upgr_hell_MeleeDamage,UpgradeDamageBonus1,wtrset_enemy_alive_ground,wpr_any,         [UID_Knight,UID_Baron],[],0,0,0,0);
 end;
 UID_Revenant   :
 begin
@@ -1121,7 +1118,7 @@ end;
 UID_HBarracks,
 UID_UBarracks:
 begin
-   uid_MaxHits1        := 8000;
+   uid_MaxHits1        := 10000;
    uid_r               := 60;
    uid_ProdTimeSec     := ptime2;
    uid_isbuilding      := true;
@@ -1152,7 +1149,7 @@ UID_UBarracks: begin
 end;
 UID_UFactory:
 begin
-   uid_MaxHits1        := 8000;
+   uid_MaxHits1        := 10000;
    uid_req_EnergyLevel := 350;
    uid_r               := 60;
    uid_uibtn           := 4;
@@ -1167,7 +1164,7 @@ begin
 end;
 UID_UWeaponFactory:
 begin
-   uid_MaxHits1        := 8000;
+   uid_MaxHits1        := 10000;
    uid_req_EnergyLevel := 350;
    uid_r               := 62;
    uid_uibtn           := 5;
@@ -1184,7 +1181,7 @@ end;
 // BASE TECH
 UID_UScienceCenter :
 begin
-   uid_MaxHits1        := 12000;
+   uid_MaxHits1        := 15000;
    uid_req_EnergyLevel := 1200;
    uid_r               := 86;
    uid_uibtn           := 10;
@@ -1196,7 +1193,7 @@ begin
 end;
 UID_UComputerStation:
 begin
-   uid_MaxHits1        := 12000;
+   uid_MaxHits1        := 15000;
    uid_req_EnergyLevel := 1200;
    uid_r               := 70;
    uid_uibtn           := 11;
@@ -1266,7 +1263,8 @@ begin
    uid_ProdTimeSec     := ptime10;
    uid_Armor_upgr1     := upgr_uac_BuildArmor;
    uid_LimitUse        := ul12;
-   uid_req_uid1        := UID_UComputerStation;
+   uid_req_uid1        := UID_UScienceCenter;
+   uid_req_uid2        := UID_UComputerStation;
    uid_ability1        := uab_UACStrike;
    uid_ability3        := uab_LvlUpURMStation;
    uid_isbuilding      := true;
@@ -1672,8 +1670,8 @@ MID_Baron,
 MID_Mancubus,
 MID_YPlasma,
 MID_BPlasma,
-MID_CyberRocket    : mid_speed       :=13;
 MID_FTower,
+MID_CyberRocket    : mid_speed       :=13;
 MID_Revenant,
 MID_URocket1S,
 MID_URocket1,
@@ -1771,7 +1769,7 @@ end;
 
 procedure InitDMODs;
 procedure SetDMOD(dm,n:byte;factor:integer;flags:cardinal);
-procedure CorrentFlags(f1,f2:cardinal);
+procedure CorrectFlags(f1,f2:cardinal);
 begin
   if ((flags and f1)=0)
   and((flags and f2)=0)then flags:=flags or f1 or f2;
@@ -1779,13 +1777,14 @@ end;
 begin
    with g_DamageMods[dm][n] do
    begin
-      CorrentFlags(wtr_unit ,wtr_building);
-      CorrentFlags(wtr_bio  ,wtr_mech    );
-      CorrentFlags(wtr_light,wtr_heavy   );
-      CorrentFlags(wtr_fly  ,wtr_ground  );
+      CorrectFlags(wtr_unit ,wtr_building);
+      CorrectFlags(wtr_bio  ,wtr_mech    );
+      CorrectFlags(wtr_light,wtr_heavy   );
+      CorrectFlags(wtr_fly  ,wtr_ground  );
+      CorrectFlags(wtr_hell ,wtr_uac     );
 
       dm_Factor:=factor;
-      dm_TargetFlags :=flags
+      dm_TargetFlags:=flags
    end;
 end;
 begin
@@ -1797,15 +1796,13 @@ begin
    SetDMOD(dm_AntiUnitBioLight2,0,200,wtr_unit    +wtr_bio +wtr_light           );
    SetDMOD(dm_AntiUnitBio1h    ,0,150,wtr_unit    +wtr_bio                      );
    SetDMOD(dm_AntiUnitBio1h    ,1, 50,wtr_building                              );
-   SetDMOD(dm_AntiUnitBio2     ,0,200,wtr_unit    +wtr_bio                      );
-   SetDMOD(dm_AntiUnitBio2     ,1, 50,wtr_building                              );
    SetDMOD(dm_AntiUnitMech2    ,0,200,wtr_unit    +wtr_mech                     );
-   SetDMOD(dm_AntiUnitLight1h  ,0,150,wtr_unit             +wtr_light           );
    SetDMOD(dm_AntiFly2         ,0,200,                                wtr_fly   );
-   SetDMOD(dm_AntiGroundLight2 ,0,200,                      wtr_light+wtr_ground);
    SetDMOD(dm_RSMShot          ,0,400,wtr_building                              );
    SetDMOD(dm_Mancubus         ,0,400,wtr_building                              );
-   SetDMOD(dm_Mancubus         ,1,150,wtr_unit    +wtr_bio +wtr_heavy+wtr_ground);
+   //SetDMOD(dm_Mancubus         ,1,150,wtr_unit    +wtr_bio +wtr_heavy+wtr_ground);
+   SetDMOD(dm_BaronKnight      ,0,150,wtr_unit    +wtr_light                    );
+   SetDMOD(dm_BaronKnight      ,1, 50,                      wtr_heavy+          wtr_hell);
    SetDMOD(dm_Siege4           ,0,300,wtr_building                              );
    SetDMOD(dm_Lost             ,0, 50,             wtr_mech                     );
    SetDMOD(dm_BFG              ,0, 50,wtr_building                              );
@@ -2202,30 +2199,30 @@ begin
    for u:=0 to MaxUnits do g_punits[u]:=@g_units[u];
 
    // weapon target requirements set
-   //                                      wtr_owner_p wtr_owner_a wtr_owner_e wtr_hits_h wtr_hits_d wtr_hits_a wtr_bio wtr_mech wtr_unit wtr_building wtr_complete wtr_ncomplete wtr_ground wtr_fly wtr_light wtr_heavy;
-   wtrset_all                            :=wtr_owner_p+wtr_owner_a+wtr_owner_e+wtr_hits_h+wtr_hits_d+wtr_hits_a+wtr_bio+wtr_mech+wtr_unit+wtr_building+wtr_complete+wtr_ncomplete+wtr_ground+wtr_fly+wtr_light+wtr_heavy;
- //wtrset_enemy                          :=                        wtr_owner_e+wtr_hits_h+wtr_hits_d+wtr_hits_a+wtr_bio+wtr_mech+wtr_unit+wtr_building+wtr_complete+wtr_ncomplete+wtr_ground+wtr_fly+wtr_light+wtr_heavy;
-   wtrset_enemy_alive                    :=                        wtr_owner_e+wtr_hits_h           +wtr_hits_a+wtr_bio+wtr_mech+wtr_unit+wtr_building+wtr_complete+wtr_ncomplete+wtr_ground+wtr_fly+wtr_light+wtr_heavy;
- //wtrset_enemy_alive_light              :=                        wtr_owner_e+wtr_hits_h           +wtr_hits_a+wtr_bio+wtr_mech+wtr_unit+wtr_building+wtr_complete+wtr_ncomplete+wtr_ground+wtr_fly+wtr_light          ;
-   wtrset_enemy_alive_ground             :=                        wtr_owner_e+wtr_hits_h           +wtr_hits_a+wtr_bio+wtr_mech+wtr_unit+wtr_building+wtr_complete+wtr_ncomplete+wtr_ground        +wtr_light+wtr_heavy;
- //wtrset_enemy_alive_ground_light       :=                        wtr_owner_e+wtr_hits_h           +wtr_hits_a+wtr_bio+wtr_mech+wtr_unit+wtr_building+wtr_complete+wtr_ncomplete+wtr_ground        +wtr_light          ;
- //wtrset_enemy_alive_ground_heavy       :=                        wtr_owner_e+wtr_hits_h           +wtr_hits_a+wtr_bio+wtr_mech+wtr_unit+wtr_building+wtr_complete+wtr_ncomplete+wtr_ground        +          wtr_heavy;
- //wtrset_enemy_alive_ground_heavy_bio   :=                        wtr_owner_e+wtr_hits_h           +wtr_hits_a+wtr_bio         +wtr_unit+             wtr_complete+wtr_ncomplete+wtr_ground        +          wtr_heavy;
-   wtrset_enemy_alive_ground_mech        :=                        wtr_owner_e+wtr_hits_h           +wtr_hits_a+        wtr_mech+wtr_unit             +wtr_complete+wtr_ncomplete+wtr_ground        +wtr_light+wtr_heavy;
-   wtrset_enemy_alive_fly                :=                        wtr_owner_e+wtr_hits_h           +wtr_hits_a+wtr_bio+wtr_mech+wtr_unit+wtr_building+wtr_complete+wtr_ncomplete+           wtr_fly+wtr_light+wtr_heavy;
- //wtrset_enemy_alive_fly_mech           :=                        wtr_owner_e+wtr_hits_h           +wtr_hits_a+        wtr_mech+wtr_unit             +wtr_complete+wtr_ncomplete+           wtr_fly+wtr_light+wtr_heavy;
-   wtrset_enemy_alive_mech               :=                        wtr_owner_e+wtr_hits_h           +wtr_hits_a+        wtr_mech+wtr_unit             +wtr_complete+wtr_ncomplete+wtr_ground+wtr_fly+wtr_light+wtr_heavy;
- //wtrset_enemy_alive_buildings          :=                        wtr_owner_e+wtr_hits_h           +wtr_hits_a+                 wtr_unit+wtr_building+wtr_complete+wtr_ncomplete+wtr_ground+wtr_fly+wtr_light+wtr_heavy;
- //wtrset_enemy_alive_units              :=                        wtr_owner_e+wtr_hits_h           +wtr_hits_a+wtr_bio+wtr_mech+wtr_unit             +wtr_complete+wtr_ncomplete+wtr_ground+wtr_fly+wtr_light+wtr_heavy;
- //wtrset_enemy_alive_ground_buildings   :=                        wtr_owner_e+wtr_hits_h           +wtr_hits_a+                 wtr_unit+wtr_building+wtr_complete+wtr_ncomplete+wtr_ground        +wtr_light+wtr_heavy;
- //wtrset_enemy_alive_bio                :=                        wtr_owner_e+wtr_hits_h           +wtr_hits_a+wtr_bio+         wtr_unit+             wtr_complete+wtr_ncomplete+wtr_ground+wtr_fly+wtr_light+wtr_heavy;
- //wtrset_enemy_alive_bio_light          :=                        wtr_owner_e+wtr_hits_h           +wtr_hits_a+wtr_bio+         wtr_unit+             wtr_complete+wtr_ncomplete+wtr_ground+wtr_fly+wtr_light          ;
- //wtrset_enemy_alive_heavy_bio          :=                        wtr_owner_e+wtr_hits_h           +wtr_hits_a+wtr_bio+         wtr_unit+             wtr_complete+wtr_ncomplete+wtr_ground+wtr_fly+wtr_light          ;
- //wtrset_enemy_alive_ground_bio         :=                        wtr_owner_e+wtr_hits_h           +wtr_hits_a+wtr_bio+         wtr_unit+             wtr_complete+wtr_ncomplete+wtr_ground+        wtr_light+wtr_heavy;
- //wtrset_enemy_alive_ground_light_bio   :=                        wtr_owner_e+wtr_hits_h           +wtr_hits_a+wtr_bio+         wtr_unit+             wtr_complete+wtr_ncomplete+wtr_ground+        wtr_light          ;
-   wtrset_heal                           :=wtr_owner_p+wtr_owner_a            +wtr_hits_h                      +wtr_bio+         wtr_unit+wtr_building+wtr_complete+wtr_ncomplete+wtr_ground+wtr_fly+wtr_light+wtr_heavy;
-   wtrset_repair                         :=wtr_owner_p+wtr_owner_a            +wtr_hits_h                              +wtr_mech+wtr_unit+wtr_building+wtr_complete+wtr_ncomplete+wtr_ground+wtr_fly+wtr_light+wtr_heavy;
-   wtrset_resurect                       :=wtr_owner_p+wtr_owner_a+wtr_owner_e+           wtr_hits_d           +wtr_bio+wtr_mech+wtr_unit+wtr_building+wtr_complete+wtr_ncomplete+wtr_ground+wtr_fly+wtr_light+wtr_heavy;
+   //                                      wtr_owner_p wtr_owner_a wtr_owner_e wtr_hits_h wtr_hits_d wtr_hits_a wtr_bio wtr_mech wtr_unit wtr_building wtr_complete wtr_ncomplete wtr_ground wtr_fly wtr_light wtr_heavy wtr_hell wtr_uac;
+   wtrset_all                            :=wtr_owner_p+wtr_owner_a+wtr_owner_e+wtr_hits_h+wtr_hits_d+wtr_hits_a+wtr_bio+wtr_mech+wtr_unit+wtr_building+wtr_complete+wtr_ncomplete+wtr_ground+wtr_fly+wtr_light+wtr_heavy+wtr_hell+wtr_uac;
+ //wtrset_enemy                          :=                        wtr_owner_e+wtr_hits_h+wtr_hits_d+wtr_hits_a+wtr_bio+wtr_mech+wtr_unit+wtr_building+wtr_complete+wtr_ncomplete+wtr_ground+wtr_fly+wtr_light+wtr_heavy+wtr_hell+wtr_uac;
+   wtrset_enemy_alive                    :=                        wtr_owner_e+wtr_hits_h           +wtr_hits_a+wtr_bio+wtr_mech+wtr_unit+wtr_building+wtr_complete+wtr_ncomplete+wtr_ground+wtr_fly+wtr_light+wtr_heavy+wtr_hell+wtr_uac;
+ //wtrset_enemy_alive_light              :=                        wtr_owner_e+wtr_hits_h           +wtr_hits_a+wtr_bio+wtr_mech+wtr_unit+wtr_building+wtr_complete+wtr_ncomplete+wtr_ground+wtr_fly+wtr_light          +wtr_hell+wtr_uac;
+   wtrset_enemy_alive_ground             :=                        wtr_owner_e+wtr_hits_h           +wtr_hits_a+wtr_bio+wtr_mech+wtr_unit+wtr_building+wtr_complete+wtr_ncomplete+wtr_ground        +wtr_light+wtr_heavy+wtr_hell+wtr_uac;
+ //wtrset_enemy_alive_ground_light       :=                        wtr_owner_e+wtr_hits_h           +wtr_hits_a+wtr_bio+wtr_mech+wtr_unit+wtr_building+wtr_complete+wtr_ncomplete+wtr_ground        +wtr_light          +wtr_hell+wtr_uac;
+ //wtrset_enemy_alive_ground_heavy       :=                        wtr_owner_e+wtr_hits_h           +wtr_hits_a+wtr_bio+wtr_mech+wtr_unit+wtr_building+wtr_complete+wtr_ncomplete+wtr_ground        +          wtr_heavy+wtr_hell+wtr_uac;
+ //wtrset_enemy_alive_ground_heavy_bio   :=                        wtr_owner_e+wtr_hits_h           +wtr_hits_a+wtr_bio         +wtr_unit+             wtr_complete+wtr_ncomplete+wtr_ground        +          wtr_heavy+wtr_hell+wtr_uac;
+   wtrset_enemy_alive_ground_mech        :=                        wtr_owner_e+wtr_hits_h           +wtr_hits_a+        wtr_mech+wtr_unit             +wtr_complete+wtr_ncomplete+wtr_ground        +wtr_light+wtr_heavy+wtr_hell+wtr_uac;
+   wtrset_enemy_alive_fly                :=                        wtr_owner_e+wtr_hits_h           +wtr_hits_a+wtr_bio+wtr_mech+wtr_unit+wtr_building+wtr_complete+wtr_ncomplete+           wtr_fly+wtr_light+wtr_heavy+wtr_hell+wtr_uac;
+ //wtrset_enemy_alive_fly_mech           :=                        wtr_owner_e+wtr_hits_h           +wtr_hits_a+        wtr_mech+wtr_unit             +wtr_complete+wtr_ncomplete+           wtr_fly+wtr_light+wtr_heavy+wtr_hell+wtr_uac;
+   wtrset_enemy_alive_mech               :=                        wtr_owner_e+wtr_hits_h           +wtr_hits_a+        wtr_mech+wtr_unit             +wtr_complete+wtr_ncomplete+wtr_ground+wtr_fly+wtr_light+wtr_heavy+wtr_hell+wtr_uac;
+ //wtrset_enemy_alive_buildings          :=                        wtr_owner_e+wtr_hits_h           +wtr_hits_a+                 wtr_unit+wtr_building+wtr_complete+wtr_ncomplete+wtr_ground+wtr_fly+wtr_light+wtr_heavy+wtr_hell+wtr_uac;
+ //wtrset_enemy_alive_units              :=                        wtr_owner_e+wtr_hits_h           +wtr_hits_a+wtr_bio+wtr_mech+wtr_unit             +wtr_complete+wtr_ncomplete+wtr_ground+wtr_fly+wtr_light+wtr_heavy+wtr_hell+wtr_uac;
+ //wtrset_enemy_alive_ground_buildings   :=                        wtr_owner_e+wtr_hits_h           +wtr_hits_a+                 wtr_unit+wtr_building+wtr_complete+wtr_ncomplete+wtr_ground        +wtr_light+wtr_heavy+wtr_hell+wtr_uac;
+ //wtrset_enemy_alive_bio                :=                        wtr_owner_e+wtr_hits_h           +wtr_hits_a+wtr_bio+         wtr_unit+             wtr_complete+wtr_ncomplete+wtr_ground+wtr_fly+wtr_light+wtr_heavy+wtr_hell+wtr_uac;
+ //wtrset_enemy_alive_bio_light          :=                        wtr_owner_e+wtr_hits_h           +wtr_hits_a+wtr_bio+         wtr_unit+             wtr_complete+wtr_ncomplete+wtr_ground+wtr_fly+wtr_light          +wtr_hell+wtr_uac;
+ //wtrset_enemy_alive_heavy_bio          :=                        wtr_owner_e+wtr_hits_h           +wtr_hits_a+wtr_bio+         wtr_unit+             wtr_complete+wtr_ncomplete+wtr_ground+wtr_fly+wtr_light          +wtr_hell+wtr_uac;
+ //wtrset_enemy_alive_ground_bio         :=                        wtr_owner_e+wtr_hits_h           +wtr_hits_a+wtr_bio+         wtr_unit+             wtr_complete+wtr_ncomplete+wtr_ground+        wtr_light+wtr_heavy+wtr_hell+wtr_uac;
+ //wtrset_enemy_alive_ground_light_bio   :=                        wtr_owner_e+wtr_hits_h           +wtr_hits_a+wtr_bio+         wtr_unit+             wtr_complete+wtr_ncomplete+wtr_ground+        wtr_light          +wtr_hell+wtr_uac;
+   wtrset_heal                           :=wtr_owner_p+wtr_owner_a            +wtr_hits_h                      +wtr_bio+         wtr_unit+wtr_building+wtr_complete+wtr_ncomplete+wtr_ground+wtr_fly+wtr_light+wtr_heavy+wtr_hell+wtr_uac;
+   wtrset_repair                         :=wtr_owner_p+wtr_owner_a            +wtr_hits_h                              +wtr_mech+wtr_unit+wtr_building+wtr_complete+wtr_ncomplete+wtr_ground+wtr_fly+wtr_light+wtr_heavy+wtr_hell+wtr_uac;
+   wtrset_resurect                       :=wtr_owner_p+wtr_owner_a+wtr_owner_e+           wtr_hits_d           +wtr_bio+wtr_mech+wtr_unit+wtr_building+wtr_complete+wtr_ncomplete+wtr_ground+wtr_fly+wtr_light+wtr_heavy+wtr_hell+wtr_uac;
 
    InitUpgrades;
    InitAIDs;

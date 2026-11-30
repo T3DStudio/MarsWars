@@ -12,7 +12,8 @@ begin
      or(pTarget^.hits<=0)
      or(SkipInvisCheck)then
        case pTarget^.uid^.uid_isbuilding of
-       true : if((pDetector^.player^.aip_flags and aif_cheat_VisBuildings)>0)then begin ai_VisionOnUnit:=true;exit;end;
+       true : if((pDetector^.player^.aip_flags and aif_cheat_VisBuildings)>0)
+                                      and(pTarget^.buffs[ub_Invisibility]<=0)then begin ai_VisionOnUnit:=true;exit;end;
        false: if((pDetector^.player^.aip_flags and aif_cheat_VisUnits    )>0)then begin ai_VisionOnUnit:=true;exit;end;
        end;
    ai_VisionOnUnit:=CheckUnitTeamVision(pDetector^.player^.team,pTarget,SkipInvisCheck);
@@ -40,13 +41,15 @@ begin
            begin
               if((ud<srange)and not uid_AI_Melee)
               or(isfly)
-              //or(uid_isfly)
               or(mapZone=tu^.mapZone)then
-                if(ud<ai_enemy_d)then
-                begin
-                   ai_enemy_u:=tu;
-                   ai_enemy_d:=ud;
-                end;
+                if(tu^.player^.state<>ps_AI)
+                or((not ai_PlayerPrimary)and( (tu^.player^.aip_flags and aif_camp_PlayerPrimary)=0 ))
+                or(ud<=base_r1h)then
+                  if(ud<ai_enemy_d)then
+                  begin
+                     ai_enemy_u:=tu;
+                     ai_enemy_d:=ud;
+                  end;
 
               if (ud<base_r1h)
               and(tu^.uid^.uid_CanAttack)then aiu_limitaround_enemy+=tu^.uid^.uid_LimitUse;

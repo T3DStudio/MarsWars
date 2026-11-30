@@ -184,7 +184,7 @@ begin
        for i:=0 to ai_LastAlarm do
          with ai_TeamAlarms[team,i] do
            if(aia_limit>0)then
-             circleColor(ui_minimap,round(aia_x*map_MiniMap_cx),round(aia_y*map_MiniMap_cx),5,c_white);
+             circleColor(ui_minimap,round(aia_x*map_MiniMap_cx),round(aia_y*map_MiniMap_cx),4,c_yellow);
    {$ENDIF}
 
    draw_sdlsurface(tar       ,1,1,ui_minimap );

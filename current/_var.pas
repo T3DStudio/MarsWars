@@ -41,9 +41,10 @@ g_mids            : array[byte] of TMID;
 g_DamageMods      : array[byte] of TDamageMod;
 g_aids            : array[byte] of TUnitAbility;
 
-g_global_randomI  : word    = 0;
-g_global_randomP  : byte    = 0;
-g_local_RandomI   : byte    = 0;
+g_randomIS        : word    = 0;
+g_randomI         : word    = 0;
+g_randomPS        : byte    = 0;
+g_randomP         : byte    = 0;
 
 g_LobbyTimer      : integer = 0;
                   // [team,alarmN]

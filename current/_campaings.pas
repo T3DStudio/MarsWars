@@ -7,7 +7,10 @@ camp_AutoSavePrefix  = 'CampaignAutoSave_';
 
 procedure camp_Init;
 begin
-   camp_data.cd_lastm:=5;
+   camp_data.cd_lastm:=1;
+   {$IFDEF TESTMODE}
+   if(TestMode>1)then  camp_data.cd_lastm:=5;
+   {$ENDIF}
 
    // CAMPAINGS
    str_camp_clear;
@@ -229,7 +232,12 @@ begin
          end;
       end;
 
-      aip_MaxUpgradeLevel:=alevel_upgr*2;
+      case alevel_upgr of
+      0,
+      1 :  aip_MaxUpgradeLevel:=alevel_upgr;
+      2 :  aip_MaxUpgradeLevel:=3;
+      else aip_MaxUpgradeLevel:=4;
+      end;
 
       aip_pause_attack:=0;
       if(attackPause<0)
@@ -248,7 +256,7 @@ begin
      with LastCreatedUnitP^ do
      begin
         TeamVision[g_PlayersGame[LocalPlayer].team]:=fr_fps1*initVisionTime;
-        dir:=g_global_random(360);
+        dir:=(unum*79) mod 360;
      end;
 end;
 
@@ -256,7 +264,7 @@ procedure camp_CreateUnitAreaR(playeri:byte;un,ux,uy,ur:integer;uuid:byte;initVi
 begin
    while(un>0)do
    begin
-      camp_CreateUnit(playeri,ux-g_global_randomr(ur),uy-g_global_randomr(ur),uuid,initVisionTime);
+      camp_CreateUnit(playeri,ux-g_randomr(ur),uy-g_randomr(ur),uuid,initVisionTime);
       un-=1;
    end;
 end;
@@ -344,9 +352,10 @@ begin
                               cd_camp_skill,210,-1,aiflags);
                  with g_PlayersGame[p] do
                  begin
-                    aip_MaxUnitLimit  :=ul10*4;
+                    aip_MaxUnitLimit  :=ul20+ul5*cd_camp_skill;
                     aip_MaxAttackLimit:=0;
-                    aip_MaxTowers     :=4+cd_camp_skill*2;
+                    aip_MaxTowers     :=2+cd_camp_skill*3;
+                    aip_MinTowers     :=aip_MaxTowers;
                     aip_MaxEnergy     :=4000;
                  end;
 
@@ -443,7 +452,7 @@ begin
                               cd_camp_skill,0  ,-1, aiflags);
                  with g_PlayersGame[p] do
                  begin
-                    aip_MaxUnitLimit:=(40+cd_camp_skill*15)*ul1;
+                    aip_MaxUnitLimit:=(20+20*cd_camp_skill)*ul1;
                     aip_MaxAttackLimit:=(5+7*cd_camp_skill)*ul1;
                  end;
 
@@ -458,8 +467,7 @@ begin
                                                UID_HGate,
                                                UID_HPools,
                                                UID_HFTower,
-                                               UID_HMonastery,
-                                               UID_HEyeNest           ], MaxUnits,true );
+                                               UID_HMonastery         ], MaxUnits,true );
                  player_SetAllowedUnits   (p,[ UID_Demon,
                                                UID_Baron,
                                                UID_Revenant           ], 40      ,false);
@@ -484,7 +492,7 @@ begin
                               cd_camp_skill,0  ,-1, aiflags);
                  with g_PlayersGame[p] do
                  begin
-                    aip_MaxUnitLimit:=(40+cd_camp_skill*15)*ul1;
+                    aip_MaxUnitLimit:=(20+18*cd_camp_skill)*ul1;
                     aip_MaxAttackLimit:=(5+7*cd_camp_skill)*ul1;
                  end;
 
@@ -515,7 +523,7 @@ begin
                  with g_PlayersGame[p] do a_ability:=[uab_ToHAKeep,uab_ToHGate,uab_ToHPools];
               end;
           2 : begin ////////////////////   HELL vs HELL #3   //////////////////////////////////////////////////////////////////////////////
-                 camp_data.cd_NMTime:=fr_fps1*150;
+                 camp_data.cd_NMTime:=fr_fps1*120;
 
                  map_Seed         :=10666;
                  map_scenario     :=mc_ffa6;
@@ -551,7 +559,7 @@ begin
                           aif_ability_detection+
                           aif_ability_other+
                           aif_ability_TowerRush+
-                          aif_ability_invis+
+                          //aif_ability_invis+
                           aif_cheat_VisBuildings;
 
                  // PLAYER
@@ -582,8 +590,7 @@ begin
                                                UID_HPools,
                                                UID_HFTower,
                                                UID_HTeleport,
-                                               UID_HEyeNest,
-                                               UID_HEye,
+                                               //UID_HEye,
                                                UID_HMonastery,
                                                UID_HFortress,
                                                UID_Imp,
@@ -599,16 +606,16 @@ begin
                                                upgr_hell_Regeneration,
                                                upgr_hell_PainFactor ,
                                                upgr_hell_BuilderR,
-                                               upgr_hell_ADetection,
+                                               //upgr_hell_ADetection,
                                                upgr_hell_TowerR    ,
                                                upgr_hell_UnitSightR,
                                                upgr_hell_DistDamage2,
                                                upgr_hell_TeleportCD,
                                                upgr_hell_T2TNoCD,
-                                               upgr_hell_EvilEyeR,
+                                               //upgr_hell_EvilEyeR,
                                                upgr_hell_BuildRestore], 4       ,true);
 
-                 with g_PlayersGame[p] do a_ability:=[uab_ToHAKeep,uab_ToHGate,uab_ToHPools,uab_HEyeVision,uab_HEyeSpawn,uab_Teleport,uab_Recall];
+                 with g_PlayersGame[p] do a_ability:=[uab_ToHAKeep,uab_ToHGate,uab_ToHPools,uab_Teleport,uab_Recall];
 
                  // ALLY 1     Servants of Fire
                  p:=cd_p_ally1;
@@ -625,8 +632,8 @@ begin
                               cd_camp_skill,0  ,-1, aiflags);
                  with g_PlayersGame[p] do
                  begin
-                    aip_MaxUnitLimit  :=(40+15*cd_camp_skill)*ul1;
-                    aip_MaxAttackLimit:=ul10+ul10*cd_camp_skill;
+                    aip_MaxUnitLimit  :=(25+18*cd_camp_skill)*ul1;
+                    aip_MaxAttackLimit:=(5+12*cd_camp_skill)*ul1;
                     upgrs_cur[upgr_hell_Resurrect]:=1;
                  end;
 
@@ -636,10 +643,9 @@ begin
                  camp_CreateUnit(p,map_PlayerStartX[p]+150,map_PlayerStartY[p]+150,UID_HAKeep);
                  camp_CreateUnit(p,map_PlayerStartX[p]+200,map_PlayerStartY[p]    ,UID_HMonastery);
 
-                 camp_CreateUnitAreaR(p,5,map_PlayerStartX[p],map_PlayerStartY[p],100,UID_Imp     );
-                 camp_CreateUnitAreaR(p,1,map_PlayerStartX[p],map_PlayerStartY[p],100,UID_Archvile);
-                 camp_CreateUnitAreaR(p,3,map_PlayerStartX[p],map_PlayerStartY[p],100,UID_Mancubus);
-                 camp_CreateUnitAreaR(p,2,map_PlayerStartX[p],map_PlayerStartY[p],100,UID_Pain    );
+                 camp_CreateUnitAreaR(p,10,map_PlayerStartX[p],map_PlayerStartY[p],100,UID_Imp     );
+                 camp_CreateUnitAreaR(p,1 ,map_PlayerStartX[p],map_PlayerStartY[p],100,UID_Archvile);
+                 camp_CreateUnitAreaR(p,3 ,map_PlayerStartX[p],map_PlayerStartY[p],100,UID_Mancubus);
 
                  player_SetAllowedUnits   (p ,[ UID_HKeep,
                                                 UID_HAKeep,
@@ -649,10 +655,9 @@ begin
                                                 UID_HTeleport,
                                                 UID_HMonastery,
                                                 UID_Imp,
-                                                UID_Mancubus,
-                                                UID_Pain      ], MaxUnits,true);
+                                                UID_Mancubus  ], MaxUnits,true);
                  player_SetAllowedUnits   (p ,[ UID_Archvile  ], 1+cd_camp_skill ,false);
-                 player_SetAllowedUnits   (p ,[ UID_LostSoul  ], scirmish_MaxLost,false);
+                 //player_SetAllowedUnits   (p ,[ UID_LostSoul  ], scirmish_MaxLost,false);
 
                  player_SetAllowedUpgrades(p ,[ upgr_hell_DistDamage1,
                                                 upgr_hell_UnitArmor ,
@@ -685,8 +690,8 @@ begin
                               cd_camp_skill,0  ,-1, aiflags);
                  with g_PlayersGame[p] do
                  begin
-                    aip_MaxUnitLimit  :=(40+15*cd_camp_skill)*ul1;
-                    aip_MaxAttackLimit:=ul10+ul10*cd_camp_skill;
+                    aip_MaxUnitLimit  :=(25+18*cd_camp_skill)*ul1;
+                    aip_MaxAttackLimit:=(5+12*cd_camp_skill)*ul1;
                     res_energyl_cur+=1000;
                     res_energyl_max+=1000;
                     if((aip_flags and aif_base_suicide)=0)then
@@ -742,10 +747,11 @@ begin
                           aif_upgr_smart_order+
                           aif_ability_detection+
                           aif_ability_other+
-                          aif_ability_TowerRush+
-                          aif_ability_invis+
+                          //aif_ability_TowerRush+
+                          //aif_ability_invis+
                           aif_cheat_VisBuildings;
 
+                 if(cd_camp_skill>1)then aiflags+=aif_ability_TowerRush;
 
                  p:=cd_p_enemy1;
                  camp_SetPStart(p ,(map_Size1 div 5),(map_Size1 div 5));
@@ -759,9 +765,9 @@ begin
                               cd_camp_skill,0  ,-1, aiflags);
                  with g_PlayersGame[p] do
                  begin
-                    upgrs_cur[upgr_hell_Spectre]:=1;
-                    aip_MaxUnitLimit  :=(40+20*cd_camp_skill)*ul1;
-                    aip_MaxAttackLimit:=ul10+ul10*cd_camp_skill;
+                    //upgrs_cur[upgr_hell_Spectre]:=1;
+                    aip_MaxUnitLimit  :=(25+25*cd_camp_skill)*ul1;
+                    aip_MaxAttackLimit:=(5+12*cd_camp_skill)*ul1;
                  end;
 
                  camp_CreateUnit(p,map_PlayerStartX[p]    ,map_PlayerStartY[p]    ,UID_HAKeep,60);
@@ -787,7 +793,7 @@ begin
                                                 upgr_hell_BuildArmor,
                                                 upgr_hell_MeleeDamage,
                                                 upgr_hell_Regeneration,
-                                                upgr_hell_Spectre,
+                                                //upgr_hell_Spectre,
                                                 upgr_hell_PainFactor ,
                                                 upgr_hell_BuilderR,
                                                 upgr_hell_TowerR    ,
@@ -795,6 +801,7 @@ begin
                                                 upgr_hell_DistDamage2,
                                                 upgr_hell_TeleportCD,
                                                 upgr_hell_T2TNoCD,
+                                                upgr_hell_TowerBlink,
                                                 upgr_hell_BuildRestore], 4       ,true);
 
                  // ENEMY 2    Lords Of Horror
@@ -811,11 +818,11 @@ begin
                  with g_PlayersGame[p] do
                  begin
                     upgrs_cur[upgr_hell_TowerBlink]:=1;
-                    upgrs_cur[upgr_hell_TotemInvis]:=1;
+                    //upgrs_cur[upgr_hell_TotemInvis]:=1;
                     upgrs_cur[upgr_hell_Resurrect ]:=1;
-                    upgrs_cur[upgr_hell_BuildArmor]:=1+cd_camp_skill;
-                    aip_MaxUnitLimit  :=(45+17*cd_camp_skill)*ul1;
-                    aip_MaxAttackLimit:=ul10+ul10*cd_camp_skill;
+                    upgrs_cur[upgr_hell_BuildArmor]:=cd_camp_skill div 2;
+                    aip_MaxUnitLimit  :=(25+23*cd_camp_skill)*ul1;
+                    aip_MaxAttackLimit:=(5+12*cd_camp_skill)*ul1;
                  end;
 
                  camp_CreateUnit(p,map_PlayerStartX[p]    ,map_PlayerStartY[p]    ,UID_HAKeep,60);
@@ -834,9 +841,10 @@ begin
                                                 UID_HFTower,
                                                 UID_HTeleport,
                                                 UID_HMonastery,
-                                                UID_Baron     ], MaxUnits       ,true );
-                 player_SetAllowedUnits   (p ,[ UID_Archvile,
-                                                UID_HTotem    ], 1+cd_camp_skill,false);
+                                                UID_HTotem,
+                                                UID_Archvile          ], MaxUnits       ,true );
+                 //player_SetAllowedUnits   (p ,[ UID_Archvile,
+                 //                               UID_HTotem            ], 1+cd_camp_skill,false);
 
                  player_SetAllowedUpgrades(p ,[ upgr_hell_DistDamage1,
                                                 upgr_hell_UnitArmor ,
@@ -852,8 +860,7 @@ begin
                                                 upgr_hell_TeleportCD,
                                                 upgr_hell_T2TNoCD,
                                                 upgr_hell_BuildRestore,
-                                                upgr_hell_TowerBlink,
-                                                upgr_hell_TotemInvis  ], 4      ,true );
+                                                upgr_hell_TowerBlink  ], 4              ,true );
 
                  // ENEMY 3    Clan of Burning Sky
                  p:=cd_p_enemy3;
@@ -869,9 +876,9 @@ begin
                               cd_camp_skill,0  ,-1, aiflags);
                  with g_PlayersGame[p] do
                  begin
-                    aip_MaxUnitLimit  :=(45+20*cd_camp_skill)*ul1;
-                    aip_MaxAttackLimit:=ul10+ul10*cd_camp_skill;
-                    upgrs_cur[upgr_hell_TotemInvis]:=1;
+                    aip_MaxUnitLimit  :=(25+25*cd_camp_skill)*ul1;
+                    aip_MaxAttackLimit:=(5+12*cd_camp_skill)*ul1;
+                    //upgrs_cur[upgr_hell_TotemInvis]:=1;
                  end;
 
                  camp_CreateUnit(p,map_PlayerStartX[p]    ,map_PlayerStartY[p]    ,UID_HAKeep,60);
@@ -892,10 +899,11 @@ begin
                                                 UID_HFTower,
                                                 UID_HTeleport,
                                                 UID_HMonastery,
-                                                UID_HTotem,
                                                 UID_Cacodemon,
                                                 UID_Pain,
-                                                UID_LostSoul], MaxUnits        ,true);
+                                                UID_LostSoul], MaxUnits        ,true );
+                 player_SetAllowedUnits   (p ,[ UID_Archvile,
+                                                UID_HTotem  ], 1+cd_camp_skill ,false);
                  player_SetAllowedUnits   (p ,[ UID_LostSoul], scirmish_MaxLost,false);
                  player_SetAllowedUpgrades(p ,[ upgr_hell_DistDamage1,
                                                 upgr_hell_UnitArmor ,
@@ -910,6 +918,7 @@ begin
                                                 upgr_hell_DistDamage2,
                                                 upgr_hell_TeleportCD,
                                                 upgr_hell_T2TNoCD,
+                                                upgr_hell_TowerBlink,
                                                 upgr_hell_BuildRestore], 4       ,true);
               end;
           3 : begin ////////////////////   HELL vs HELL #4   //////////////////////////////////////////////////////////////////////////////
@@ -944,16 +953,17 @@ begin
                           aif_base_advanceOther+
                           aif_base_BuilderMove+
                           aif_base_DefendOwn+
-                          aif_army_scout+
-                          aif_army_scoutAggr+
+                          //aif_army_scout+
+                          //aif_army_scoutAggr+
                           aif_army_smart_order+
                           aif_army_smart_micro+
                           aif_army_smart_Target+
                           aif_upgr_smart_order+
                           aif_ability_detection+
-                          aif_ability_other+
-                          aif_ability_TowerRush+
-                          aif_ability_invis;
+                          aif_ability_other;
+
+                 if(cd_camp_skill>0)then aiflags+=aif_ability_TowerRush+aif_army_scout;
+                 if(cd_camp_skill>1)then aiflags+=aif_ability_invis+aif_army_scoutAggr;
 
                  map_PlayerStartX[cd_p_player]:=map_sizeH-15;
                  map_PlayerStartY[cd_p_player]:=map_sizeH+6;
@@ -982,8 +992,8 @@ begin
                                                 UID_HMonastery,
                                                 UID_HFortress,
                                                 UID_HAltar,
-                                                UID_HEye,
-                                                UID_HEyeNest,
+                                                //UID_HEye,
+                                                //UID_HEyeNest,
                                                 UID_Imp,
                                                 UID_Demon,
                                                 UID_Knight,
@@ -1003,7 +1013,7 @@ begin
                                                 upgr_hell_Regeneration,
                                                 upgr_hell_PainFactor ,
                                                 upgr_hell_BuilderR,
-                                                upgr_hell_ADetection,
+                                                //upgr_hell_ADetection,
                                                 upgr_hell_HKeepShift,
                                                 upgr_hell_Resurrect,
                                                 upgr_hell_TowerR    ,
@@ -1011,9 +1021,9 @@ begin
                                                 upgr_hell_DecayAura,
                                                 upgr_hell_DistDamage2,
                                                 upgr_hell_TeleportCD,
-                                                upgr_hell_EvilEyeR,
-                                                upgr_hell_Spectre,
-                                                upgr_hell_TotemInvis,
+                                                //upgr_hell_EvilEyeR,
+                                                //upgr_hell_Spectre,
+                                                //upgr_hell_TotemInvis,
                                                 upgr_hell_TowerBlink,
                                                 upgr_hell_T2TNoCD,
                                                 upgr_hell_BuildRestore], 4       ,true);
@@ -1032,7 +1042,7 @@ begin
                  with g_PlayersGame[p] do
                  begin
                     aip_MaxUnitLimit  :=100*ul1;
-                    aip_MaxAttackLimit:=ul10+ul10*cd_camp_skill;
+                    aip_MaxAttackLimit:=(5+12*cd_camp_skill)*ul1;
                     upgrs_cur[upgr_hell_BuildArmor]:=5;
                     upgrs_cur[upgr_fprod_unit]:=3;
                  end;
@@ -1078,8 +1088,8 @@ begin
                                                 upgr_hell_DistDamage2,
                                                 upgr_hell_TeleportCD,
                                                 upgr_hell_EvilEyeR,
-                                                upgr_hell_Spectre,
-                                                upgr_hell_TotemInvis,
+                                                //upgr_hell_Spectre,
+                                                //upgr_hell_TotemInvis,
                                                 upgr_hell_TowerBlink,
                                                 upgr_hell_T2TNoCD,
                                                 upgr_hell_BuildRestore], 4       ,true);
@@ -1097,7 +1107,7 @@ begin
                  with g_PlayersGame[p] do
                  begin
                     aip_MaxUnitLimit  :=100*ul1;
-                    aip_MaxAttackLimit:=ul10+ul10*cd_camp_skill;
+                    aip_MaxAttackLimit:=(5+12*cd_camp_skill)*ul1;
                     upgrs_cur[upgr_hell_BuildArmor]:=5;
                     upgrs_cur[upgr_fprod_unit]:=3;
                  end;
@@ -1112,8 +1122,8 @@ begin
                                                 UID_HMonastery,
                                                 UID_HFortress,
                                                 UID_HAltar,
-                                                UID_HEye,
-                                                UID_HEyeNest,
+                                                //UID_HEye,
+                                                //UID_HEyeNest,
                                                 UID_Imp,
                                                 UID_Demon,
                                                 UID_Knight,
@@ -1144,8 +1154,8 @@ begin
                                                 upgr_hell_DistDamage2,
                                                 upgr_hell_TeleportCD,
                                                 upgr_hell_EvilEyeR,
-                                                upgr_hell_Spectre,
-                                                upgr_hell_TotemInvis,
+                                                //upgr_hell_Spectre,
+                                                //upgr_hell_TotemInvis,
                                                 upgr_hell_TowerBlink,
                                                 upgr_hell_T2TNoCD,
                                                 upgr_hell_BuildRestore], 4       ,true);
@@ -1178,7 +1188,7 @@ begin
 
               end;
           4 : begin ////////////////////   HELL vs HELL #5   //////////////////////////////////////////////////////////////////////////////
-                 camp_data.cd_NMTime:=fr_fps1*150;
+                 camp_data.cd_NMTime:=fr_fps1*200;
 
                  map_Seed         :=10666;
                  map_scenario     :=mc_koth;
@@ -1194,9 +1204,9 @@ begin
                  map_Seed2RandomBase;
                  camp_ClearPStarts;
 
-                 cd_p_enemy1:=1;
-                 cd_p_enemy2:=2;
-                 cd_p_enemy3:=3;
+                 cd_p_enemy1:=2;
+                 cd_p_enemy2:=4;
+                 cd_p_enemy3:=5;
 
                  aiflags:=aif_base_smart_order+
                           aif_base_suicide+
@@ -1205,16 +1215,16 @@ begin
                           aif_base_BuilderMove+
                           aif_base_DefendOwn+
                           aif_army_scout+
-                          aif_army_scoutAggr+
                           aif_army_smart_order+
-                          aif_army_smart_micro+
                           aif_army_smart_Target+
                           aif_upgr_smart_order+
                           aif_ability_detection+
                           aif_ability_other+
-                          aif_ability_TowerRush+
                           aif_ability_invis+
                           aif_cheat_VisBuildings;
+
+                 if(cd_camp_skill>0)then aiflags+=aif_ability_TowerRush;
+                 if(cd_camp_skill>1)then aiflags+=aif_army_scoutAggr;
 
                  map_CalcLakeR(@td,@tu);
                  map_Starts_Circle(map_Sizeh,map_Sizeh,50,td+base_r1,10);
@@ -1245,8 +1255,8 @@ begin
                        begin
                           aip_MinTowers     :=2+cd_camp_skill;
                           aip_MaxTowers     :=aip_MinTowers*cd_camp_skill;
-                          aip_MaxUnitLimit  :=100*ul1;
-                          aip_MaxAttackLimit:=ul15+ul15*cd_camp_skill;
+                          aip_MaxUnitLimit  :=(25+25*cd_camp_skill)*ul1;
+                          aip_MaxAttackLimit:=(5+17*cd_camp_skill)*ul1;
 
                           if(cd_camp_skill>0)then upgrs_cur[upgr_fprod_build]:=1;
                           if(cd_camp_skill>1)then upgrs_cur[upgr_fprod_upgr ]:=1;
@@ -1260,6 +1270,16 @@ begin
                     camp_CreateUnit(p,map_PlayerStartX[p]+tx  ,map_PlayerStartY[p]+ty  ,UID_HAKeep,60);
                     camp_CreateUnit(p,map_PlayerStartX[p]+tx*2,map_PlayerStartY[p]+ty*2,UID_HAKeep,60);
 
+                    if(p=cd_p_enemy1)then begin
+                                          camp_CreateUnit(p,map_PlayerStartX[p]+ty,map_PlayerStartY[p]-tx,UID_HPentagram,60);
+                                          camp_CreateUnit(p,map_PlayerStartX[p]-ty,map_PlayerStartY[p]+tx,UID_HMonastery,60);
+                                          end;
+                    if(p=cd_p_enemy2)then begin
+                                          camp_CreateUnit(p,map_PlayerStartX[p]+ty,map_PlayerStartY[p]-tx,UID_HPentagram,60);
+                                          camp_CreateUnit(p,map_PlayerStartX[p]-ty,map_PlayerStartY[p]+tx,UID_HMonastery,60);
+                                          end;
+                    if(p=cd_p_enemy3)then camp_CreateUnit(p,map_PlayerStartX[p]-ty,map_PlayerStartY[p]+tx,UID_HMonastery,60);
+
                     player_SetAllowedUnits   (p ,[ UID_HKeep,
                                                    UID_HAKeep,
                                                    UID_HGate,
@@ -1272,9 +1292,7 @@ begin
                                                    UID_HFortress,
                                                    UID_HEyeNest,
                                                    UID_HEye,
-                                                   UID_HAltar,
 
-                                                   UID_LostSoul,
                                                    UID_Imp,
                                                    UID_Demon,
                                                    UID_Knight,
@@ -1317,20 +1335,63 @@ begin
                                                    upgr_hell_TowerBlink  ], 4       ,true);
                  end;
 
+
+                 p:=cd_p_enemy2; // aqua
+                 player_SetAllowedUnits   (p ,[ UID_LostSoul,
+                                                UID_Imp,
+                                                UID_Demon,
+                                                UID_Knight,
+                                                UID_Baron,
+                                                UID_Revenant,
+                                                UID_Cacodemon,
+                                                UID_Pain,
+                                                UID_Mancubus,
+                                                UID_Arachnotron       ], 0 ,false);
+                 player_SetAllowedUnits   (p ,[ UID_Cacodemon         ], 10,false);
+                 with g_PlayersGame[p] do
+                 begin
+                    res_energyl_cur+=10000;
+                    res_energyl_max+=10000;
+                    upgrs_cur[upgr_fprod_build]:=1;
+                    upgrs_cur[upgr_fprod_unit ]:=1;
+                    upgrs_cur[upgr_hell_BuildArmor]:=4;
+                    aip_delay_attack:=(180*fr_fps1)-abs(aip_pause_attack);
+                    aip_flags:=aip_flags or aif_army_smart_Target;
+                 end;
+
+                 p:=cd_p_enemy1;// yellow
+                 player_SetAllowedUnits   (p ,[ UID_Mancubus,UID_Cyberdemon], 0,false);
+                 with g_PlayersGame[p] do
+                 begin
+                    res_energyl_cur+=5000;
+                    res_energyl_max+=5000;
+                    aip_flags:=aip_flags or aif_camp_PlayerPrimary;
+                 end;
+                 p:=cd_p_enemy3;// blue
+                 player_SetAllowedUnits   (p ,[ UID_HPentagram        ], 0,false);
+                 with g_PlayersGame[p] do
+                 begin
+                    res_energyl_cur+=3000;
+                    res_energyl_max+=3000;
+                    aip_flags:=aip_flags or aif_camp_PlayerPrimary;
+                 end;
+
+
+
                  PlayerSetCurrentUpgrades (cd_p_player
                                              ,[ upgr_hell_DistDamage1,
                                                 upgr_hell_UnitArmor ,
                                                 upgr_hell_BuildArmor,
                                                 upgr_hell_MeleeDamage,
                                                 upgr_hell_Regeneration,
-                                                upgr_hell_ADetection,
+                                                //upgr_hell_ADetection,
                                                 upgr_hell_PainFactor ,
                                                 upgr_hell_BuilderR,
                                                 upgr_hell_TowerR    ,
                                                 upgr_hell_UnitSightR,
                                                 upgr_hell_DistDamage2,
                                                 upgr_hell_TeleportCD,
-                                                upgr_hell_EvilEyeR,
+                                                //upgr_hell_EvilEyeR,
                                                 upgr_hell_BuildRestore], 4       ,false);
 
                  g_PlayersGame[1].name:=str_Camp_HE_1;
@@ -1370,6 +1431,9 @@ begin
                         upgrs_max[upgr_uac_MechArmor   ]:=0;
                      end;
              end;
+
+   if(snd_RenewMusicList)then
+     snd_GameMusicReLoad;
 end;
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -1396,6 +1460,7 @@ begin
          if(cd_NMTime>0)then
            camp_NightmareLvlUp((g_tick-nm_base_levelT) div cd_NMTime,nm_base_level);
 
+   if(g_cycle_order=0)then
    with camp_data do
    case camp_sel of
    0 : case camp_mis_sel of
@@ -1406,7 +1471,8 @@ begin
                 begin
                    aip_MaxUnitLimit  +=ul20*cd_camp_skill;
                    aip_MaxAttackLimit:=aip_MaxUnitLimit div 3;
-                   upgrs_cur[upgr_fprod_unit]:=1;
+                   if(cd_camp_skill>2)then
+                     upgrs_cur[upgr_fprod_unit]:=1;
                 end;
 
               camp_ObjStat:=0;
@@ -1434,7 +1500,6 @@ begin
                 if(camp_AllowUnitsForPlayer(cd_p_player,[ UID_Baron,
                                                           UID_Revenant,
                                                           UID_HAKeep  ,
-                                                          UID_HEyeNest,
                                                           UID_HMonastery]))then
                   g_PlayersGame[cd_p_player].upgrs_cur[upgr_hell_DistDamage2]:=3;
 

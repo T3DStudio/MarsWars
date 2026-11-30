@@ -16,7 +16,7 @@ MarsWars: HELL & UAC
 <a href="#Прочее"><u><b>9. Прочее</b></u></a><br>
 <br><center><h2 id="О игре"><b>О игре</b></h2></center><br>
 <font color="FF8C00">MarsWars: HELL & UAC</font> - стратегия в реальном времени по вселенной Doom 2. 
-Текущая версия - v54b.<br>
+Текущая версия - v54rc2.<br>
 <br>
 Автор проекта и разработчик: <font color="FF0000">Андрей TGA Горяинов</font>.<br>
 <br>
@@ -387,8 +387,8 @@ wheel up" удерживая курсор на иконке юнита).
 улучшений) требуют этот ресурс.
 В интерфейсе этот ресурс отображается как два числа: уровень свободной 
 энергии и <font color="00FFFF">максимальный уровень энергии</font>.
-Когда игрок начинает прозводство требующее этот ресурс - игра вычитает 
-стоимость производства из уровня свободной энергии и возвращает ее назад 
+Когда игрок начинает производство, требующее этот ресурс - игра вычитает 
+стоимость производства из уровня свободной энергии и возвращает ее назад, 
 когда работа завершается.
 Уровень энергии может быть увеличен специальными зданиями или особыми 
 захватываемыми объектами на карте.
@@ -432,16 +432,16 @@ wheel up" удерживая курсор на иконке юнита).
 разложения"; он медленно теряет здоровье;
 <br>- <font color="009600">АДСКОЕ ЗРЕНИЕ</font> - юнит находится под эффектом способности "Зрение злого 
 глаза"; он может видеть невидимых вражеских юнитов;
-<br>- <font color="3232FF">СФЕРА ДУШИ</font> - юнит находится под эффектом способности "Сфера души"; он 
+<br>- <font color="3232FF">СФ. ДУШИ</font> - юнит находится под эффектом способности "Сфера души"; он 
 быстро восстанавливает свое здоровье;
-<br>- <font color="FFFFFF">СФЕРА НЕУЯЗВИМ.</font> - юнит находится под эффектом способности "Сфера 
+<br>- <font color="FFFFFF">СФ. НЕУЯЗВИМ.</font> - юнит находится под эффектом способности "Сфера 
 неуязвимости"; он неуязвим;
-<br>- <font color="FF00FF">СФЕРА НЕВИДИМ.</font> - юнит находится под эффектом способности "Сфера 
+<br>- <font color="FF00FF">СФ. НЕВИДИМ.</font> - юнит находится под эффектом способности "Сфера 
 невидимости"; он невидим;
-<br>- <font color="787878">СФЕРА СОПРОТ. УРОНУ</font> - юнит находится под эффектом способности "Сфера 
+<br>- <font color="787878">СФ. СОПРОТ. УРОНУ</font> - юнит находится под эффектом способности "Сфера 
 сопротивления урону"; он получает только половину урона и невосприимчив к 
 "состоянию боли";
-<br>- <font color="FF0000">СФЕРА ДВОЙНОГО УРОНА</font> - юнит находится под эффектом способности "Сфера 
+<br>- <font color="FF0000">СФ. ДВОЙНОГО УРОНА</font> - юнит находится под эффектом способности "Сфера 
 двойного урона"; он наносит вдвое больше урона;
 <br>- <font color="FF8C00">ТУРБО СФЕРА</font> - юнит находится под эффектом способности "Турбо Сфера"; он 
 имеет удвоенную скорость передвижения, атаки, регенерации, перезарядки и 
@@ -472,10 +472,10 @@ wheel up" удерживая курсор на иконке юнита).
 1) Игра берет базовый урон атакующего юнита и добавляет к нему все бонусы 
 от улучшений и уровня ветеранства;
 <br>2) Применяются особые эффекты атакующего юнита, которые могут влиять на его 
-урон (атрибут "<font color="FF0000">ГЕРОЙ</font>" и эффект "<font color="FF0000">СФЕРА ДВОЙНОГО УРОНА</font>");
-<br>3) Применяется моддификатор урона атакующего юнита;
+урон (атрибут "<font color="FF0000">ГЕРОЙ</font>" и эффект "<font color="FF0000">СФ. ДВОЙНОГО УРОНА</font>");
+<br>3) Применяется модификатор урона атакующего юнита;
 <br>4) Применяются особые эффекты юнита-цели, которые могут повлиять на 
-получаемый им урон (атрибут "<font color="FF0000">ГЕРОЙ</font>" и эффект "<font color="787878">СФЕРА СОПРОТ. УРОНУ</font>");
+получаемый им урон (атрибут "<font color="FF0000">ГЕРОЙ</font>" и эффект "<font color="787878">СФ. СОПРОТ. УРОНУ</font>");
 <br>5) Вычисляется размер брони юнита-цели (складываются бонусы от улучшений и 
 уровня ветеранства); полученный размер брони вычитается из наносимого 
 урона; если результат получается меньше 1 - он повышается до 1;
@@ -503,7 +503,7 @@ wheel up" удерживая курсор на иконке юнита).
 <br>Атрибуты:
 <br>[<font color="FF0000">ЗДАНИЕ</font>,<font color="3232FF">МЕХАН.</font>,<font color="009600">ТЯЖЕЛЫЙ</font>,<font color="00FF00">НАЗЕМНЫЙ</font>]
 <br>РАСА: <font color="FF8C00">HELL</font>
-<br>Максимум здоровья: 12000
+<br>Максимум здоровья: 15000
 <br>Всегда быстрая смерть: ДА
 <br>Требуется энергии: <font color="00FFFF">1000</font>
 <br>Занимаемый лимит: <font color="FF8C00">1</font>
@@ -513,7 +513,7 @@ wheel up" удерживая курсор на иконке юнита).
 <br>Базовая регенерация: 2
 <br>Невоспр. к урону по области: ДА
 <br>Увеличивает уровень энергии: <font color="00FFFF">500</font>
-<br>Дает артефактов ада за уничтожение: <font color="FFFF00">1200</font>
+<br>Дает артефактов ада за уничтожение: <font color="FFFF00">1500</font>
 <br>Функция юнита: Строитель
 <br><font color="00FF00">Чем строится: </font>Адская крепость,Великая адская 
 крепость,Адский командный центр,Улучшенный адский 
@@ -546,7 +546,7 @@ wheel up" удерживая курсор на иконке юнита).
 <br>Атрибуты:
 <br>[<font color="FF0000">ЗДАНИЕ</font>,<font color="3232FF">МЕХАН.</font>,<font color="009600">ТЯЖЕЛЫЙ</font>,<font color="00FF00">НАЗЕМНЫЙ</font>]
 <br>РАСА: <font color="FF8C00">HELL</font>
-<br>Максимум здоровья: 12000
+<br>Максимум здоровья: 15000
 <br>Всегда быстрая смерть: ДА
 <br>Требуется энергии: <font color="00FFFF">1000</font>
 <br>Занимаемый лимит: <font color="FF8C00">1</font>
@@ -556,7 +556,7 @@ wheel up" удерживая курсор на иконке юнита).
 <br>Базовая регенерация: 2
 <br>Невоспр. к урону по области: ДА
 <br>Увеличивает уровень энергии: <font color="00FFFF">1000</font>
-<br>Дает артефактов ада за уничтожение: <font color="FFFF00">1200</font>
+<br>Дает артефактов ада за уничтожение: <font color="FFFF00">1500</font>
 <br>Функция юнита: Строитель
 <br><br>
 <br>Улучшения:
@@ -584,7 +584,7 @@ wheel up" удерживая курсор на иконке юнита).
 <br>Атрибуты:
 <br>[<font color="FF0000">ЗДАНИЕ</font>,<font color="3232FF">МЕХАН.</font>,<font color="009600">ТЯЖЕЛЫЙ</font>,<font color="00FF00">НАЗЕМНЫЙ</font>]
 <br>РАСА: <font color="FF8C00">HELL</font>
-<br>Максимум здоровья: 8000
+<br>Максимум здоровья: 10000
 <br>Всегда быстрая смерть: ДА
 <br>Требуется энергии: <font color="00FFFF">350</font>
 <br>Занимаемый лимит: <font color="FF8C00">1</font>
@@ -594,7 +594,7 @@ wheel up" удерживая курсор на иконке юнита).
 <br>Базовая регенерация: 2
 <br>Доп. броня за уровень: 8
 <br>Невоспр. к урону по области: ДА
-<br>Дает артефактов ада за уничтожение: <font color="FFFF00">800</font>
+<br>Дает артефактов ада за уничтожение: <font color="FFFF00">1000</font>
 <br>Функция юнита: Производство юнитов
 <br><font color="00FF00">Чем строится: </font>Адская крепость,Великая адская крепость
 <br><br>
@@ -618,7 +618,7 @@ wheel up" удерживая курсор на иконке юнита).
 <br>Атрибуты:
 <br>[<font color="FF0000">ЗДАНИЕ</font>,<font color="3232FF">МЕХАН.</font>,<font color="009600">ТЯЖЕЛЫЙ</font>,<font color="00FF00">НАЗЕМНЫЙ</font>]
 <br>РАСА: <font color="FF8C00">HELL</font>
-<br>Максимум здоровья: 8000
+<br>Максимум здоровья: 10000
 <br>Всегда быстрая смерть: ДА
 <br>Требуется энергии: <font color="00FFFF">350</font>
 <br>Занимаемый лимит: <font color="FF8C00">1</font>
@@ -628,7 +628,7 @@ wheel up" удерживая курсор на иконке юнита).
 <br>Базовая регенерация: 2
 <br>Доп. броня за уровень: 8
 <br>Невоспр. к урону по области: ДА
-<br>Дает артефактов ада за уничтожение: <font color="FFFF00">800</font>
+<br>Дает артефактов ада за уничтожение: <font color="FFFF00">1000</font>
 <br>Функция юнита: Исследование улучшений
 <br><font color="00FF00">Чем строится: </font>Адская крепость,Великая адская крепость
 <br><br>
@@ -652,7 +652,7 @@ wheel up" удерживая курсор на иконке юнита).
 <br>Атрибуты:
 <br>[<font color="FF0000">ЗДАНИЕ</font>,<font color="3232FF">МЕХАН.</font>,<font color="009600">ТЯЖЕЛЫЙ</font>,<font color="00FF00">НАЗЕМНЫЙ</font>]
 <br>РАСА: <font color="FF8C00">HELL</font>
-<br>Максимум здоровья: 12000
+<br>Максимум здоровья: 15000
 <br>Всегда быстрая смерть: ДА
 <br>Требуется энергии: <font color="00FFFF">1200</font>
 <br>Занимаемый лимит: <font color="FF8C00">1</font>
@@ -661,7 +661,7 @@ wheel up" удерживая курсор на иконке юнита).
 <br>Базовая область зрения: 130
 <br>Базовая регенерация: 2
 <br>Невоспр. к урону по области: ДА
-<br>Дает артефактов ада за уничтожение: <font color="FFFF00">1200</font>
+<br>Дает артефактов ада за уничтожение: <font color="FFFF00">1500</font>
 <br><font color="FFFF00">Требования: </font>Инфернальные омуты
 <br><font color="00FF00">Чем строится: </font>Адская крепость,Великая адская крепость
 <br><br>
@@ -678,7 +678,7 @@ wheel up" удерживая курсор на иконке юнита).
 <br>Атрибуты:
 <br>[<font color="FF0000">ЗДАНИЕ</font>,<font color="3232FF">МЕХАН.</font>,<font color="009600">ТЯЖЕЛЫЙ</font>,<font color="00FF00">НАЗЕМНЫЙ</font>]
 <br>РАСА: <font color="FF8C00">HELL</font>
-<br>Максимум здоровья: 12000
+<br>Максимум здоровья: 15000
 <br>Всегда быстрая смерть: ДА
 <br>Требуется энергии: <font color="00FFFF">1200</font>
 <br>Занимаемый лимит: <font color="FF8C00">1</font>
@@ -687,7 +687,7 @@ wheel up" удерживая курсор на иконке юнита).
 <br>Базовая область зрения: 130
 <br>Базовая регенерация: 2
 <br>Невоспр. к урону по области: ДА
-<br>Дает артефактов ада за уничтожение: <font color="FFFF00">1200</font>
+<br>Дает артефактов ада за уничтожение: <font color="FFFF00">1500</font>
 <br><font color="FFFF00">Требования: </font>Инфернальные омуты
 <br><font color="00FF00">Чем строится: </font>Адская крепость,Великая адская крепость
 <br><br>
@@ -704,7 +704,7 @@ wheel up" удерживая курсор на иконке юнита).
 <br>Атрибуты:
 <br>[<font color="FF0000">ЗДАНИЕ</font>,<font color="3232FF">МЕХАН.</font>,<font color="009600">ТЯЖЕЛЫЙ</font>,<font color="00FF00">НАЗЕМНЫЙ</font>]
 <br>РАСА: <font color="FF8C00">HELL</font>
-<br>Максимум здоровья: 12000
+<br>Максимум здоровья: 15000
 <br>Всегда быстрая смерть: ДА
 <br>Требуется энергии: <font color="00FFFF">1200</font>
 <br>Занимаемый лимит: <font color="FF8C00">1</font>
@@ -713,7 +713,7 @@ wheel up" удерживая курсор на иконке юнита).
 <br>Базовая область зрения: 172
 <br>Базовая регенерация: 2
 <br>Невоспр. к урону по области: ДА
-<br>Дает артефактов ада за уничтожение: <font color="FFFF00">1200</font>
+<br>Дает артефактов ада за уничтожение: <font color="FFFF00">1500</font>
 <br><font color="FFFF00">Требования: </font>Инфернальные омуты
 <br><font color="00FF00">Чем строится: </font>Адская крепость,Великая адская крепость
 <br><br>
@@ -732,7 +732,7 @@ wheel up" удерживая курсор на иконке юнита).
 <br>РАСА: <font color="FF8C00">HELL</font>
 <br>Максимум здоровья: 4000
 <br>Всегда быстрая смерть: ДА
-<br>Требуется энергии: <font color="00FFFF">250</font>
+<br>Требуется энергии: <font color="00FFFF">200</font>
 <br>Занимаемый лимит: <font color="FF8C00">1</font>
 <br>Время производства: <font color="FFFFFF">25</font>
 <br>Размер: 20
@@ -759,7 +759,7 @@ wheel up" удерживая курсор на иконке юнита).
 <br>- Пространственный скачок (<font color="00FF00">Q</font>): Телепортация на короткую 
 дистанцию.
 <br><font color="FFFF00">Активная способность</font>. Цель-точка на земле. Базовое 
-время перезарядки: <font color="00FFFF">30</font> сек.
+время перезарядки: <font color="00FFFF">45</font> сек.
 <br><font color="FFFF00">Требования: </font>улучшение "Пространственный скачок"
 <br>- Трансформироваться в Тотем ужаса (<font color="00FF00">E</font>):
 <br><font color="FFFF00">Активная способность</font>. Цель-сам юнит.
@@ -772,11 +772,11 @@ wheel up" удерживая курсор на иконке юнита).
 <center><b>Тотем ужаса</b></center>
 <br>Горячая клавиша: <font color="00FF00">B</font>
 <br>Атрибуты:
-<br>[<font color="FF0000">ЗДАНИЕ</font>,<font color="3232FF">МЕХАН.</font>,<font color="009600">ТЯЖЕЛЫЙ</font>,<font color="00FF00">НАЗЕМНЫЙ</font>]
+<br>[<font color="FF0000">ЗДАНИЕ</font>,<font color="FF8C00">БИОЛОГ.</font>,<font color="009600">ТЯЖЕЛЫЙ</font>,<font color="00FF00">НАЗЕМНЫЙ</font>]
 <br>РАСА: <font color="FF8C00">HELL</font>
 <br>Максимум здоровья: 3000
 <br>Всегда быстрая смерть: ДА
-<br>Требуется энергии: <font color="00FFFF">600</font>
+<br>Требуется энергии: <font color="00FFFF">1000</font>
 <br>Занимаемый лимит: <font color="FF8C00">1</font>
 <br>Время производства: <font color="FFFFFF">30</font>
 <br>Размер: 20
@@ -802,7 +802,7 @@ wheel up" удерживая курсор на иконке юнита).
 <br>- Пространственный скачок (<font color="00FF00">Q</font>): Телепортация на короткую 
 дистанцию.
 <br><font color="FFFF00">Активная способность</font>. Цель-точка на земле. Базовое 
-время перезарядки: <font color="00FFFF">30</font> сек.
+время перезарядки: <font color="00FFFF">45</font> сек.
 <br><font color="FFFF00">Требования: </font>улучшение "Пространственный скачок"
 <br>- Облако ужаса: Постоянная невидимость.
 <br><font color="00FFFF">Пассивная способность</font>.
@@ -1063,7 +1063,7 @@ wheel up" удерживая курсор на иконке юнита).
 <br>Атрибуты:
 <br>[<font color="FF0000">ЗДАНИЕ</font>,<font color="3232FF">МЕХАН.</font>,<font color="009600">ТЯЖЕЛЫЙ</font>,<font color="00FF00">НАЗЕМНЫЙ</font>]
 <br>РАСА: <font color="FF8C00">HELL</font>
-<br>Максимум здоровья: 8000
+<br>Максимум здоровья: 10000
 <br>Всегда быстрая смерть: ДА
 <br>Требуется трофеев UAC: <font color="00FF00">350</font>
 <br>Занимаемый лимит: <font color="FF8C00">1</font>
@@ -1073,7 +1073,7 @@ wheel up" удерживая курсор на иконке юнита).
 <br>Базовая регенерация: 2
 <br>Доп. броня за уровень: 8
 <br>Невоспр. к урону по области: ДА
-<br>Дает артефактов ада за уничтожение: <font color="FFFF00">800</font>
+<br>Дает артефактов ада за уничтожение: <font color="FFFF00">1000</font>
 <br>Функция юнита: Производство юнитов
 <br><font color="00FF00">Чем строится: </font>Адский командный центр,Улучшенный адский 
 командный центр
@@ -1319,9 +1319,9 @@ wheel up" удерживая курсор на иконке юнита).
 <br>РАСА: <font color="FF8C00">HELL</font>
 <br>Максимум здоровья: 3000
 <br>Всегда быстрая смерть: НЕТ
-<br>Требуется энергии: <font color="00FFFF">500</font>
+<br>Требуется энергии: <font color="00FFFF">450</font>
 <br>Занимаемый лимит: <font color="FF8C00">3</font>
-<br>Время производства: <font color="FFFFFF">30</font>
+<br>Время производства: <font color="FFFFFF">35</font>
 <br>Размер: 14
 <br>Базовая скорость: 10
 <br>Базовая область зрения: 275
@@ -1339,12 +1339,11 @@ wheel up" удерживая курсор на иконке юнита).
 <br>- дальняя атака, макс. радиус: область зрения, цели: 
 [<font color="00FF00">ЖИВОЙ</font>,<font color="00FF00">НАЗЕМНЫЙ</font>] кроме [Рыцарь Ада,Барон Ада], базовое 
 воздействие <font color="FF0000">90</font>, ударов в сек.: 1.5, улучшение: "Адский 
-огонь"(+8), моддификатор: 150% [<font color="787878">ЮНИТ</font>,<font color="FFFF00">ЛЕГКИЙ</font>]
+огонь"(+8), моддификатор: 150% [<font color="787878">ЮНИТ</font>,<font color="FFFF00">ЛЕГКИЙ</font>],50% 
+[<font color="009600">ТЯЖЕЛЫЙ</font>,<font color="FF8C00">HELL</font>]
 <br>- ближняя атака, макс. радиус: 8, цели: [Рыцарь 
 Ада,Барон Ада], базовое воздействие <font color="FF0000">90</font>, ударов в сек.: 
-1.5, улучшение: "Усиление когтей и клыков"(+8), 
-моддификатор: 150% [<font color="787878">ЮНИТ</font>,<font color="FFFF00">ЛЕГКИЙ</font>]
-<br>Доп. радиус против юнитов: +25
+1.5, улучшение: "Усиление когтей и клыков"(+8)
 <br><br>
 <br>Улучшения:
 <br>- Броня: "Боевая шкура"(+8)
@@ -1363,13 +1362,13 @@ wheel up" удерживая курсор на иконке юнита).
 <br>РАСА: <font color="FF8C00">HELL</font>
 <br>Максимум здоровья: 5000
 <br>Всегда быстрая смерть: НЕТ
-<br>Требуется энергии: <font color="00FFFF">700</font>
+<br>Требуется энергии: <font color="00FFFF">650</font>
 <br>Занимаемый лимит: <font color="FF8C00">4</font>
-<br>Время производства: <font color="FFFFFF">30</font>
+<br>Время производства: <font color="FFFFFF">35</font>
 <br>Размер: 14
 <br>Базовая скорость: 10
 <br>Базовая область зрения: 275
-<br>Базовый порог "состояния боли": 10
+<br>Базовый порог "состояния боли": 12
 <br>Время в бою до повышения уровня: 46
 <br>Доп. броня за уровень: 10
 <br>Доп. воздействие за уровень: 10
@@ -1381,19 +1380,18 @@ wheel up" удерживая курсор на иконке юнита).
 <br><br>
 <br>Вооружение:
 <br>- дальняя атака, макс. радиус: область зрения, цели: 
-[<font color="00FF00">ЖИВОЙ</font>,<font color="00FF00">НАЗЕМНЫЙ</font>] кроме [Рыцарь Ада,Барон Ада], базовое 
+[<font color="00FF00">ЖИВОЙ</font>] кроме [Рыцарь Ада,Барон Ада], базовое 
 воздействие <font color="FF0000">90</font>, ударов в сек.: 1.5, улучшение: "Адский 
-огонь"(+8), моддификатор: 150% [<font color="787878">ЮНИТ</font>,<font color="FFFF00">ЛЕГКИЙ</font>]
+огонь"(+8), моддификатор: 150% [<font color="787878">ЮНИТ</font>,<font color="FFFF00">ЛЕГКИЙ</font>],50% 
+[<font color="009600">ТЯЖЕЛЫЙ</font>,<font color="FF8C00">HELL</font>]
 <br>- ближняя атака, макс. радиус: 8, цели: [Рыцарь 
 Ада,Барон Ада], базовое воздействие <font color="FF0000">90</font>, ударов в сек.: 
-1.5, улучшение: "Усиление когтей и клыков"(+8), 
-моддификатор: 150% [<font color="787878">ЮНИТ</font>,<font color="FFFF00">ЛЕГКИЙ</font>]
-<br>Доп. радиус против юнитов: +50
+1.5, улучшение: "Усиление когтей и клыков"(+8)
 <br><br>
 <br>Улучшения:
 <br>- Броня: "Боевая шкура"(+8)
 <br>- Регенерация: "Регенерация плоти"(+5)
-<br>- Порог "состояния боли": "Болевой порог"(+5)
+<br>- Порог "состояния боли": "Болевой порог"(+6)
 <br>- Область зрения: "Адское зрение"(+25)
 <br>
 </td></tr>
@@ -1518,7 +1516,7 @@ wheel up" удерживая курсор на иконке юнита).
 <br>- дальняя атака, макс. радиус: область зрения, цели: 
 [<font color="00FF00">ЖИВОЙ</font>] кроме [Манкубус], базовое воздействие <font color="FF0000">45</font>x2, 
 ударов в сек.: 1.2, улучшение: "Улучшение демонического 
-оружия"(+8), моддификатор: 300% [<font color="FF0000">ЗДАНИЕ</font>]
+оружия"(+8), моддификатор: 400% [<font color="FF0000">ЗДАНИЕ</font>]
 <br>Доп. радиус против зданий: +50
 <br><br>
 <br>Улучшения:
@@ -2153,7 +2151,7 @@ wheel up" удерживая курсор на иконке юнита).
 <br>Атрибуты:
 <br>[<font color="FF0000">ЗДАНИЕ</font>,<font color="3232FF">МЕХАН.</font>,<font color="009600">ТЯЖЕЛЫЙ</font>,<font color="00FF00">НАЗЕМНЫЙ</font>]
 <br>РАСА: <font color="00FF00">UAC</font>
-<br>Максимум здоровья: 8000
+<br>Максимум здоровья: 10000
 <br>Всегда быстрая смерть: ДА
 <br>Требуется энергии: <font color="00FFFF">350</font>
 <br>Занимаемый лимит: <font color="FF8C00">1</font>
@@ -2162,9 +2160,9 @@ wheel up" удерживая курсор на иконке юнита).
 <br>Базовая область зрения: 120
 <br>Доп. броня за уровень: 8
 <br>Невоспр. к урону по области: ДА
-<br>Дает трофеев UAC за уничтожение: <font color="00FF00">800</font>
+<br>Дает трофеев UAC за уничтожение: <font color="00FF00">1000</font>
 <br>Зомби-версия: "Зомби-бараки"
-<br>Минимум здровья для зомбификации: 2000
+<br>Минимум здровья для зомбификации: 2500
 <br>Функция юнита: Производство юнитов
 <br><font color="00FF00">Чем строится: </font>Командный центр,Улучшенный командный центр
 <br><br>
@@ -2187,7 +2185,7 @@ wheel up" удерживая курсор на иконке юнита).
 <br>Атрибуты:
 <br>[<font color="FF0000">ЗДАНИЕ</font>,<font color="3232FF">МЕХАН.</font>,<font color="009600">ТЯЖЕЛЫЙ</font>,<font color="00FF00">НАЗЕМНЫЙ</font>]
 <br>РАСА: <font color="00FF00">UAC</font>
-<br>Максимум здоровья: 8000
+<br>Максимум здоровья: 10000
 <br>Всегда быстрая смерть: ДА
 <br>Требуется энергии: <font color="00FFFF">350</font>
 <br>Занимаемый лимит: <font color="FF8C00">1</font>
@@ -2196,7 +2194,7 @@ wheel up" удерживая курсор на иконке юнита).
 <br>Базовая область зрения: 120
 <br>Доп. броня за уровень: 8
 <br>Невоспр. к урону по области: ДА
-<br>Дает трофеев UAC за уничтожение: <font color="00FF00">800</font>
+<br>Дает трофеев UAC за уничтожение: <font color="00FF00">1000</font>
 <br>Функция юнита: Производство юнитов
 <br><font color="00FF00">Чем строится: </font>Командный центр,Улучшенный командный центр
 <br><br>
@@ -2219,7 +2217,7 @@ wheel up" удерживая курсор на иконке юнита).
 <br>Атрибуты:
 <br>[<font color="FF0000">ЗДАНИЕ</font>,<font color="3232FF">МЕХАН.</font>,<font color="009600">ТЯЖЕЛЫЙ</font>,<font color="00FF00">НАЗЕМНЫЙ</font>]
 <br>РАСА: <font color="00FF00">UAC</font>
-<br>Максимум здоровья: 8000
+<br>Максимум здоровья: 10000
 <br>Всегда быстрая смерть: ДА
 <br>Требуется энергии: <font color="00FFFF">350</font>
 <br>Занимаемый лимит: <font color="FF8C00">1</font>
@@ -2228,7 +2226,7 @@ wheel up" удерживая курсор на иконке юнита).
 <br>Базовая область зрения: 124
 <br>Доп. броня за уровень: 8
 <br>Невоспр. к урону по области: ДА
-<br>Дает трофеев UAC за уничтожение: <font color="00FF00">800</font>
+<br>Дает трофеев UAC за уничтожение: <font color="00FF00">1000</font>
 <br>Функция юнита: Исследование улучшений
 <br><font color="00FF00">Чем строится: </font>Командный центр,Улучшенный командный центр
 <br><br>
@@ -2251,7 +2249,7 @@ wheel up" удерживая курсор на иконке юнита).
 <br>Атрибуты:
 <br>[<font color="FF0000">ЗДАНИЕ</font>,<font color="3232FF">МЕХАН.</font>,<font color="009600">ТЯЖЕЛЫЙ</font>,<font color="00FF00">НАЗЕМНЫЙ</font>]
 <br>РАСА: <font color="00FF00">UAC</font>
-<br>Максимум здоровья: 12000
+<br>Максимум здоровья: 15000
 <br>Всегда быстрая смерть: ДА
 <br>Требуется энергии: <font color="00FFFF">1200</font>
 <br>Занимаемый лимит: <font color="FF8C00">1</font>
@@ -2259,7 +2257,7 @@ wheel up" удерживая курсор на иконке юнита).
 <br>Размер: 86
 <br>Базовая область зрения: 172
 <br>Невоспр. к урону по области: ДА
-<br>Дает трофеев UAC за уничтожение: <font color="00FF00">1200</font>
+<br>Дает трофеев UAC за уничтожение: <font color="00FF00">1500</font>
 <br><font color="FFFF00">Требования: </font>Фабрика вооружений
 <br><font color="00FF00">Чем строится: </font>Командный центр,Улучшенный командный центр
 <br><br>
@@ -2275,7 +2273,7 @@ wheel up" удерживая курсор на иконке юнита).
 <br>Атрибуты:
 <br>[<font color="FF0000">ЗДАНИЕ</font>,<font color="3232FF">МЕХАН.</font>,<font color="009600">ТЯЖЕЛЫЙ</font>,<font color="00FF00">НАЗЕМНЫЙ</font>]
 <br>РАСА: <font color="00FF00">UAC</font>
-<br>Максимум здоровья: 12000
+<br>Максимум здоровья: 15000
 <br>Всегда быстрая смерть: ДА
 <br>Требуется энергии: <font color="00FFFF">1200</font>
 <br>Занимаемый лимит: <font color="FF8C00">1</font>
@@ -2283,7 +2281,7 @@ wheel up" удерживая курсор на иконке юнита).
 <br>Размер: 70
 <br>Базовая область зрения: 140
 <br>Невоспр. к урону по области: ДА
-<br>Дает трофеев UAC за уничтожение: <font color="00FF00">1200</font>
+<br>Дает трофеев UAC за уничтожение: <font color="00FF00">1500</font>
 <br><font color="FFFF00">Требования: </font>Фабрика вооружений
 <br><font color="00FF00">Чем строится: </font>Командный центр,Улучшенный командный центр
 <br><br>
@@ -2301,7 +2299,7 @@ wheel up" удерживая курсор на иконке юнита).
 <br>РАСА: <font color="00FF00">UAC</font>
 <br>Максимум здоровья: 4000
 <br>Всегда быстрая смерть: ДА
-<br>Требуется энергии: <font color="00FFFF">250</font>
+<br>Требуется энергии: <font color="00FFFF">200</font>
 <br>Занимаемый лимит: <font color="FF8C00">1</font>
 <br>Время производства: <font color="FFFFFF">25</font>
 <br>Размер: 15
@@ -2339,7 +2337,7 @@ wheel up" удерживая курсор на иконке юнита).
 <br>РАСА: <font color="00FF00">UAC</font>
 <br>Максимум здоровья: 4000
 <br>Всегда быстрая смерть: ДА
-<br>Требуется энергии: <font color="00FFFF">250</font>
+<br>Требуется энергии: <font color="00FFFF">200</font>
 <br>Занимаемый лимит: <font color="FF8C00">1</font>
 <br>Время производства: <font color="FFFFFF">25</font>
 <br>Размер: 15
@@ -2515,7 +2513,7 @@ UAC.
 <br>Базовая область зрения: 80
 <br>Невоспр. к урону по области: ДА
 <br>Дает трофеев UAC за уничтожение: <font color="00FF00">800</font>
-<br><font color="FFFF00">Требования: </font>Компьютерная станция
+<br><font color="FFFF00">Требования: </font>Научный центр,Компьютерная станция
 <br><font color="00FF00">Чем строится: </font>Командный центр,Улучшенный командный центр
 <br>Описание: Позволяет наносить мощный ракетный удар.
 <br><br>
@@ -3181,13 +3179,9 @@ UAC"(+8), моддификатор: 300% [<font color="FF0000">ЗДАНИЕ</fon
 <center><b>Тотем ужаса</b></center>
 <font color="00FF00">Эффективен против</font>:
 <br>
-<img style="border:1px solid #666666" src="imgs\unitBTN20.bmp" title="Потерянная душа">
-<img style="border:1px solid #666666" src="imgs\unitBTN21.bmp" title="Фантом">
-<img style="border:1px solid #666666" src="imgs\unitBTN28.bmp" title="Элементаль боли">
-<img style="border:1px solid #666666" src="imgs\unitBTN33.bmp" title="Паук-предводитель">
-<img style="border:1px solid #666666" src="imgs\unitBTN38.bmp" title="Зомби Ст.Сержант">
+<img style="border:1px solid #666666" src="imgs\unitBTN25.bmp" title="Рыцарь Ада">
+<img style="border:1px solid #666666" src="imgs\unitBTN26.bmp" title="Барон Ада">
 <img style="border:1px solid #666666" src="imgs\unitBTN43.bmp" title="Зомби с BFG">
-<img style="border:1px solid #666666" src="imgs\unitBTN83.bmp" title="Ст.Сержант">
 <img style="border:1px solid #666666" src="imgs\unitBTN88.bmp" title="Солдат с BFG">
 <img style="border:1px solid #666666" src="imgs\unitBTN91.bmp" title="Терминатор">
 <br><br>
@@ -3214,6 +3208,7 @@ UAC"(+8), моддификатор: 300% [<font color="FF0000">ЗДАНИЕ</fon
 <img style="border:1px solid #666666" src="imgs\unitBTN21.bmp" title="Фантом">
 <img style="border:1px solid #666666" src="imgs\unitBTN23.bmp" title="Демон">
 <img style="border:1px solid #666666" src="imgs\unitBTN24.bmp" title="Какодемон">
+<img style="border:1px solid #666666" src="imgs\unitBTN25.bmp" title="Рыцарь Ада">
 <img style="border:1px solid #666666" src="imgs\unitBTN26.bmp" title="Барон Ада">
 <img style="border:1px solid #666666" src="imgs\unitBTN27.bmp" title="Ревенант">
 <img style="border:1px solid #666666" src="imgs\unitBTN28.bmp" title="Элементаль боли">
@@ -3251,6 +3246,7 @@ UAC"(+8), моддификатор: 300% [<font color="FF0000">ЗДАНИЕ</fon
 <img style="border:1px solid #666666" src="imgs\unitBTN21.bmp" title="Фантом">
 <img style="border:1px solid #666666" src="imgs\unitBTN23.bmp" title="Демон">
 <img style="border:1px solid #666666" src="imgs\unitBTN24.bmp" title="Какодемон">
+<img style="border:1px solid #666666" src="imgs\unitBTN25.bmp" title="Рыцарь Ада">
 <img style="border:1px solid #666666" src="imgs\unitBTN26.bmp" title="Барон Ада">
 <img style="border:1px solid #666666" src="imgs\unitBTN27.bmp" title="Ревенант">
 <img style="border:1px solid #666666" src="imgs\unitBTN28.bmp" title="Элементаль боли">
@@ -3288,7 +3284,6 @@ UAC"(+8), моддификатор: 300% [<font color="FF0000">ЗДАНИЕ</fon
 <font color="FF0000">Не эффективен против</font>:
 <br>
 <img style="border:1px solid #666666" src="imgs\unitBTN8.bmp" title="Огненная башня">
-<img style="border:1px solid #666666" src="imgs\unitBTN9.bmp" title="Тотем ужаса">
 <img style="border:1px solid #666666" src="imgs\unitBTN14.bmp" title="Адский командный центр">
 <img style="border:1px solid #666666" src="imgs\unitBTN15.bmp" title="Улучшенный адский командный центр">
 <img style="border:1px solid #666666" src="imgs\unitBTN25.bmp" title="Рыцарь Ада">
@@ -3336,7 +3331,6 @@ UAC"(+8), моддификатор: 300% [<font color="FF0000">ЗДАНИЕ</fon
 <font color="FF0000">Не эффективен против</font>:
 <br>
 <img style="border:1px solid #666666" src="imgs\unitBTN8.bmp" title="Огненная башня">
-<img style="border:1px solid #666666" src="imgs\unitBTN9.bmp" title="Тотем ужаса">
 <img style="border:1px solid #666666" src="imgs\unitBTN14.bmp" title="Адский командный центр">
 <img style="border:1px solid #666666" src="imgs\unitBTN15.bmp" title="Улучшенный адский командный центр">
 <img style="border:1px solid #666666" src="imgs\unitBTN25.bmp" title="Рыцарь Ада">
@@ -3398,6 +3392,7 @@ UAC"(+8), моддификатор: 300% [<font color="FF0000">ЗДАНИЕ</fon
 <center><b>Демон</b></center>
 <font color="00FF00">Эффективен против</font>:
 <br>
+<img style="border:1px solid #666666" src="imgs\unitBTN25.bmp" title="Рыцарь Ада">
 <img style="border:1px solid #666666" src="imgs\unitBTN26.bmp" title="Барон Ада">
 <img style="border:1px solid #666666" src="imgs\unitBTN27.bmp" title="Ревенант">
 <img style="border:1px solid #666666" src="imgs\unitBTN29.bmp" title="Манкубус">
@@ -3495,9 +3490,18 @@ UAC"(+8), моддификатор: 300% [<font color="FF0000">ЗДАНИЕ</fon
 <br><br>
 <font color="FF0000">Не эффективен против</font>:
 <br>
-<img style="border:1px solid #666666" src="imgs\unitBTN26.bmp" title="Барон Ада">
+<img style="border:1px solid #666666" src="imgs\unitBTN9.bmp" title="Тотем ужаса">
+<img style="border:1px solid #666666" src="imgs\unitBTN14.bmp" title="Адский командный центр">
+<img style="border:1px solid #666666" src="imgs\unitBTN15.bmp" title="Улучшенный адский командный центр">
+<img style="border:1px solid #666666" src="imgs\unitBTN23.bmp" title="Демон">
+<img style="border:1px solid #666666" src="imgs\unitBTN27.bmp" title="Ревенант">
+<img style="border:1px solid #666666" src="imgs\unitBTN29.bmp" title="Манкубус">
+<img style="border:1px solid #666666" src="imgs\unitBTN30.bmp" title="Арахнотрон">
+<img style="border:1px solid #666666" src="imgs\unitBTN32.bmp" title="Кибердемон">
 <img style="border:1px solid #666666" src="imgs\unitBTN33.bmp" title="Паук-предводитель">
+<img style="border:1px solid #666666" src="imgs\unitBTN38.bmp" title="Зомби Ст.Сержант">
 <img style="border:1px solid #666666" src="imgs\unitBTN39.bmp" title="Зомби Коммандо">
+<img style="border:1px solid #666666" src="imgs\unitBTN43.bmp" title="Зомби с BFG">
 <img style="border:1px solid #666666" src="imgs\unitBTN84.bmp" title="Коммандо">
 <img style="border:1px solid #666666" src="imgs\unitBTN85.bmp" title="Зенитчик">
 <img style="border:1px solid #666666" src="imgs\unitBTN91.bmp" title="Терминатор">
@@ -3522,11 +3526,11 @@ UAC"(+8), моддификатор: 300% [<font color="FF0000">ЗДАНИЕ</fon
 <br>
 <img style="border:1px solid #666666" src="imgs\unitBTN20.bmp" title="Потерянная душа">
 <img style="border:1px solid #666666" src="imgs\unitBTN21.bmp" title="Фантом">
-<img style="border:1px solid #666666" src="imgs\unitBTN25.bmp" title="Рыцарь Ада">
 <img style="border:1px solid #666666" src="imgs\unitBTN35.bmp" title="Зомби Медик">
 <img style="border:1px solid #666666" src="imgs\unitBTN36.bmp" title="Зомби Инженер">
 <img style="border:1px solid #666666" src="imgs\unitBTN40.bmp" title="Зомби Зенитчик">
 <img style="border:1px solid #666666" src="imgs\unitBTN41.bmp" title="Осадной Зомби">
+<img style="border:1px solid #666666" src="imgs\unitBTN42.bmp" title="Летающий Зомби">
 <img style="border:1px solid #666666" src="imgs\unitBTN80.bmp" title="Инженер">
 <img style="border:1px solid #666666" src="imgs\unitBTN81.bmp" title="Медик">
 <img style="border:1px solid #666666" src="imgs\unitBTN84.bmp" title="Коммандо">
@@ -3534,14 +3538,23 @@ UAC"(+8), моддификатор: 300% [<font color="FF0000">ЗДАНИЕ</fon
 <br><br>
 <font color="FF0000">Не эффективен против</font>:
 <br>
+<img style="border:1px solid #666666" src="imgs\unitBTN9.bmp" title="Тотем ужаса">
 <img style="border:1px solid #666666" src="imgs\unitBTN14.bmp" title="Адский командный центр">
 <img style="border:1px solid #666666" src="imgs\unitBTN15.bmp" title="Улучшенный адский командный центр">
 <img style="border:1px solid #666666" src="imgs\unitBTN22.bmp" title="Бес">
 <img style="border:1px solid #666666" src="imgs\unitBTN23.bmp" title="Демон">
+<img style="border:1px solid #666666" src="imgs\unitBTN24.bmp" title="Какодемон">
+<img style="border:1px solid #666666" src="imgs\unitBTN27.bmp" title="Ревенант">
+<img style="border:1px solid #666666" src="imgs\unitBTN28.bmp" title="Элементаль боли">
+<img style="border:1px solid #666666" src="imgs\unitBTN29.bmp" title="Манкубус">
+<img style="border:1px solid #666666" src="imgs\unitBTN30.bmp" title="Арахнотрон">
 <img style="border:1px solid #666666" src="imgs\unitBTN31.bmp" title="Арчвайл">
+<img style="border:1px solid #666666" src="imgs\unitBTN32.bmp" title="Кибердемон">
 <img style="border:1px solid #666666" src="imgs\unitBTN33.bmp" title="Паук-предводитель">
 <img style="border:1px solid #666666" src="imgs\unitBTN37.bmp" title="Зомби Сержант">
 <img style="border:1px solid #666666" src="imgs\unitBTN38.bmp" title="Зомби Ст.Сержант">
+<img style="border:1px solid #666666" src="imgs\unitBTN39.bmp" title="Зомби Коммандо">
+<img style="border:1px solid #666666" src="imgs\unitBTN43.bmp" title="Зомби с BFG">
 <img style="border:1px solid #666666" src="imgs\unitBTN82.bmp" title="Сержант">
 <img style="border:1px solid #666666" src="imgs\unitBTN83.bmp" title="Ст.Сержант">
 <img style="border:1px solid #666666" src="imgs\unitBTN91.bmp" title="Терминатор">
@@ -3550,12 +3563,6 @@ UAC"(+8), моддификатор: 300% [<font color="FF0000">ЗДАНИЕ</fon
 <br><br>
 <font color="787878">Бесполезен против</font>:
 <br>
-<img style="border:1px solid #666666" src="imgs\unitBTN24.bmp" title="Какодемон">
-<img style="border:1px solid #666666" src="imgs\unitBTN28.bmp" title="Элементаль боли">
-<img style="border:1px solid #666666" src="imgs\unitBTN42.bmp" title="Летающий Зомби">
-<img style="border:1px solid #666666" src="imgs\unitBTN87.bmp" title="Летающий солдат">
-<img style="border:1px solid #666666" src="imgs\unitBTN89.bmp" title="Десантный корабль">
-<img style="border:1px solid #666666" src="imgs\unitBTN93.bmp" title="Истребитель">
 <br><br>
 </td></tr>
 <tr><td align="center" style="width: 100px;">
@@ -3567,6 +3574,8 @@ UAC"(+8), моддификатор: 300% [<font color="FF0000">ЗДАНИЕ</fon
 <img style="border:1px solid #666666" src="imgs\unitBTN20.bmp" title="Потерянная душа">
 <img style="border:1px solid #666666" src="imgs\unitBTN21.bmp" title="Фантом">
 <img style="border:1px solid #666666" src="imgs\unitBTN24.bmp" title="Какодемон">
+<img style="border:1px solid #666666" src="imgs\unitBTN25.bmp" title="Рыцарь Ада">
+<img style="border:1px solid #666666" src="imgs\unitBTN26.bmp" title="Барон Ада">
 <img style="border:1px solid #666666" src="imgs\unitBTN28.bmp" title="Элементаль боли">
 <img style="border:1px solid #666666" src="imgs\unitBTN42.bmp" title="Летающий Зомби">
 <img style="border:1px solid #666666" src="imgs\unitBTN50.bmp" title="Командный центр">
@@ -3626,7 +3635,6 @@ UAC"(+8), моддификатор: 300% [<font color="FF0000">ЗДАНИЕ</fon
 <font color="FF0000">Не эффективен против</font>:
 <br>
 <img style="border:1px solid #666666" src="imgs\unitBTN8.bmp" title="Огненная башня">
-<img style="border:1px solid #666666" src="imgs\unitBTN9.bmp" title="Тотем ужаса">
 <img style="border:1px solid #666666" src="imgs\unitBTN14.bmp" title="Адский командный центр">
 <img style="border:1px solid #666666" src="imgs\unitBTN15.bmp" title="Улучшенный адский командный центр">
 <img style="border:1px solid #666666" src="imgs\unitBTN22.bmp" title="Бес">
@@ -3668,6 +3676,8 @@ UAC"(+8), моддификатор: 300% [<font color="FF0000">ЗДАНИЕ</fon
 <img style="border:1px solid #666666" src="imgs\unitBTN14.bmp" title="Адский командный центр">
 <img style="border:1px solid #666666" src="imgs\unitBTN15.bmp" title="Улучшенный адский командный центр">
 <img style="border:1px solid #666666" src="imgs\unitBTN16.bmp" title="Зомби-бараки">
+<img style="border:1px solid #666666" src="imgs\unitBTN25.bmp" title="Рыцарь Ада">
+<img style="border:1px solid #666666" src="imgs\unitBTN26.bmp" title="Барон Ада">
 <img style="border:1px solid #666666" src="imgs\unitBTN50.bmp" title="Командный центр">
 <img style="border:1px solid #666666" src="imgs\unitBTN51.bmp" title="Улучшенный командный центр">
 <img style="border:1px solid #666666" src="imgs\unitBTN52.bmp" title="Бараки">
@@ -3709,6 +3719,8 @@ UAC"(+8), моддификатор: 300% [<font color="FF0000">ЗДАНИЕ</fon
 <br>
 <img style="border:1px solid #666666" src="imgs\unitBTN20.bmp" title="Потерянная душа">
 <img style="border:1px solid #666666" src="imgs\unitBTN21.bmp" title="Фантом">
+<img style="border:1px solid #666666" src="imgs\unitBTN25.bmp" title="Рыцарь Ада">
+<img style="border:1px solid #666666" src="imgs\unitBTN26.bmp" title="Барон Ада">
 <img style="border:1px solid #666666" src="imgs\unitBTN28.bmp" title="Элементаль боли">
 <img style="border:1px solid #666666" src="imgs\unitBTN32.bmp" title="Кибердемон">
 <img style="border:1px solid #666666" src="imgs\unitBTN33.bmp" title="Паук-предводитель">
@@ -3820,6 +3832,8 @@ UAC"(+8), моддификатор: 300% [<font color="FF0000">ЗДАНИЕ</fon
 <img style="border:1px solid #666666" src="imgs\unitBTN16.bmp" title="Зомби-бараки">
 <img style="border:1px solid #666666" src="imgs\unitBTN20.bmp" title="Потерянная душа">
 <img style="border:1px solid #666666" src="imgs\unitBTN21.bmp" title="Фантом">
+<img style="border:1px solid #666666" src="imgs\unitBTN25.bmp" title="Рыцарь Ада">
+<img style="border:1px solid #666666" src="imgs\unitBTN26.bmp" title="Барон Ада">
 <img style="border:1px solid #666666" src="imgs\unitBTN28.bmp" title="Элементаль боли">
 <img style="border:1px solid #666666" src="imgs\unitBTN38.bmp" title="Зомби Ст.Сержант">
 <img style="border:1px solid #666666" src="imgs\unitBTN50.bmp" title="Командный центр">
@@ -3888,7 +3902,6 @@ UAC"(+8), моддификатор: 300% [<font color="FF0000">ЗДАНИЕ</fon
 <font color="FF0000">Не эффективен против</font>:
 <br>
 <img style="border:1px solid #666666" src="imgs\unitBTN8.bmp" title="Огненная башня">
-<img style="border:1px solid #666666" src="imgs\unitBTN9.bmp" title="Тотем ужаса">
 <img style="border:1px solid #666666" src="imgs\unitBTN14.bmp" title="Адский командный центр">
 <img style="border:1px solid #666666" src="imgs\unitBTN15.bmp" title="Улучшенный адский командный центр">
 <img style="border:1px solid #666666" src="imgs\unitBTN30.bmp" title="Арахнотрон">
@@ -4002,6 +4015,7 @@ UAC"(+8), моддификатор: 300% [<font color="FF0000">ЗДАНИЕ</fon
 <center><b>Зомби Ст.Сержант</b></center>
 <font color="00FF00">Эффективен против</font>:
 <br>
+<img style="border:1px solid #666666" src="imgs\unitBTN25.bmp" title="Рыцарь Ада">
 <img style="border:1px solid #666666" src="imgs\unitBTN26.bmp" title="Барон Ада">
 <img style="border:1px solid #666666" src="imgs\unitBTN27.bmp" title="Ревенант">
 <img style="border:1px solid #666666" src="imgs\unitBTN29.bmp" title="Манкубус">
@@ -4014,7 +4028,6 @@ UAC"(+8), моддификатор: 300% [<font color="FF0000">ЗДАНИЕ</fon
 <font color="FF0000">Не эффективен против</font>:
 <br>
 <img style="border:1px solid #666666" src="imgs\unitBTN8.bmp" title="Огненная башня">
-<img style="border:1px solid #666666" src="imgs\unitBTN9.bmp" title="Тотем ужаса">
 <img style="border:1px solid #666666" src="imgs\unitBTN14.bmp" title="Адский командный центр">
 <img style="border:1px solid #666666" src="imgs\unitBTN15.bmp" title="Улучшенный адский командный центр">
 <img style="border:1px solid #666666" src="imgs\unitBTN22.bmp" title="Бес">
@@ -4052,6 +4065,7 @@ UAC"(+8), моддификатор: 300% [<font color="FF0000">ЗДАНИЕ</fon
 <img style="border:1px solid #666666" src="imgs\unitBTN20.bmp" title="Потерянная душа">
 <img style="border:1px solid #666666" src="imgs\unitBTN21.bmp" title="Фантом">
 <img style="border:1px solid #666666" src="imgs\unitBTN25.bmp" title="Рыцарь Ада">
+<img style="border:1px solid #666666" src="imgs\unitBTN26.bmp" title="Барон Ада">
 <img style="border:1px solid #666666" src="imgs\unitBTN35.bmp" title="Зомби Медик">
 <img style="border:1px solid #666666" src="imgs\unitBTN36.bmp" title="Зомби Инженер">
 <img style="border:1px solid #666666" src="imgs\unitBTN40.bmp" title="Зомби Зенитчик">
@@ -4176,7 +4190,6 @@ UAC"(+8), моддификатор: 300% [<font color="FF0000">ЗДАНИЕ</fon
 <br>
 <img style="border:1px solid #666666" src="imgs\unitBTN23.bmp" title="Демон">
 <img style="border:1px solid #666666" src="imgs\unitBTN25.bmp" title="Рыцарь Ада">
-<img style="border:1px solid #666666" src="imgs\unitBTN26.bmp" title="Барон Ада">
 <img style="border:1px solid #666666" src="imgs\unitBTN30.bmp" title="Арахнотрон">
 <img style="border:1px solid #666666" src="imgs\unitBTN32.bmp" title="Кибердемон">
 <img style="border:1px solid #666666" src="imgs\unitBTN35.bmp" title="Зомби Медик">
@@ -4197,6 +4210,7 @@ UAC"(+8), моддификатор: 300% [<font color="FF0000">ЗДАНИЕ</fon
 <br><br>
 <font color="FF0000">Не эффективен против</font>:
 <br>
+<img style="border:1px solid #666666" src="imgs\unitBTN26.bmp" title="Барон Ада">
 <img style="border:1px solid #666666" src="imgs\unitBTN27.bmp" title="Ревенант">
 <img style="border:1px solid #666666" src="imgs\unitBTN39.bmp" title="Зомби Коммандо">
 <img style="border:1px solid #666666" src="imgs\unitBTN40.bmp" title="Зомби Зенитчик">
@@ -4215,6 +4229,8 @@ UAC"(+8), моддификатор: 300% [<font color="FF0000">ЗДАНИЕ</fon
 <center><b>Зомби с BFG</b></center>
 <font color="00FF00">Эффективен против</font>:
 <br>
+<img style="border:1px solid #666666" src="imgs\unitBTN25.bmp" title="Рыцарь Ада">
+<img style="border:1px solid #666666" src="imgs\unitBTN26.bmp" title="Барон Ада">
 <br>
 из-за урона по большой области - очень эффективен против больших групп [<font color="FF8C00">БИОЛОГ.</font>] юнитов
 <br><br>
@@ -4526,7 +4542,6 @@ UAC"(+8), моддификатор: 300% [<font color="FF0000">ЗДАНИЕ</fon
 <font color="FF0000">Не эффективен против</font>:
 <br>
 <img style="border:1px solid #666666" src="imgs\unitBTN8.bmp" title="Огненная башня">
-<img style="border:1px solid #666666" src="imgs\unitBTN9.bmp" title="Тотем ужаса">
 <img style="border:1px solid #666666" src="imgs\unitBTN14.bmp" title="Адский командный центр">
 <img style="border:1px solid #666666" src="imgs\unitBTN15.bmp" title="Улучшенный адский командный центр">
 <img style="border:1px solid #666666" src="imgs\unitBTN21.bmp" title="Фантом">
@@ -4699,7 +4714,6 @@ UAC"(+8), моддификатор: 300% [<font color="FF0000">ЗДАНИЕ</fon
 <br>
 <img style="border:1px solid #666666" src="imgs\unitBTN23.bmp" title="Демон">
 <img style="border:1px solid #666666" src="imgs\unitBTN25.bmp" title="Рыцарь Ада">
-<img style="border:1px solid #666666" src="imgs\unitBTN26.bmp" title="Барон Ада">
 <img style="border:1px solid #666666" src="imgs\unitBTN30.bmp" title="Арахнотрон">
 <img style="border:1px solid #666666" src="imgs\unitBTN32.bmp" title="Кибердемон">
 <img style="border:1px solid #666666" src="imgs\unitBTN35.bmp" title="Зомби Медик">
@@ -4924,7 +4938,6 @@ UAC"(+8), моддификатор: 300% [<font color="FF0000">ЗДАНИЕ</fon
 <img style="border:1px solid #666666" src="imgs\unitBTN21.bmp" title="Фантом">
 <img style="border:1px solid #666666" src="imgs\unitBTN23.bmp" title="Демон">
 <img style="border:1px solid #666666" src="imgs\unitBTN25.bmp" title="Рыцарь Ада">
-<img style="border:1px solid #666666" src="imgs\unitBTN26.bmp" title="Барон Ада">
 <img style="border:1px solid #666666" src="imgs\unitBTN28.bmp" title="Элементаль боли">
 <img style="border:1px solid #666666" src="imgs\unitBTN35.bmp" title="Зомби Медик">
 <img style="border:1px solid #666666" src="imgs\unitBTN36.bmp" title="Зомби Инженер">
@@ -5678,7 +5691,7 @@ Hell.
 <br>Время производства: 60
 <br><font color="FFFF00">Требования: </font>Научный центр
 <br><br>
-<br>Описание: Увеличение радиуса атаки по зданиям для 
+<br>Описание: Увеличение радиуса атаки по зданиям для юнита 
 Осадной солдат.
 <br><br>
 <br>Влияет на юнитов:
@@ -5745,13 +5758,13 @@ Hell.
 <br>Выделенный сервер может иметь следующие параметры запуска:
 <br>
 <br>-netport [X] - UDP порт(1-65535); значение по умолчанию - 10666.
-<br>-lanadv [X] - автообнаружение сервера в LAN(0(нет) или 1(да)); значение по 
+<br>-lanadv [X] - авто обнаружение сервера в LAN(0(нет) или 1(да)); значение по 
 умолчанию - 1.
 <br>-record [X] - записывать игры(0(нет) или 1(да)); значение по умолчанию - 0.
 <br>
 <br>На выделенном сервере любой подключившийся игрок может менять параметры 
 игры или карты.
-<br>Игра автоматически начинется, когда все игроки отметят свою готовность 
+<br>Игра автоматически начнется, когда все игроки отметят свою готовность 
 соответствующей опцией в лобби. Сервер вернется в лобби через 1 минуту 
 после завершения игры или сразу после отключения последнего игрока.
 <br>
@@ -5762,10 +5775,10 @@ Hell.
 <br>ИИ1-5 - бот действует в тех же условиях, что и игрок-человек - у него нет 
 никаких нечестных преимуществ и он не видит сквозь туман войны;
 разница в уровнях тут - максимальный размер армии, частота применения 
-"магии" или супер-оружия, а так же качество контроля юнитами.
-<br>ИИ3 - начиная с этого уровня, у бота есть шанс совершить ранюю атаку 
+"магии" или супер-оружия, а также качество контроля юнитами.
+<br>ИИ3 - начиная с этого уровня, у бота есть шанс совершить раннюю атаку 
 маленькой группой юнитов.
-<br>ИИ4 - начиная с этого уровня, у бота есть шанс выполнить сверх ранюю атаку 
+<br>ИИ4 - начиная с этого уровня, у бота есть шанс выполнить сверх раннюю атаку 
 первым боевым юнитом.
 <br>ИИ6 - ИИ5 плюс скорость постройки зданий удваивается.
 <br>ИИ7 - ИИ6 плюс скорость исследования улучшений удваивается.

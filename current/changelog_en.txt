@@ -67,6 +67,7 @@ General:
 - post-match statistics have been added;
 - added a short Hell-vs-Hell training campaign;
 - the frequency of writing data to a file when recording a replay and the frequency of sending messages about game information from the server to clients has been increased from 30 to 60 times per second; the volume of data written/transmitted per unit of time has been reduced by 2 times;
+- using RMB, units can now be sent to capture and protect a key point or generator; units with such an order will not be included in the "selection of all unoccupied combat units";
 
 - two new resource types and special technologies that utilize them have been added to the game: "Hell Artifacts" and "UAC Loot":
 -- "Hell Artifacts," when playing as Hell: automatically replenished with the "Altar of Pain" building - provides 100 per second from each Altar; more than 3 cannot be built; the building takes up 8 limit, which should force the player to choose between playing a large army or a smaller army reinforced with "magic";
@@ -94,7 +95,6 @@ Maximum amount of new resources: "Hell Artifacts" - 15000, "UAC Loot" - 30000;
 
 The balance hasn't changed fundamentally since the previous version, but there are many minor changes:
 - base damage for all units has been slightly reduced, making battles take longer;
-- building health has been reduced by 20%;
 - siege units' building damage multiplier has been reduced from 400% to 300%;
 - units with regeneration now receive a small bonus to regeneration when leveling up;
 - UAC units now have a PainState effect - it's shorter in duration and, on average, occurs less frequently than for demons without the "Pain Threshold" upgrade;
@@ -108,15 +108,15 @@ The balance hasn't changed fundamentally since the previous version, but there a
 - multiple Medics/Engineers (and their zombie versions) can now collectively heal/repair a single target; healing/repair effectiveness has been reduced;
 - unit and building regeneration is no longer interrupted by damage; regeneration effectiveness has been slightly reduced;
 -- Hell buildings now have initial regeneration;
-- the "Hell Tower Blink" ability has been changed. Researching the upgrade once is now enough to activate the ability (previously there was a "charge" system - research the upgrade, apply the ability, the upgrade is canceled, research again). A 30-second cooldown has been added.
+- the "Hell Tower Blink" ability has been changed. Researching the upgrade once is now enough to activate the ability (previously there was a "charge" system - research the upgrade, apply the ability, the upgrade is canceled, research again). A 45-second cooldown has been added.
 - "Evil Eye" can no longer be built as a standalone building. Instead, Hell now has the "Evil Eye Nest," which has two abilities:
-"Spawn Evil Eye" - creates a temporary "Evil Eye" within the line of sight of any friendly or allied Hell unit;
-"Hell Vision" - applied to any friendly or allied unit - grants them the ability to see invisible units for 8 seconds;
-The "Evil Eye Nest" itself also "detectors" invisible units around it;
+"Spawn Evil Eye" - creates a temporary "Evil Eye" within the line of sight of any own or allied Hell unit;
+"Hell Vision" - applied to any own or allied unit - grants them the ability to see invisible units for 8 seconds;
+The "Evil Eye Nest" itself also a "detector" - detects invisible units around it;
 - "Arachnotron" now requires the "Pentagram of Death," meaning Hell now requires one building for all mechanical units;
 - the "Antiaircrafter" can now attack ground units only after a special upgrade; the damage modifier to ground units is the same as that of the "Commando";
 - the "Fighter" UAC has been changed - the damage modifier has been removed (now it deals equal damage to all unit types), the limit has been reduced to 3, health and damage have been proportionally reduced, and movement speed has been increased;
-- the "Hell Knight" and "Baron of Hell" have had their limit increased by 1 (to 3 and 4, respectively), and their health, damage, and cost have been proportionally increased;
+- the "Hell Knight" and "Baron of Hell" have had their limit increased by 1 (to 3 and 4, respectively), and their health, damage, and cost have been proportionally increased; both units now have a second damage modifier: 50% against any Hell units and buildings with the "heavy" attribute; the Hell Baron can now attack air targets;
 - activating "active" detection and reconnaissance abilities (UAC's "Radar" ability and Hell's "Evil Eye Nest" abilities) now requires a separate upgrade;
 - the maximum level of basic unit attack/defense upgrades has been reduced from 5 to 4, the bonus from each level has been proportionally increased, and prices have been adjusted: the first level has become more expensive, while the last level is slightly cheaper.
 - upgrades for improving the teleporter and transport now require an advanced builder instead of a special "technological" building;
@@ -125,7 +125,7 @@ The "Evil Eye Nest" itself also "detectors" invisible units around it;
 -- now defensive structures have more damage and health, but an upgrade to increase the armor of buildings gives them a smaller bonus than other structures;
 -- they no longer have any damage modifiers;
 -- the "Anti-ground Plasmagun" upgrade for the UAC anti-ground turret has been removed from the game;
--- "Totem Of Horror" can no longer be built as an independent building - now the "Fire Tower" turns into it; attack speed almost doubled;
+-- "Totem Of Horror" can no longer be built as an independent building - now the "Fire Tower" turns into it; attack speed almost doubled; additional attack radius has been removed;
 - UAC added a new upgrade "Improved ballistic calculation" that increases the radius of attack on buildings for "Siedge Marine".
 
 53:

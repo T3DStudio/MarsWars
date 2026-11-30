@@ -181,8 +181,8 @@ begin
    AddItem(@g_units             ,SizeOf(g_units            ));
    AddItem(@g_missiles          ,SizeOf(g_missiles         ));
    AddItem(@g_effects           ,SizeOf(g_effects          ));
-   AddItem(@g_global_randomI    ,SizeOf(g_global_randomI   ));
-   AddItem(@g_global_randomP    ,SizeOf(g_global_randomP   ));
+   AddItem(@g_randomI           ,SizeOf(g_randomI          ));
+   AddItem(@g_randomP           ,SizeOf(g_randomP          ));
    AddItem(@g_status            ,SizeOf(g_status           ));
    AddItem(@g_cycle_order       ,SizeOf(g_cycle_order      ));
    AddItem(@g_cycle_regen       ,SizeOf(g_cycle_regen      ));
