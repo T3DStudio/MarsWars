@@ -2415,8 +2415,8 @@ begin
                  true : if(hits<uid_MaxHits1)then
                         begin
                            i:=uid_Regen_Base+uid_LevelBonusRegen*level;
-                           if(uid_Regen_upgr>0)then
-                             i+=integer(upgrs_cur[uid_Regen_upgr])*BaseRegen1;
+                           if(uid_Regen_upgr>0)and(uid_Regen_upgrV>0)then
+                             i+=integer(upgrs_cur[uid_Regen_upgr])*uid_Regen_upgrV;
                            if(buffs[ub_SphereTurbo]>0)then i*=2;
 
                            if(i>0)then

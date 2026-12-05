@@ -765,9 +765,13 @@ begin
                               cd_camp_skill,0  ,-1, aiflags);
                  with g_PlayersGame[p] do
                  begin
-                    //upgrs_cur[upgr_hell_Spectre]:=1;
                     aip_MaxUnitLimit  :=(25+25*cd_camp_skill)*ul1;
-                    aip_MaxAttackLimit:=(5+12*cd_camp_skill)*ul1;
+                    aip_MaxAttackLimit:=(5+20*cd_camp_skill)*ul1;
+                    if(cd_camp_skill>0)then
+                    begin
+                       upgrs_cur[upgr_fprod_unit]:=1;
+                       upgrs_cur[upgr_fprod_upgr]:=2;
+                    end;
                  end;
 
                  camp_CreateUnit(p,map_PlayerStartX[p]    ,map_PlayerStartY[p]    ,UID_HAKeep,60);
@@ -818,11 +822,15 @@ begin
                  with g_PlayersGame[p] do
                  begin
                     upgrs_cur[upgr_hell_TowerBlink]:=1;
-                    //upgrs_cur[upgr_hell_TotemInvis]:=1;
                     upgrs_cur[upgr_hell_Resurrect ]:=1;
                     upgrs_cur[upgr_hell_BuildArmor]:=cd_camp_skill div 2;
                     aip_MaxUnitLimit  :=(25+23*cd_camp_skill)*ul1;
-                    aip_MaxAttackLimit:=(5+12*cd_camp_skill)*ul1;
+                    aip_MaxAttackLimit:=(5+20*cd_camp_skill)*ul1;
+                    if(cd_camp_skill>2)then
+                    begin
+                       upgrs_cur[upgr_fprod_unit]:=1;
+                       upgrs_cur[upgr_fprod_upgr]:=2;
+                    end;
                  end;
 
                  camp_CreateUnit(p,map_PlayerStartX[p]    ,map_PlayerStartY[p]    ,UID_HAKeep,60);
@@ -832,7 +840,7 @@ begin
                  camp_CreateUnit(p,map_PlayerStartX[p]-200,map_PlayerStartY[p]    ,UID_HFortress );
                  camp_CreateUnit(p,map_PlayerStartX[p]+150,map_PlayerStartY[p]-150,UID_HMonastery);
 
-                 camp_CreateUnitAreaR(p,2+cd_camp_skill*2,map_PlayerStartX[p],map_PlayerStartY[p],100,UID_Baron);
+                 camp_CreateUnitAreaR(p,1+cd_camp_skill*2,map_PlayerStartX[p],map_PlayerStartY[p],100,UID_ArchVile);
 
                  player_SetAllowedUnits   (p ,[ UID_HKeep,
                                                 UID_HAKeep,
@@ -877,8 +885,12 @@ begin
                  with g_PlayersGame[p] do
                  begin
                     aip_MaxUnitLimit  :=(25+25*cd_camp_skill)*ul1;
-                    aip_MaxAttackLimit:=(5+12*cd_camp_skill)*ul1;
-                    //upgrs_cur[upgr_hell_TotemInvis]:=1;
+                    aip_MaxAttackLimit:=(5+20*cd_camp_skill)*ul1;
+                    if(cd_camp_skill>1)then
+                    begin
+                       upgrs_cur[upgr_fprod_unit]:=1;
+                       upgrs_cur[upgr_fprod_upgr]:=2;
+                    end;
                  end;
 
                  camp_CreateUnit(p,map_PlayerStartX[p]    ,map_PlayerStartY[p]    ,UID_HAKeep,60);

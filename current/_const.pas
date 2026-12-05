@@ -711,7 +711,8 @@ dm_BFG                 = 11; // 0.5*[buildings]
 dm_AntiBio2            = 12; //   2*[unit bio]
 dm_AntiHeavy2          = 13; //   2*[unit heavy]
 dm_Mancubus            = 14; //   4*[buildings]      0.5*[units,ground,bio,heavy]
-dm_BaronKnight         = 15; // 1.5*[unit bio]       0.5*[buildings]  0.5*[unit hell]
+dm_BaronKnight         = 15; // 1.5*[unit bio]       0.5*[buildings]  0.5*[heavy hell]
+dm_Antiaircrafter      = 16; //   2*[unit bio light] 0.75*[heavy bio hell]
 
 
 // LIMIT

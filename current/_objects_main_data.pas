@@ -323,8 +323,8 @@ begin
    uid_SightR_upgr     := upgr_hell_TowerR;
    uid_SightR_upgrV    := 25;
    uid_uibtn           := 6;
-   uid_ProdTimeSec     := ptime1q;
-   uid_Regen_Base      := BaseRegenh;
+   uid_ProdTimeSec     := ptime1;
+   uid_Regen_Base      := 1;
    uid_Regen_Upgr      := upgr_hell_BuildRestore;
    uid_Armor_upgr1     := upgr_hell_BuildArmor;
    uid_Armor_upgrV     := UpgradeBuildArmorDBonus;
@@ -353,11 +353,11 @@ begin
    uid_isbuilding      := true;
    uid_ismech          := false;
    uid_islight         := false;
-   uid_Regen_Base      := BaseRegenh;
+   uid_Regen_Base      := 1;
    uid_Regen_upgr      := upgr_hell_BuildRestore;
    uid_Armor_upgr1     := upgr_hell_BuildArmor;
    uid_Armor_upgrV     := UpgradeBuildArmorDBonus;
-   SetWeapon(0,wpt_missle,aw_srange,0,0,fr_archvile_s,MID_ArchFire,0,0,upgr_hell_DistDamage1,UpgradeDamageBonus1,wtrset_enemy_alive,wpr_any,uids_all,[3],0,0,0,0);
+   SetWeapon(0,wpt_missle,aw_srange,0,0,fr_archvile_s+fr_fpss,MID_ArchFire,0,0,upgr_hell_DistDamage1,UpgradeDamageBonus1,wtrset_enemy_alive,wpr_any,uids_all,[fr_fpsq],0,0,0,0);
 end;
 
 //////////////////////////////
@@ -386,7 +386,7 @@ begin
    uid_MaxHits1        := 1250;
    uid_req_EnergyLevel := 300;
    uid_r               := 14;
-   uid_MSpeed_Base     := 16;
+   uid_MSpeed_Base     := 17;
    uid_Armor_upgr1     := upgr_hell_UnitArmor;
    uid_Regen_Upgr      := upgr_hell_Regeneration;
    uid_SightR_Base     := 200;
@@ -808,7 +808,7 @@ UID_Antiaircrafter : begin
                      uid_islight        := false;
                      uid_ability3       := uab_UAASplash;
                      SetWeapon(0,wpt_missle,aw_srange,0,0,fr_fps1,MID_URocket1 ,0,0                 ,upgr_uac_DistDamage  ,UpgradeDamageBonus1,wtrset_enemy_alive_fly   ,wpr_any,uids_all,[],0,-4,0,dm_AntiFly2);
-                     SetWeapon(1,wpt_missle,aw_srange,0,0,fr_fps1,MID_URocket1 ,0,upgr_uac_SSMWeapon,upgr_uac_DistDamage  ,UpgradeDamageBonus1,wtrset_enemy_alive_ground,wpr_any,uids_all,[],0,-4,0,dm_AntiUnitBioLight2);
+                     SetWeapon(1,wpt_missle,aw_srange,0,0,fr_fps1,MID_URocket1 ,0,upgr_uac_SSMWeapon,upgr_uac_DistDamage  ,UpgradeDamageBonus1,wtrset_enemy_alive_ground,wpr_any,uids_all,[],0,-4,0,dm_Antiaircrafter);
                      end;
 UID_ZAntiaircrafter: begin
                      uid_uibtn          := 17;
@@ -1282,7 +1282,7 @@ begin
    uid_SightR_upgr     := upgr_uac_TowerR;
    uid_SightR_upgrV    := 25;
    uid_uibtn           := 6;
-   uid_ProdTimeSec     := ptime1q;
+   uid_ProdTimeSec     := ptime1;
    uid_Armor_upgr1     := upgr_uac_BuildArmor;
    uid_Armor_upgr2     := upgr_uac_TurretArmor;
    uid_Armor_upgrV     := UpgradeBuildArmorDBonus;
@@ -1303,7 +1303,7 @@ begin
    uid_SightR_upgr     := upgr_uac_TowerR;
    uid_SightR_upgrV    := 25;
    uid_uibtn           := 7;
-   uid_ProdTimeSec     := ptime1q;
+   uid_ProdTimeSec     := ptime1;
    uid_Armor_upgr1     := upgr_uac_BuildArmor;
    uid_Armor_upgr2     := upgr_uac_TurretArmor;
    uid_Armor_upgrV     := UpgradeBuildArmorDBonus;
@@ -1515,6 +1515,8 @@ end;
       if(uid_MaxHits1<1)then uid_MaxHits1:=1;
       uid_MaxHitsh:=uid_MaxHits1 div 2; if(uid_MaxHitsh<1)then uid_MaxHitsh:=1;
       uid_MaxHitsq:=uid_MaxHitsh div 2; if(uid_MaxHitsq<1)then uid_MaxHitsq:=1;
+
+      if(uid_Regen_upgr>0)and(uid_Regen_upgrV=0)then uid_Regen_upgrV:=BaseRegen1;
 
       if(uid_isforge)and(uid_prod_Upgrades=[])then
         for u:=1 to 255 do
@@ -1794,13 +1796,14 @@ begin
    SetDMOD(dm_SSGShot2         ,0,200,wtr_unit    +wtr_bio +wtr_heavy           );
    SetDMOD(dm_SSGShot2         ,1, 50,             wtr_mech                     );
    SetDMOD(dm_AntiUnitBioLight2,0,200,wtr_unit    +wtr_bio +wtr_light           );
+   SetDMOD(dm_Antiaircrafter   ,0,200,wtr_unit    +wtr_bio +wtr_light           );
+   SetDMOD(dm_Antiaircrafter   ,1, 75,             wtr_bio +wtr_heavy +wtr_hell );
    SetDMOD(dm_AntiUnitBio1h    ,0,150,wtr_unit    +wtr_bio                      );
    SetDMOD(dm_AntiUnitBio1h    ,1, 50,wtr_building                              );
    SetDMOD(dm_AntiUnitMech2    ,0,200,wtr_unit    +wtr_mech                     );
    SetDMOD(dm_AntiFly2         ,0,200,                                wtr_fly   );
    SetDMOD(dm_RSMShot          ,0,400,wtr_building                              );
    SetDMOD(dm_Mancubus         ,0,400,wtr_building                              );
-   //SetDMOD(dm_Mancubus         ,1,150,wtr_unit    +wtr_bio +wtr_heavy+wtr_ground);
    SetDMOD(dm_BaronKnight      ,0,150,wtr_unit    +wtr_light                    );
    SetDMOD(dm_BaronKnight      ,1, 50,                      wtr_heavy+          wtr_hell);
    SetDMOD(dm_Siege4           ,0,300,wtr_building                              );

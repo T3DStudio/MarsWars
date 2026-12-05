@@ -16,7 +16,7 @@ MarsWars: HELL & UAC
 <a href="#Other"><u><b>9. Other</b></u></a><br>
 <br><center><h2 id="Credits"><b>Credits</b></h2></center><br>
 <font color="FF8C00">MarsWars: HELL & UAC</font> - is a real-time strategy game based on Doom 2 
-universe. Current version is v54rc2.<br>
+universe. Current version is v54rc3.<br>
 <br>
 Project`s author and developer: <font color="FF0000">Andrey TGA Goryainov</font>.<br>
 <br>
@@ -410,8 +410,8 @@ Dead units still exist in the game and takes limit.
 <b><font color="FF8C00">UNIT ATTRIBUTES</font></b>
 <br>
 - <font color="00FF00">ALIVE</font> or <font color="464646">DEAD</font>
-<br>- <font color="787878">UNIT</font> or <font color="FF0000">BUILDING</font>
-<br>- <font color="3232FF">MECHANICAL</font> or <font color="FF8C00">BIOLOGICAL</font>
+<br>- <font color="787878">UNIT</font> or <font color="FF0000">BUILD.</font>
+<br>- <font color="3232FF">MECHAN.</font> or <font color="FF8C00">BIOLOG.</font>
 <br>- <font color="FFFF00">LIGHT</font> or <font color="009600">HEAVY</font>
 <br>- <font color="00FFFF">FLYING</font> or <font color="00FF00">GROUND</font>
 <br>- <font color="FFFFFF">LEVEL</font>2..4 - unit level if it is higher than 1.
@@ -434,10 +434,10 @@ it health;
 it is immune to any damage;
 <br>- <font color="FF00FF">INVIS. SPHERE</font> - unit is under "Invisibility Sphere" ability effect; it 
 invisibile;
-<br>- <font color="787878">DAM. RESIST. SPHERE</font> - unit is under "Damage Resistance Sphere" ability 
+<br>- <font color="787878">DAM. RES. SPHERE</font> - unit is under "Damage Resistance Sphere" ability 
 effect; it takes half damage and resist to "pain state" effect;
-<br>- <font color="FF0000">DOUBLE DAMAGE SPHERE</font> - unit is under "Double Damage Sphere" ability 
-effect; it deals double damage;
+<br>- <font color="FF0000">DBL DAM. SPHERE</font> - unit is under "Double Damage Sphere" ability effect; it 
+deals double damage;
 <br>- <font color="FF8C00">TURBO SPHERE</font> - unit is under "Turbo Sphere" ability effect; its movement, 
 attack, regeneration, production, construction and reloading speeds are 
 doubled.
@@ -465,11 +465,11 @@ characteristics (see section "Units Info").
 1) The game takes the attacking unit`s base damage and adds bonuses from 
 upgrades and veteran level;
 <br>2) Special effects of the attacking unit that affect its damage amount are 
-applied ("<font color="FF0000">HEROIC</font>" attribute and "<font color="FF0000">DOUBLE DAMAGE SPHERE</font>" effect);
+applied ("<font color="FF0000">HEROIC</font>" attribute and "<font color="FF0000">DBL DAM. SPHERE</font>" effect);
 <br>3) A damage modifier for the attacking unit is applied to the resulting 
 value;
 <br>4) Special effects reducing the received damage by the target unit are 
-applied ("<font color="FF0000">HEROIC</font>" attribute and "<font color="787878">DAM. RESIST. SPHERE</font>" effect);
+applied ("<font color="FF0000">HEROIC</font>" attribute and "<font color="787878">DAM. RES. SPHERE</font>" effect);
 <br>5) The armor of the target unit is calculated (bonuses from upgrades and 
 its veteran level are summed up) and subtracted from the inflicted damage; 
 if the damage drops below 1, it is raised to 1;
@@ -477,7 +477,7 @@ if the damage drops below 1, it is raised to 1;
 <br>Special cases:
 <br>- If the unit is a building under construction, steps 4 and 5 are skipped;
 <br>- Damage dealt by the "Decay Aura" effect also ignores points 4 and 5;
-<br>- Units with <font color="FF0000">BUILDING</font> or <font color="3232FF">MECHANICAL</font> attribute are immune to splash damage.
+<br>- Units with <font color="FF0000">BUILD.</font> or <font color="3232FF">MECHAN.</font> attribute are immune to splash damage.
 <br>
 <br>
 <b><font color="FF8C00">OTHER</font></b>
@@ -493,7 +493,7 @@ If a player loses all his builders - all his units revealed on the map.
 <center><b>Hell Keep</b></center>
 <br>Hot key: <font color="00FF00">R</font>
 <br>Attributes:
-<br>[<font color="FF0000">BUILDING</font>,<font color="3232FF">MECHANICAL</font>,<font color="009600">HEAVY</font>,<font color="00FF00">GROUND</font>]
+<br>[<font color="FF0000">BUILD.</font>,<font color="3232FF">MECHAN.</font>,<font color="009600">HEAVY</font>,<font color="00FF00">GROUND</font>]
 <br>RACE: <font color="FF8C00">HELL</font>
 <br>Max hits: 15000
 <br>Always fast death: YES
@@ -536,7 +536,7 @@ units armor.
 <center><b>Great Hell Keep</b></center>
 <br>Hot key: <font color="00FF00">R</font>
 <br>Attributes:
-<br>[<font color="FF0000">BUILDING</font>,<font color="3232FF">MECHANICAL</font>,<font color="009600">HEAVY</font>,<font color="00FF00">GROUND</font>]
+<br>[<font color="FF0000">BUILD.</font>,<font color="3232FF">MECHAN.</font>,<font color="009600">HEAVY</font>,<font color="00FF00">GROUND</font>]
 <br>RACE: <font color="FF8C00">HELL</font>
 <br>Max hits: 15000
 <br>Always fast death: YES
@@ -575,7 +575,7 @@ units armor.
 <center><b>Demon`s Gate</b></center>
 <br>Hot key: <font color="00FF00">T</font>
 <br>Attributes:
-<br>[<font color="FF0000">BUILDING</font>,<font color="3232FF">MECHANICAL</font>,<font color="009600">HEAVY</font>,<font color="00FF00">GROUND</font>]
+<br>[<font color="FF0000">BUILD.</font>,<font color="3232FF">MECHAN.</font>,<font color="009600">HEAVY</font>,<font color="00FF00">GROUND</font>]
 <br>RACE: <font color="FF8C00">HELL</font>
 <br>Max hits: 10000
 <br>Always fast death: YES
@@ -608,7 +608,7 @@ production and increased armor.
 <center><b>Infernal Pools</b></center>
 <br>Hot key: <font color="00FF00">H</font>
 <br>Attributes:
-<br>[<font color="FF0000">BUILDING</font>,<font color="3232FF">MECHANICAL</font>,<font color="009600">HEAVY</font>,<font color="00FF00">GROUND</font>]
+<br>[<font color="FF0000">BUILD.</font>,<font color="3232FF">MECHAN.</font>,<font color="009600">HEAVY</font>,<font color="00FF00">GROUND</font>]
 <br>RACE: <font color="FF8C00">HELL</font>
 <br>Max hits: 10000
 <br>Always fast death: YES
@@ -641,7 +641,7 @@ production and increased armor.
 <center><b>Pentagram of Death</b></center>
 <br>Hot key: <font color="00FF00">I</font>
 <br>Attributes:
-<br>[<font color="FF0000">BUILDING</font>,<font color="3232FF">MECHANICAL</font>,<font color="009600">HEAVY</font>,<font color="00FF00">GROUND</font>]
+<br>[<font color="FF0000">BUILD.</font>,<font color="3232FF">MECHAN.</font>,<font color="009600">HEAVY</font>,<font color="00FF00">GROUND</font>]
 <br>RACE: <font color="FF8C00">HELL</font>
 <br>Max hits: 15000
 <br>Always fast death: YES
@@ -667,7 +667,7 @@ production and increased armor.
 <center><b>Monastery of Despair</b></center>
 <br>Hot key: <font color="00FF00">U</font>
 <br>Attributes:
-<br>[<font color="FF0000">BUILDING</font>,<font color="3232FF">MECHANICAL</font>,<font color="009600">HEAVY</font>,<font color="00FF00">GROUND</font>]
+<br>[<font color="FF0000">BUILD.</font>,<font color="3232FF">MECHAN.</font>,<font color="009600">HEAVY</font>,<font color="00FF00">GROUND</font>]
 <br>RACE: <font color="FF8C00">HELL</font>
 <br>Max hits: 15000
 <br>Always fast death: YES
@@ -693,7 +693,7 @@ production and increased armor.
 <center><b>Castle of Damned</b></center>
 <br>Hot key: <font color="00FF00">O</font>
 <br>Attributes:
-<br>[<font color="FF0000">BUILDING</font>,<font color="3232FF">MECHANICAL</font>,<font color="009600">HEAVY</font>,<font color="00FF00">GROUND</font>]
+<br>[<font color="FF0000">BUILD.</font>,<font color="3232FF">MECHAN.</font>,<font color="009600">HEAVY</font>,<font color="00FF00">GROUND</font>]
 <br>RACE: <font color="FF8C00">HELL</font>
 <br>Max hits: 15000
 <br>Always fast death: YES
@@ -719,16 +719,16 @@ production and increased armor.
 <center><b>Fire Tower</b></center>
 <br>Hot key: <font color="00FF00">V</font>
 <br>Attributes:
-<br>[<font color="FF0000">BUILDING</font>,<font color="3232FF">MECHANICAL</font>,<font color="FFFF00">LIGHT</font>,<font color="00FF00">GROUND</font>]
+<br>[<font color="FF0000">BUILD.</font>,<font color="3232FF">MECHAN.</font>,<font color="FFFF00">LIGHT</font>,<font color="00FF00">GROUND</font>]
 <br>RACE: <font color="FF8C00">HELL</font>
 <br>Max hits: 4000
 <br>Always fast death: YES
 <br>Energy required: <font color="00FFFF">200</font>
 <br>Limit used: <font color="FF8C00">1</font>
-<br>Build time: <font color="FFFFFF">25</font>
+<br>Build time: <font color="FFFFFF">20</font>
 <br>Size: 20
 <br>Base sight range: 300
-<br>Base regeneration: 2
+<br>Base regeneration: 1
 <br>Immune to splash damage: YES
 <br>Hell Artifacts bounty: <font color="FFFF00">400</font>
 <br><font color="00FF00">Constructed by: </font>Hell Keep,Great Hell Keep,Hell Command 
@@ -761,7 +761,7 @@ Center,Advanced Hell Command Center
 <center><b>Totem of Horror</b></center>
 <br>Hot key: <font color="00FF00">B</font>
 <br>Attributes:
-<br>[<font color="FF0000">BUILDING</font>,<font color="FF8C00">BIOLOGICAL</font>,<font color="009600">HEAVY</font>,<font color="00FF00">GROUND</font>]
+<br>[<font color="FF0000">BUILD.</font>,<font color="FF8C00">BIOLOG.</font>,<font color="009600">HEAVY</font>,<font color="00FF00">GROUND</font>]
 <br>RACE: <font color="FF8C00">HELL</font>
 <br>Max hits: 3000
 <br>Always fast death: YES
@@ -770,7 +770,7 @@ Center,Advanced Hell Command Center
 <br>Build time: <font color="FFFFFF">30</font>
 <br>Size: 20
 <br>Base sight range: 300
-<br>Base regeneration: 2
+<br>Base regeneration: 1
 <br>Immune to splash damage: YES
 <br>Hell Artifacts bounty: <font color="FFFF00">300</font>
 <br><font color="FFFF00">Requirements: </font>Castle of Damned
@@ -778,7 +778,7 @@ Center,Advanced Hell Command Center
 <br><br>
 <br>Arming:
 <br>- ranged attack, max. range: sight range, targets: 
-[<font color="00FF00">ALIVE</font>], base impact <font color="FF0000">270</font>, hits per sec.: 0.86, splash 
+[<font color="00FF00">ALIVE</font>], base impact <font color="FF0000">270</font>, hits per sec.: 0.75, splash 
 damage radius: 20, upgrade: "Hell Firepower"(+8)
 <br><br>
 <br>Upgrades:
@@ -804,7 +804,7 @@ damage radius: 20, upgrade: "Hell Firepower"(+8)
 <center><b>Teleport</b></center>
 <br>Hot key: <font color="00FF00">L</font>
 <br>Attributes:
-<br>[<font color="FF0000">BUILDING</font>,<font color="3232FF">MECHANICAL</font>,<font color="009600">HEAVY</font>,<font color="00FF00">GROUND</font>]
+<br>[<font color="FF0000">BUILD.</font>,<font color="3232FF">MECHAN.</font>,<font color="009600">HEAVY</font>,<font color="00FF00">GROUND</font>]
 <br>RACE: <font color="FF8C00">HELL</font>
 <br>Max hits: 5000
 <br>Always fast death: YES
@@ -849,7 +849,7 @@ the teleportation occurs without a cooldown.
 <center><b>Evil Eye Nest</b></center>
 <br>Hot key: <font color="00FF00">J</font>
 <br>Attributes:
-<br>[<font color="FF0000">BUILDING</font>,<font color="FF8C00">BIOLOGICAL</font>,<font color="FFFF00">LIGHT</font>,<font color="00FF00">GROUND</font>,<font color="FF00FF">DETECTOR</font>]
+<br>[<font color="FF0000">BUILD.</font>,<font color="FF8C00">BIOLOG.</font>,<font color="FFFF00">LIGHT</font>,<font color="00FF00">GROUND</font>,<font color="FF00FF">DETECTOR</font>]
 <br>RACE: <font color="FF8C00">HELL</font>
 <br>Max hits: 1000
 <br>Always fast death: YES
@@ -890,7 +890,7 @@ time: <font color="00FFFF">60</font> sec.
 <center><b>Evil Eye</b></center>
 <br>Hot key: <font color="00FF00">K</font>
 <br>Attributes:
-<br>[<font color="FF0000">BUILDING</font>,<font color="FF8C00">BIOLOGICAL</font>,<font color="FFFF00">LIGHT</font>,<font color="00FF00">GROUND</font>,<font color="FF00FF">DETECTOR</font>]
+<br>[<font color="FF0000">BUILD.</font>,<font color="FF8C00">BIOLOG.</font>,<font color="FFFF00">LIGHT</font>,<font color="00FF00">GROUND</font>,<font color="FF00FF">DETECTOR</font>]
 <br>RACE: <font color="FF8C00">HELL</font>
 <br>Max hits: 120
 <br>Always fast death: YES
@@ -913,7 +913,7 @@ time: <font color="00FFFF">60</font> sec.
 <center><b>Altar of Pain</b></center>
 <br>Hot key: <font color="00FF00">Ctrl</font>+<font color="00FF00">R</font>
 <br>Attributes:
-<br>[<font color="FF0000">BUILDING</font>,<font color="FF8C00">BIOLOGICAL</font>,<font color="009600">HEAVY</font>,<font color="00FF00">GROUND</font>]
+<br>[<font color="FF0000">BUILD.</font>,<font color="FF8C00">BIOLOG.</font>,<font color="009600">HEAVY</font>,<font color="00FF00">GROUND</font>]
 <br>RACE: <font color="FF8C00">HELL</font>
 <br>Max hits: 8000
 <br>Always fast death: YES
@@ -957,7 +957,7 @@ required: <font color="FFFF00">12000</font>.
 <center><b>Hell Command Center</b></center>
 <br>Hot key: <font color="00FF00">F</font>
 <br>Attributes:
-<br>[<font color="FF0000">BUILDING</font>,<font color="3232FF">MECHANICAL</font>,<font color="009600">HEAVY</font>,<font color="00FF00">GROUND</font>]
+<br>[<font color="FF0000">BUILD.</font>,<font color="3232FF">MECHAN.</font>,<font color="009600">HEAVY</font>,<font color="00FF00">GROUND</font>]
 <br>RACE: <font color="FF8C00">HELL</font>
 <br>Max hits: 12000
 <br>Always fast death: YES
@@ -980,7 +980,7 @@ Center,Advanced Hell Command Center
 <br>- ranged attack, min. range: 66, max. range: sight 
 range, targets: [<font color="00FF00">ALIVE</font>] except [Imp], base impact <font color="FF0000">45</font>, 
 hits per sec.: 2, upgrade: "Hell Firepower"(+8), factor:
- 200% [<font color="787878">UNIT</font>,<font color="FF8C00">BIOLOGICAL</font>,<font color="009600">HEAVY</font>]
+ 200% [<font color="787878">UNIT</font>,<font color="FF8C00">BIOLOG.</font>,<font color="009600">HEAVY</font>]
 <br><br>
 <br>Upgrades:
 <br>- Armor: "Improved Stonework"(+20)
@@ -1002,7 +1002,7 @@ hits per sec.: 2, upgrade: "Hell Firepower"(+8), factor:
 <center><b>Advanced Hell Command Center</b></center>
 <br>Hot key: <font color="00FF00">F</font>
 <br>Attributes:
-<br>[<font color="FF0000">BUILDING</font>,<font color="3232FF">MECHANICAL</font>,<font color="009600">HEAVY</font>,<font color="00FF00">GROUND</font>]
+<br>[<font color="FF0000">BUILD.</font>,<font color="3232FF">MECHAN.</font>,<font color="009600">HEAVY</font>,<font color="00FF00">GROUND</font>]
 <br>RACE: <font color="FF8C00">HELL</font>
 <br>Max hits: 12000
 <br>Always fast death: YES
@@ -1023,7 +1023,7 @@ hits per sec.: 2, upgrade: "Hell Firepower"(+8), factor:
 <br>- ranged attack, min. range: 66, max. range: sight 
 range, targets: [<font color="00FF00">ALIVE</font>] except [Imp], base impact <font color="FF0000">45</font>, 
 hits per sec.: 2, upgrade: "Hell Firepower"(+8), factor:
- 200% [<font color="787878">UNIT</font>,<font color="FF8C00">BIOLOGICAL</font>,<font color="009600">HEAVY</font>]
+ 200% [<font color="787878">UNIT</font>,<font color="FF8C00">BIOLOG.</font>,<font color="009600">HEAVY</font>]
 <br><br>
 <br>Upgrades:
 <br>- Armor: "Improved Stonework"(+20)
@@ -1043,7 +1043,7 @@ hits per sec.: 2, upgrade: "Hell Firepower"(+8), factor:
 <center><b>Zombie Barracks</b></center>
 <br>Hot key: <font color="00FF00">G</font>
 <br>Attributes:
-<br>[<font color="FF0000">BUILDING</font>,<font color="3232FF">MECHANICAL</font>,<font color="009600">HEAVY</font>,<font color="00FF00">GROUND</font>]
+<br>[<font color="FF0000">BUILD.</font>,<font color="3232FF">MECHAN.</font>,<font color="009600">HEAVY</font>,<font color="00FF00">GROUND</font>]
 <br>RACE: <font color="FF8C00">HELL</font>
 <br>Max hits: 10000
 <br>Always fast death: YES
@@ -1078,7 +1078,7 @@ production and increased armor.
 <center><b>Lost Soul</b></center>
 <br>Hot key: <font color="00FF00">J</font>
 <br>Attributes:
-<br>[<font color="787878">UNIT</font>,<font color="FF8C00">BIOLOGICAL</font>,<font color="FFFF00">LIGHT</font>,<font color="00FFFF">FLYING</font>]
+<br>[<font color="787878">UNIT</font>,<font color="FF8C00">BIOLOG.</font>,<font color="FFFF00">LIGHT</font>,<font color="00FFFF">FLYING</font>]
 <br>RACE: <font color="FF8C00">HELL</font>
 <br>Max hits: 500
 <br>Always fast death: YES
@@ -1104,7 +1104,7 @@ production and increased armor.
 <br>Arming:
 <br>- melee attack, max. range: 8, targets: [<font color="00FF00">ALIVE</font>], base 
 impact <font color="FF0000">15</font>, hits per sec.: 1, upgrade: "Claws and Teeth 
-upgrade"(+8), factor: 50% [<font color="3232FF">MECHANICAL</font>]
+upgrade"(+8), factor: 50% [<font color="3232FF">MECHAN.</font>]
 <br><br>
 <br>Upgrades:
 <br>- Armor: "Combat Flesh"(+8)
@@ -1118,7 +1118,7 @@ upgrade"(+8), factor: 50% [<font color="3232FF">MECHANICAL</font>]
 <center><b>Phantom</b></center>
 <br>Hot key: <font color="00FF00">K</font>
 <br>Attributes:
-<br>[<font color="787878">UNIT</font>,<font color="FF8C00">BIOLOGICAL</font>,<font color="FFFF00">LIGHT</font>,<font color="00FFFF">FLYING</font>]
+<br>[<font color="787878">UNIT</font>,<font color="FF8C00">BIOLOG.</font>,<font color="FFFF00">LIGHT</font>,<font color="00FFFF">FLYING</font>]
 <br>RACE: <font color="FF8C00">HELL</font>
 <br>Max hits: 500
 <br>Always fast death: YES
@@ -1145,10 +1145,10 @@ upgrade"(+8), factor: 50% [<font color="3232FF">MECHANICAL</font>]
 <br>- melee attack, max. range: 8, zombification, targets: 
 [<font color="00FF00">GROUND</font>,<font color="00FFFF">FLYING</font>], base impact <font color="FF0000">15</font>, hits per sec.: 1, 
 upgrade: "Claws and Teeth upgrade"(+8), factor: 50% 
-[<font color="3232FF">MECHANICAL</font>], {<font color="FFFF00">Req.: </font>upgrade "Phantoms"}
+[<font color="3232FF">MECHAN.</font>], {<font color="FFFF00">Req.: </font>upgrade "Phantoms"}
 <br>- melee attack, max. range: 8, targets: [<font color="00FF00">ALIVE</font>], base 
 impact <font color="FF0000">15</font>, hits per sec.: 1, upgrade: "Claws and Teeth 
-upgrade"(+8), factor: 50% [<font color="3232FF">MECHANICAL</font>]
+upgrade"(+8), factor: 50% [<font color="3232FF">MECHAN.</font>]
 <br><br>
 <br>Upgrades:
 <br>- Armor: "Combat Flesh"(+8)
@@ -1162,7 +1162,7 @@ upgrade"(+8), factor: 50% [<font color="3232FF">MECHANICAL</font>]
 <center><b>Imp</b></center>
 <br>Hot key: <font color="00FF00">R</font>
 <br>Attributes:
-<br>[<font color="787878">UNIT</font>,<font color="FF8C00">BIOLOGICAL</font>,<font color="FFFF00">LIGHT</font>,<font color="00FF00">GROUND</font>]
+<br>[<font color="787878">UNIT</font>,<font color="FF8C00">BIOLOG.</font>,<font color="FFFF00">LIGHT</font>,<font color="00FF00">GROUND</font>]
 <br>RACE: <font color="FF8C00">HELL</font>
 <br>Max hits: 1000
 <br>Always fast death: NO
@@ -1186,7 +1186,7 @@ upgrade"(+8), factor: 50% [<font color="3232FF">MECHANICAL</font>]
 <br>- ranged attack, max. range: sight range, targets: 
 [<font color="00FF00">ALIVE</font>] except [Imp], base impact <font color="FF0000">45</font>, hits per sec.: 1, 
 upgrade: "Hell Firepower"(+8), factor: 200% 
-[<font color="787878">UNIT</font>,<font color="FF8C00">BIOLOGICAL</font>,<font color="009600">HEAVY</font>]
+[<font color="787878">UNIT</font>,<font color="FF8C00">BIOLOG.</font>,<font color="009600">HEAVY</font>]
 <br>- melee attack, max. range: 8, targets: [Imp], base 
 impact <font color="FF0000">45</font>, hits per sec.: 1, upgrade: "Claws and Teeth 
 upgrade"(+8)
@@ -1204,7 +1204,7 @@ upgrade"(+8)
 <center><b>Pinky Demon</b></center>
 <br>Hot key: <font color="00FF00">T</font>
 <br>Attributes:
-<br>[<font color="787878">UNIT</font>,<font color="FF8C00">BIOLOGICAL</font>,<font color="009600">HEAVY</font>,<font color="00FF00">GROUND</font>]
+<br>[<font color="787878">UNIT</font>,<font color="FF8C00">BIOLOG.</font>,<font color="009600">HEAVY</font>,<font color="00FF00">GROUND</font>]
 <br>RACE: <font color="FF8C00">HELL</font>
 <br>Max hits: 1250
 <br>Always fast death: NO
@@ -1212,7 +1212,7 @@ upgrade"(+8)
 <br>Limit used: <font color="FF8C00">1</font>
 <br>Build time: <font color="FFFFFF">15</font>
 <br>Size: 14
-<br>Base speed: 16
+<br>Base speed: 17
 <br>Base sight range: 200
 <br>PainState base threshold: 8
 <br>Time in combat to level up: 15
@@ -1227,7 +1227,7 @@ upgrade"(+8)
 <br>Arming:
 <br>- melee attack, max. range: 8, targets: [<font color="00FF00">ALIVE</font>,<font color="00FF00">GROUND</font>], 
 base impact <font color="FF0000">45</font>, hits per sec.: 1.5, upgrade: "Claws and 
-Teeth upgrade"(+8), factor: 200% [<font color="787878">UNIT</font>,<font color="FF8C00">BIOLOGICAL</font>,<font color="009600">HEAVY</font>]
+Teeth upgrade"(+8), factor: 200% [<font color="787878">UNIT</font>,<font color="FF8C00">BIOLOG.</font>,<font color="009600">HEAVY</font>]
 <br><br>
 <br>Upgrades:
 <br>- Armor: "Combat Flesh"(+8)
@@ -1247,7 +1247,7 @@ Teeth upgrade"(+8), factor: 200% [<font color="787878">UNIT</font>,<font color="
 <center><b>Cacodemon</b></center>
 <br>Hot key: <font color="00FF00">H</font>
 <br>Attributes:
-<br>[<font color="787878">UNIT</font>,<font color="FF8C00">BIOLOGICAL</font>,<font color="009600">HEAVY</font>,<font color="00FFFF">FLYING</font>]
+<br>[<font color="787878">UNIT</font>,<font color="FF8C00">BIOLOG.</font>,<font color="009600">HEAVY</font>,<font color="00FFFF">FLYING</font>]
 <br>RACE: <font color="FF8C00">HELL</font>
 <br>Max hits: 2000
 <br>Always fast death: NO
@@ -1272,7 +1272,7 @@ Teeth upgrade"(+8), factor: 200% [<font color="787878">UNIT</font>,<font color="
 <br>- ranged attack, max. range: sight range, targets: 
 [<font color="00FF00">ALIVE</font>] except [Cacodemon], base impact <font color="FF0000">45</font>, hits per 
 sec.: 1, upgrade: "Hell Firepower"(+8), factor: 200% 
-[<font color="787878">UNIT</font>,<font color="3232FF">MECHANICAL</font>]
+[<font color="787878">UNIT</font>,<font color="3232FF">MECHAN.</font>]
 <br>- melee attack, max. range: 8, targets: [Cacodemon], 
 base impact <font color="FF0000">45</font>, hits per sec.: 1, upgrade: "Claws and 
 Teeth upgrade"(+8)
@@ -1291,7 +1291,7 @@ Teeth upgrade"(+8)
 <center><b>Hell Knight</b></center>
 <br>Hot key: <font color="00FF00">Y</font>
 <br>Attributes:
-<br>[<font color="787878">UNIT</font>,<font color="FF8C00">BIOLOGICAL</font>,<font color="FFFF00">LIGHT</font>,<font color="00FF00">GROUND</font>]
+<br>[<font color="787878">UNIT</font>,<font color="FF8C00">BIOLOG.</font>,<font color="FFFF00">LIGHT</font>,<font color="00FF00">GROUND</font>]
 <br>RACE: <font color="FF8C00">HELL</font>
 <br>Max hits: 3000
 <br>Always fast death: NO
@@ -1334,7 +1334,7 @@ Knight,Baron of Hell], base impact <font color="FF0000">90</font>, hits per sec.
 <center><b>Baron of Hell</b></center>
 <br>Hot key: <font color="00FF00">F</font>
 <br>Attributes:
-<br>[<font color="787878">UNIT</font>,<font color="FF8C00">BIOLOGICAL</font>,<font color="009600">HEAVY</font>,<font color="00FF00">GROUND</font>]
+<br>[<font color="787878">UNIT</font>,<font color="FF8C00">BIOLOG.</font>,<font color="009600">HEAVY</font>,<font color="00FF00">GROUND</font>]
 <br>RACE: <font color="FF8C00">HELL</font>
 <br>Max hits: 5000
 <br>Always fast death: NO
@@ -1376,7 +1376,7 @@ Knight,Baron of Hell], base impact <font color="FF0000">90</font>, hits per sec.
 <center><b>Revenant</b></center>
 <br>Hot key: <font color="00FF00">G</font>
 <br>Attributes:
-<br>[<font color="787878">UNIT</font>,<font color="FF8C00">BIOLOGICAL</font>,<font color="009600">HEAVY</font>,<font color="00FF00">GROUND</font>]
+<br>[<font color="787878">UNIT</font>,<font color="FF8C00">BIOLOG.</font>,<font color="009600">HEAVY</font>,<font color="00FF00">GROUND</font>]
 <br>RACE: <font color="FF8C00">HELL</font>
 <br>Max hits: 1500
 <br>Always fast death: NO
@@ -1419,7 +1419,7 @@ Teeth upgrade"(+8)
 <center><b>Pain Elemental</b></center>
 <br>Hot key: <font color="00FF00">V</font>
 <br>Attributes:
-<br>[<font color="787878">UNIT</font>,<font color="FF8C00">BIOLOGICAL</font>,<font color="009600">HEAVY</font>,<font color="00FFFF">FLYING</font>]
+<br>[<font color="787878">UNIT</font>,<font color="FF8C00">BIOLOG.</font>,<font color="009600">HEAVY</font>,<font color="00FFFF">FLYING</font>]
 <br>RACE: <font color="FF8C00">HELL</font>
 <br>Max hits: 2000
 <br>Always fast death: YES
@@ -1465,7 +1465,7 @@ targets: [<font color="00FF00">ALIVE</font>], hits per sec.: 0.33
 <center><b>Mancubus</b></center>
 <br>Hot key: <font color="00FF00">B</font>
 <br>Attributes:
-<br>[<font color="787878">UNIT</font>,<font color="FF8C00">BIOLOGICAL</font>,<font color="009600">HEAVY</font>,<font color="00FF00">GROUND</font>]
+<br>[<font color="787878">UNIT</font>,<font color="FF8C00">BIOLOG.</font>,<font color="009600">HEAVY</font>,<font color="00FF00">GROUND</font>]
 <br>RACE: <font color="FF8C00">HELL</font>
 <br>Max hits: 4000
 <br>Always fast death: NO
@@ -1490,7 +1490,7 @@ targets: [<font color="00FF00">ALIVE</font>], hits per sec.: 0.33
 <br>- ranged attack, max. range: sight range, targets: 
 [<font color="00FF00">ALIVE</font>] except [Mancubus], base impact <font color="FF0000">45</font>x2, hits per 
 sec.: 1.2, upgrade: "Demon`s Weapons upgrade"(+8), 
-factor: 400% [<font color="FF0000">BUILDING</font>]
+factor: 400% [<font color="FF0000">BUILD.</font>]
 <br>Bonus anti-building range: +50
 <br><br>
 <br>Upgrades:
@@ -1506,7 +1506,7 @@ factor: 400% [<font color="FF0000">BUILDING</font>]
 <center><b>Arachnotron</b></center>
 <br>Hot key: <font color="00FF00">U</font>
 <br>Attributes:
-<br>[<font color="787878">UNIT</font>,<font color="3232FF">MECHANICAL</font>,<font color="009600">HEAVY</font>,<font color="00FF00">GROUND</font>]
+<br>[<font color="787878">UNIT</font>,<font color="3232FF">MECHAN.</font>,<font color="009600">HEAVY</font>,<font color="00FF00">GROUND</font>]
 <br>RACE: <font color="FF8C00">HELL</font>
 <br>Max hits: 3000
 <br>Always fast death: NO
@@ -1531,7 +1531,7 @@ factor: 400% [<font color="FF0000">BUILDING</font>]
 <br>- ranged attack, max. range: sight range, targets: 
 [<font color="00FF00">ALIVE</font>] except [Arachnotron], base impact <font color="FF0000">90</font>, hits per 
 sec.: 1.5, upgrade: "Demon`s Weapons upgrade"(+8), 
-factor: 200% [<font color="787878">UNIT</font>,<font color="3232FF">MECHANICAL</font>]
+factor: 200% [<font color="787878">UNIT</font>,<font color="3232FF">MECHAN.</font>]
 <br>Bonus anti-unit range: +50
 <br><br>
 <br>Upgrades:
@@ -1547,7 +1547,7 @@ factor: 200% [<font color="787878">UNIT</font>,<font color="3232FF">MECHANICAL</
 <center><b>Arch-Vile</b></center>
 <br>Hot key: <font color="00FF00">N</font>
 <br>Attributes:
-<br>[<font color="787878">UNIT</font>,<font color="FF8C00">BIOLOGICAL</font>,<font color="FFFF00">LIGHT</font>,<font color="00FF00">GROUND</font>]
+<br>[<font color="787878">UNIT</font>,<font color="FF8C00">BIOLOG.</font>,<font color="FFFF00">LIGHT</font>,<font color="00FF00">GROUND</font>]
 <br>RACE: <font color="FF8C00">HELL</font>
 <br>Max hits: 5000
 <br>Always fast death: NO
@@ -1590,7 +1590,7 @@ factor: 200% [<font color="009600">HEAVY</font>]
 <center><b>Cyberdemon</b></center>
 <br>Hot key: <font color="00FF00">O</font>
 <br>Attributes:
-<br>[<font color="787878">UNIT</font>,<font color="3232FF">MECHANICAL</font>,<font color="009600">HEAVY</font>,<font color="00FF00">GROUND</font>]
+<br>[<font color="787878">UNIT</font>,<font color="3232FF">MECHAN.</font>,<font color="009600">HEAVY</font>,<font color="00FF00">GROUND</font>]
 <br>RACE: <font color="FF8C00">HELL</font>
 <br>Max hits: 14000
 <br>Always fast death: NO
@@ -1615,7 +1615,7 @@ factor: 200% [<font color="009600">HEAVY</font>]
 <br>- ranged attack, max. range: sight range, targets: 
 [<font color="00FF00">ALIVE</font>] except [Cyberdemon], base impact <font color="FF0000">225</font>, hits per 
 sec.: 1.25, splash damage radius: 40, upgrade: "Demon`s 
-Weapons upgrade"(+8), factor: 300% [<font color="FF0000">BUILDING</font>]
+Weapons upgrade"(+8), factor: 300% [<font color="FF0000">BUILD.</font>]
 <br>Bonus anti-building range: +50
 <br><br>
 <br>Upgrades:
@@ -1631,7 +1631,7 @@ Weapons upgrade"(+8), factor: 300% [<font color="FF0000">BUILDING</font>]
 <center><b>Spider Mastermind</b></center>
 <br>Hot key: <font color="00FF00">I</font>
 <br>Attributes:
-<br>[<font color="787878">UNIT</font>,<font color="3232FF">MECHANICAL</font>,<font color="009600">HEAVY</font>,<font color="00FF00">GROUND</font>]
+<br>[<font color="787878">UNIT</font>,<font color="3232FF">MECHAN.</font>,<font color="009600">HEAVY</font>,<font color="00FF00">GROUND</font>]
 <br>RACE: <font color="FF8C00">HELL</font>
 <br>Max hits: 13000
 <br>Always fast death: NO
@@ -1656,7 +1656,7 @@ Weapons upgrade"(+8), factor: 300% [<font color="FF0000">BUILDING</font>]
 <br>- ranged attack, max. range: sight range, targets: 
 [<font color="00FF00">ALIVE</font>], base impact <font color="FF0000">90</font>, hits per sec.: 3.75, upgrade: 
 "Demon`s Weapons upgrade"(+8), factor: 200% 
-[<font color="FF8C00">BIOLOGICAL</font>],50% [<font color="FF0000">BUILDING</font>]
+[<font color="FF8C00">BIOLOG.</font>],50% [<font color="FF0000">BUILD.</font>]
 <br>Bonus anti-unit range: +50
 <br><br>
 <br>Upgrades:
@@ -1672,7 +1672,7 @@ Weapons upgrade"(+8), factor: 300% [<font color="FF0000">BUILDING</font>]
 <center><b>Zombie Medic</b></center>
 <br>Hot key: <font color="00FF00">Ctrl</font>+<font color="00FF00">V</font>
 <br>Attributes:
-<br>[<font color="787878">UNIT</font>,<font color="FF8C00">BIOLOGICAL</font>,<font color="FFFF00">LIGHT</font>,<font color="00FF00">GROUND</font>]
+<br>[<font color="787878">UNIT</font>,<font color="FF8C00">BIOLOG.</font>,<font color="FFFF00">LIGHT</font>,<font color="00FF00">GROUND</font>]
 <br>RACE: <font color="FF8C00">HELL</font>
 <br>Max hits: 1000
 <br>Always fast death: NO
@@ -1694,8 +1694,8 @@ Weapons upgrade"(+8), factor: 300% [<font color="FF0000">BUILDING</font>]
 <br><font color="00FF00">Produced by: </font>Zombie Barracks
 <br><br>
 <br>Arming:
-<br>- heal/repair, max. range: 64, targets: 
-[<font color="00FF00">ALIVE</font>,<font color="FF8C00">BIOLOGICAL</font>], base impact <font color="00FF00">20</font>, hits per sec.: 2
+<br>- heal/repair, max. range: 64, targets: [<font color="00FF00">ALIVE</font>,<font color="FF8C00">BIOLOG.</font>],
+ base impact <font color="00FF00">20</font>, hits per sec.: 2
 <br>- ranged attack, max. range: sight range, targets: 
 [<font color="00FF00">ALIVE</font>,<font color="00FF00">GROUND</font>], base impact <font color="FF0000">22</font>, hits per sec.: 2, 
 upgrade: "Demon`s Weapons upgrade"(+8)
@@ -1713,7 +1713,7 @@ upgrade: "Demon`s Weapons upgrade"(+8)
 <center><b>Zombie Engineer</b></center>
 <br>Hot key: <font color="00FF00">Ctrl</font>+<font color="00FF00">B</font>
 <br>Attributes:
-<br>[<font color="787878">UNIT</font>,<font color="FF8C00">BIOLOGICAL</font>,<font color="FFFF00">LIGHT</font>,<font color="00FF00">GROUND</font>]
+<br>[<font color="787878">UNIT</font>,<font color="FF8C00">BIOLOG.</font>,<font color="FFFF00">LIGHT</font>,<font color="00FF00">GROUND</font>]
 <br>RACE: <font color="FF8C00">HELL</font>
 <br>Max hits: 1000
 <br>Always fast death: NO
@@ -1735,8 +1735,8 @@ upgrade: "Demon`s Weapons upgrade"(+8)
 <br><font color="00FF00">Produced by: </font>Zombie Barracks
 <br><br>
 <br>Arming:
-<br>- heal/repair, max. range: 64, targets: 
-[<font color="00FF00">ALIVE</font>,<font color="3232FF">MECHANICAL</font>], base impact <font color="00FF00">20</font>, hits per sec.: 2
+<br>- heal/repair, max. range: 64, targets: [<font color="00FF00">ALIVE</font>,<font color="3232FF">MECHAN.</font>],
+ base impact <font color="00FF00">20</font>, hits per sec.: 2
 <br>- ranged attack, max. range: sight range, targets: 
 [<font color="00FF00">ALIVE</font>,<font color="00FF00">GROUND</font>], base impact <font color="FF0000">22</font>, hits per sec.: 2, 
 upgrade: "Demon`s Weapons upgrade"(+8)
@@ -1754,7 +1754,7 @@ upgrade: "Demon`s Weapons upgrade"(+8)
 <center><b>Zombie Shotguner</b></center>
 <br>Hot key: <font color="00FF00">L</font>
 <br>Attributes:
-<br>[<font color="787878">UNIT</font>,<font color="FF8C00">BIOLOGICAL</font>,<font color="FFFF00">LIGHT</font>,<font color="00FF00">GROUND</font>]
+<br>[<font color="787878">UNIT</font>,<font color="FF8C00">BIOLOG.</font>,<font color="FFFF00">LIGHT</font>,<font color="00FF00">GROUND</font>]
 <br>RACE: <font color="FF8C00">HELL</font>
 <br>Max hits: 1000
 <br>Always fast death: NO
@@ -1778,7 +1778,7 @@ upgrade: "Demon`s Weapons upgrade"(+8)
 <br>- ranged attack, max. range: sight range, targets: 
 [<font color="00FF00">ALIVE</font>,<font color="00FF00">GROUND</font>], base impact <font color="FF0000">45</font>, hits per sec.: 1, 
 upgrade: "Demon`s Weapons upgrade"(+8), factor: 200% 
-[<font color="787878">UNIT</font>,<font color="FF8C00">BIOLOGICAL</font>,<font color="009600">HEAVY</font>]
+[<font color="787878">UNIT</font>,<font color="FF8C00">BIOLOG.</font>,<font color="009600">HEAVY</font>]
 <br><br>
 <br>Upgrades:
 <br>- Armor: "Combat Flesh"(+8)
@@ -1793,7 +1793,7 @@ upgrade: "Demon`s Weapons upgrade"(+8), factor: 200%
 <center><b>Zombie SuperShotguner</b></center>
 <br>Hot key: <font color="00FF00">Ctrl</font>+<font color="00FF00">R</font>
 <br>Attributes:
-<br>[<font color="787878">UNIT</font>,<font color="FF8C00">BIOLOGICAL</font>,<font color="009600">HEAVY</font>,<font color="00FF00">GROUND</font>]
+<br>[<font color="787878">UNIT</font>,<font color="FF8C00">BIOLOG.</font>,<font color="009600">HEAVY</font>,<font color="00FF00">GROUND</font>]
 <br>RACE: <font color="FF8C00">HELL</font>
 <br>Max hits: 1000
 <br>Always fast death: NO
@@ -1817,7 +1817,7 @@ upgrade: "Demon`s Weapons upgrade"(+8), factor: 200%
 <br>- ranged attack, max. range: sight range, targets: 
 [<font color="00FF00">ALIVE</font>,<font color="00FF00">GROUND</font>], base impact <font color="FF0000">135</font>, hits per sec.: 0.67, 
 upgrade: "Demon`s Weapons upgrade"(+8), factor: 200% 
-[<font color="787878">UNIT</font>,<font color="FF8C00">BIOLOGICAL</font>,<font color="009600">HEAVY</font>],50% [<font color="3232FF">MECHANICAL</font>]
+[<font color="787878">UNIT</font>,<font color="FF8C00">BIOLOG.</font>,<font color="009600">HEAVY</font>],50% [<font color="3232FF">MECHAN.</font>]
 <br><br>
 <br>Upgrades:
 <br>- Armor: "Combat Flesh"(+8)
@@ -1832,7 +1832,7 @@ upgrade: "Demon`s Weapons upgrade"(+8), factor: 200%
 <center><b>Zombie Commando</b></center>
 <br>Hot key: <font color="00FF00">Ctrl</font>+<font color="00FF00">T</font>
 <br>Attributes:
-<br>[<font color="787878">UNIT</font>,<font color="FF8C00">BIOLOGICAL</font>,<font color="009600">HEAVY</font>,<font color="00FF00">GROUND</font>]
+<br>[<font color="787878">UNIT</font>,<font color="FF8C00">BIOLOG.</font>,<font color="009600">HEAVY</font>,<font color="00FF00">GROUND</font>]
 <br>RACE: <font color="FF8C00">HELL</font>
 <br>Max hits: 1000
 <br>Always fast death: NO
@@ -1856,7 +1856,7 @@ upgrade: "Demon`s Weapons upgrade"(+8), factor: 200%
 <br>- ranged attack, max. range: sight range, targets: 
 [<font color="00FF00">ALIVE</font>], base impact <font color="FF0000">45</font>, hits per sec.: 1, upgrade: 
 "Demon`s Weapons upgrade"(+8), factor: 200% 
-[<font color="787878">UNIT</font>,<font color="FF8C00">BIOLOGICAL</font>,<font color="FFFF00">LIGHT</font>]
+[<font color="787878">UNIT</font>,<font color="FF8C00">BIOLOG.</font>,<font color="FFFF00">LIGHT</font>]
 <br>Bonus anti-fly range: -50
 <br><br>
 <br>Upgrades:
@@ -1872,7 +1872,7 @@ upgrade: "Demon`s Weapons upgrade"(+8), factor: 200%
 <center><b>Zombie Antiaircrafter</b></center>
 <br>Hot key: <font color="00FF00">Ctrl</font>+<font color="00FF00">Y</font>
 <br>Attributes:
-<br>[<font color="787878">UNIT</font>,<font color="FF8C00">BIOLOGICAL</font>,<font color="FFFF00">LIGHT</font>,<font color="00FF00">GROUND</font>]
+<br>[<font color="787878">UNIT</font>,<font color="FF8C00">BIOLOG.</font>,<font color="FFFF00">LIGHT</font>,<font color="00FF00">GROUND</font>]
 <br>RACE: <font color="FF8C00">HELL</font>
 <br>Max hits: 1000
 <br>Always fast death: NO
@@ -1912,7 +1912,7 @@ upgrade"(+8), factor: 200% [<font color="00FFFF">FLYING</font>]
 <center><b>Zombie Siege Marine</b></center>
 <br>Hot key: <font color="00FF00">Ctrl</font>+<font color="00FF00">F</font>
 <br>Attributes:
-<br>[<font color="787878">UNIT</font>,<font color="FF8C00">BIOLOGICAL</font>,<font color="FFFF00">LIGHT</font>,<font color="00FF00">GROUND</font>]
+<br>[<font color="787878">UNIT</font>,<font color="FF8C00">BIOLOG.</font>,<font color="FFFF00">LIGHT</font>,<font color="00FF00">GROUND</font>]
 <br>RACE: <font color="FF8C00">HELL</font>
 <br>Max hits: 1000
 <br>Always fast death: NO
@@ -1936,7 +1936,7 @@ upgrade"(+8), factor: 200% [<font color="00FFFF">FLYING</font>]
 <br>- ranged attack, min. range: 40, max. range: sight 
 range, targets: [<font color="00FF00">ALIVE</font>,<font color="00FF00">GROUND</font>], base impact <font color="FF0000">45</font>, hits 
 per sec.: 1, upgrade: "Demon`s Weapons upgrade"(+8), 
-factor: 300% [<font color="FF0000">BUILDING</font>]
+factor: 300% [<font color="FF0000">BUILD.</font>]
 <br><br>
 <br>Upgrades:
 <br>- Armor: "Combat Flesh"(+8)
@@ -1951,7 +1951,7 @@ factor: 300% [<font color="FF0000">BUILDING</font>]
 <center><b>Zombie Plasmaguner</b></center>
 <br>Hot key: <font color="00FF00">Ctrl</font>+<font color="00FF00">G</font>
 <br>Attributes:
-<br>[<font color="787878">UNIT</font>,<font color="FF8C00">BIOLOGICAL</font>,<font color="FFFF00">LIGHT</font>,<font color="00FFFF">FLYING</font>]
+<br>[<font color="787878">UNIT</font>,<font color="FF8C00">BIOLOG.</font>,<font color="FFFF00">LIGHT</font>,<font color="00FFFF">FLYING</font>]
 <br>RACE: <font color="FF8C00">HELL</font>
 <br>Max hits: 1000
 <br>Always fast death: YES
@@ -1976,7 +1976,7 @@ factor: 300% [<font color="FF0000">BUILDING</font>]
 <br>- ranged attack, max. range: sight range, targets: 
 [<font color="00FF00">ALIVE</font>], base impact <font color="FF0000">45</font>, hits per sec.: 2, upgrade: 
 "Demon`s Weapons upgrade"(+8), factor: 200% 
-[<font color="787878">UNIT</font>,<font color="3232FF">MECHANICAL</font>]
+[<font color="787878">UNIT</font>,<font color="3232FF">MECHAN.</font>]
 <br>Bonus anti-fly range: +50
 <br><br>
 <br>Upgrades:
@@ -1992,7 +1992,7 @@ factor: 300% [<font color="FF0000">BUILDING</font>]
 <center><b>Zombie BFG Marine</b></center>
 <br>Hot key: <font color="00FF00">Ctrl</font>+<font color="00FF00">H</font>
 <br>Attributes:
-<br>[<font color="787878">UNIT</font>,<font color="FF8C00">BIOLOGICAL</font>,<font color="009600">HEAVY</font>,<font color="00FF00">GROUND</font>]
+<br>[<font color="787878">UNIT</font>,<font color="FF8C00">BIOLOG.</font>,<font color="009600">HEAVY</font>,<font color="00FF00">GROUND</font>]
 <br>RACE: <font color="FF8C00">HELL</font>
 <br>Max hits: 1000
 <br>Always fast death: NO
@@ -2017,7 +2017,7 @@ factor: 300% [<font color="FF0000">BUILDING</font>]
 <br>- ranged attack, max. range: sight range, targets: 
 [<font color="00FF00">ALIVE</font>], base impact <font color="FF0000">270</font>, hits per sec.: 0.5, splash 
 damage radius: 160, upgrade: "Demon`s Weapons 
-upgrade"(+8), factor: 50% [<font color="FF0000">BUILDING</font>]
+upgrade"(+8), factor: 50% [<font color="FF0000">BUILD.</font>]
 <br>Bonus anti-unit range: +50
 <br><br>
 <br>Upgrades:
@@ -2033,7 +2033,7 @@ upgrade"(+8), factor: 50% [<font color="FF0000">BUILDING</font>]
 <center><b>Command Center</b></center>
 <br>Hot key: <font color="00FF00">R</font>
 <br>Attributes:
-<br>[<font color="FF0000">BUILDING</font>,<font color="3232FF">MECHANICAL</font>,<font color="009600">HEAVY</font>,<font color="00FF00">GROUND</font>]
+<br>[<font color="FF0000">BUILD.</font>,<font color="3232FF">MECHAN.</font>,<font color="009600">HEAVY</font>,<font color="00FF00">GROUND</font>]
 <br>RACE: <font color="00FF00">UAC</font>
 <br>Max hits: 12000
 <br>Always fast death: YES
@@ -2078,7 +2078,7 @@ range, targets: [<font color="00FF00">ALIVE</font>], base impact <font color="FF
 <center><b>Advanced Command Center</b></center>
 <br>Hot key: <font color="00FF00">R</font>
 <br>Attributes:
-<br>[<font color="FF0000">BUILDING</font>,<font color="3232FF">MECHANICAL</font>,<font color="009600">HEAVY</font>,<font color="00FF00">GROUND</font>]
+<br>[<font color="FF0000">BUILD.</font>,<font color="3232FF">MECHAN.</font>,<font color="009600">HEAVY</font>,<font color="00FF00">GROUND</font>]
 <br>RACE: <font color="00FF00">UAC</font>
 <br>Max hits: 12000
 <br>Always fast death: YES
@@ -2120,7 +2120,7 @@ range, targets: [<font color="00FF00">ALIVE</font>], base impact <font color="FF
 <center><b>Barracks</b></center>
 <br>Hot key: <font color="00FF00">T</font>
 <br>Attributes:
-<br>[<font color="FF0000">BUILDING</font>,<font color="3232FF">MECHANICAL</font>,<font color="009600">HEAVY</font>,<font color="00FF00">GROUND</font>]
+<br>[<font color="FF0000">BUILD.</font>,<font color="3232FF">MECHAN.</font>,<font color="009600">HEAVY</font>,<font color="00FF00">GROUND</font>]
 <br>RACE: <font color="00FF00">UAC</font>
 <br>Max hits: 10000
 <br>Always fast death: YES
@@ -2153,7 +2153,7 @@ production and increased armor.
 <center><b>Vehicle Factory</b></center>
 <br>Hot key: <font color="00FF00">G</font>
 <br>Attributes:
-<br>[<font color="FF0000">BUILDING</font>,<font color="3232FF">MECHANICAL</font>,<font color="009600">HEAVY</font>,<font color="00FF00">GROUND</font>]
+<br>[<font color="FF0000">BUILD.</font>,<font color="3232FF">MECHAN.</font>,<font color="009600">HEAVY</font>,<font color="00FF00">GROUND</font>]
 <br>RACE: <font color="00FF00">UAC</font>
 <br>Max hits: 10000
 <br>Always fast death: YES
@@ -2184,7 +2184,7 @@ production and increased armor.
 <center><b>Weapon Factory</b></center>
 <br>Hot key: <font color="00FF00">H</font>
 <br>Attributes:
-<br>[<font color="FF0000">BUILDING</font>,<font color="3232FF">MECHANICAL</font>,<font color="009600">HEAVY</font>,<font color="00FF00">GROUND</font>]
+<br>[<font color="FF0000">BUILD.</font>,<font color="3232FF">MECHAN.</font>,<font color="009600">HEAVY</font>,<font color="00FF00">GROUND</font>]
 <br>RACE: <font color="00FF00">UAC</font>
 <br>Max hits: 10000
 <br>Always fast death: YES
@@ -2215,7 +2215,7 @@ production and increased armor.
 <center><b>Science Facility</b></center>
 <br>Hot key: <font color="00FF00">I</font>
 <br>Attributes:
-<br>[<font color="FF0000">BUILDING</font>,<font color="3232FF">MECHANICAL</font>,<font color="009600">HEAVY</font>,<font color="00FF00">GROUND</font>]
+<br>[<font color="FF0000">BUILD.</font>,<font color="3232FF">MECHAN.</font>,<font color="009600">HEAVY</font>,<font color="00FF00">GROUND</font>]
 <br>RACE: <font color="00FF00">UAC</font>
 <br>Max hits: 15000
 <br>Always fast death: YES
@@ -2239,7 +2239,7 @@ production and increased armor.
 <center><b>Computer Station</b></center>
 <br>Hot key: <font color="00FF00">O</font>
 <br>Attributes:
-<br>[<font color="FF0000">BUILDING</font>,<font color="3232FF">MECHANICAL</font>,<font color="009600">HEAVY</font>,<font color="00FF00">GROUND</font>]
+<br>[<font color="FF0000">BUILD.</font>,<font color="3232FF">MECHAN.</font>,<font color="009600">HEAVY</font>,<font color="00FF00">GROUND</font>]
 <br>RACE: <font color="00FF00">UAC</font>
 <br>Max hits: 15000
 <br>Always fast death: YES
@@ -2263,13 +2263,13 @@ production and increased armor.
 <center><b>Anti-ground Turret</b></center>
 <br>Hot key: <font color="00FF00">V</font>
 <br>Attributes:
-<br>[<font color="FF0000">BUILDING</font>,<font color="3232FF">MECHANICAL</font>,<font color="FFFF00">LIGHT</font>,<font color="00FF00">GROUND</font>]
+<br>[<font color="FF0000">BUILD.</font>,<font color="3232FF">MECHAN.</font>,<font color="FFFF00">LIGHT</font>,<font color="00FF00">GROUND</font>]
 <br>RACE: <font color="00FF00">UAC</font>
 <br>Max hits: 4000
 <br>Always fast death: YES
 <br>Energy required: <font color="00FFFF">200</font>
 <br>Limit used: <font color="FF8C00">1</font>
-<br>Build time: <font color="FFFFFF">25</font>
+<br>Build time: <font color="FFFFFF">20</font>
 <br>Size: 15
 <br>Base sight range: 300
 <br>Immune to splash damage: YES
@@ -2301,13 +2301,13 @@ upgrade: "UAC Weapons Upgrade"(+8)
 <center><b>Anti-air Turret</b></center>
 <br>Hot key: <font color="00FF00">B</font>
 <br>Attributes:
-<br>[<font color="FF0000">BUILDING</font>,<font color="3232FF">MECHANICAL</font>,<font color="FFFF00">LIGHT</font>,<font color="00FF00">GROUND</font>]
+<br>[<font color="FF0000">BUILD.</font>,<font color="3232FF">MECHAN.</font>,<font color="FFFF00">LIGHT</font>,<font color="00FF00">GROUND</font>]
 <br>RACE: <font color="00FF00">UAC</font>
 <br>Max hits: 4000
 <br>Always fast death: YES
 <br>Energy required: <font color="00FFFF">200</font>
 <br>Limit used: <font color="FF8C00">1</font>
-<br>Build time: <font color="FFFFFF">25</font>
+<br>Build time: <font color="FFFFFF">20</font>
 <br>Size: 15
 <br>Base sight range: 300
 <br>Immune to splash damage: YES
@@ -2343,7 +2343,7 @@ do extra damage around the target.
 <center><b>Radar</b></center>
 <br>Hot key: <font color="00FF00">J</font>
 <br>Attributes:
-<br>[<font color="FF0000">BUILDING</font>,<font color="3232FF">MECHANICAL</font>,<font color="009600">HEAVY</font>,<font color="00FF00">GROUND</font>,<font color="FF00FF">DETECTOR</font>]
+<br>[<font color="FF0000">BUILD.</font>,<font color="3232FF">MECHAN.</font>,<font color="009600">HEAVY</font>,<font color="00FF00">GROUND</font>,<font color="FF00FF">DETECTOR</font>]
 <br>RACE: <font color="00FF00">UAC</font>
 <br>Max hits: 4000
 <br>Always fast death: YES
@@ -2382,7 +2382,7 @@ its ability reload time.
 <center><b>UAC Academy</b></center>
 <br>Hot key: <font color="00FF00">K</font>
 <br>Attributes:
-<br>[<font color="FF0000">BUILDING</font>,<font color="3232FF">MECHANICAL</font>,<font color="009600">HEAVY</font>,<font color="00FF00">GROUND</font>]
+<br>[<font color="FF0000">BUILD.</font>,<font color="3232FF">MECHAN.</font>,<font color="009600">HEAVY</font>,<font color="00FF00">GROUND</font>]
 <br>RACE: <font color="00FF00">UAC</font>
 <br>Max hits: 8000
 <br>Always fast death: YES
@@ -2428,7 +2428,7 @@ required: <font color="00FF00">10000</font>.
 <center><b>Hell Artifacts Storage</b></center>
 <br>Hot key: <font color="00FF00">L</font>
 <br>Attributes:
-<br>[<font color="FF0000">BUILDING</font>,<font color="3232FF">MECHANICAL</font>,<font color="009600">HEAVY</font>,<font color="00FF00">GROUND</font>]
+<br>[<font color="FF0000">BUILD.</font>,<font color="3232FF">MECHAN.</font>,<font color="009600">HEAVY</font>,<font color="00FF00">GROUND</font>]
 <br>RACE: <font color="00FF00">UAC</font>
 <br>Max hits: 8000
 <br>Always fast death: YES
@@ -2468,7 +2468,7 @@ required: <font color="FFFF00">9000</font>.
 <center><b>Rocket Launcher Station</b></center>
 <br>Hot key: <font color="00FF00">Ctrl</font>+<font color="00FF00">R</font>
 <br>Attributes:
-<br>[<font color="FF0000">BUILDING</font>,<font color="3232FF">MECHANICAL</font>,<font color="009600">HEAVY</font>,<font color="00FF00">GROUND</font>]
+<br>[<font color="FF0000">BUILD.</font>,<font color="3232FF">MECHAN.</font>,<font color="009600">HEAVY</font>,<font color="00FF00">GROUND</font>]
 <br>RACE: <font color="00FF00">UAC</font>
 <br>Max hits: 8000
 <br>Always fast death: YES
@@ -2489,8 +2489,8 @@ required: <font color="FFFF00">9000</font>.
 <br>Abilities:
 <br>- Missile strike (<font color="00FF00">Q</font>): Strikes a tactical rocket missile 
 that deal <font color="FF0000">1500</font> damage(explode size: 60,splash damage 
-radius: 120), factor: 400% [<font color="FF0000">BUILDING</font>]. Note: launching 
-a missile reveals the building to all players for 5 
+radius: 120), factor: 400% [<font color="FF0000">BUILD.</font>]. Note: launching a 
+missile reveals the building to all players for 5 
 seconds.
 <br><font color="FFFF00">Active ability</font>. Ground-targeted. Base reloading time: 
 <font color="00FFFF">60</font> sec.
@@ -2508,7 +2508,7 @@ time.
 <center><b>Engineer</b></center>
 <br>Hot key: <font color="00FF00">N</font>
 <br>Attributes:
-<br>[<font color="787878">UNIT</font>,<font color="FF8C00">BIOLOGICAL</font>,<font color="FFFF00">LIGHT</font>,<font color="00FF00">GROUND</font>]
+<br>[<font color="787878">UNIT</font>,<font color="FF8C00">BIOLOG.</font>,<font color="FFFF00">LIGHT</font>,<font color="00FF00">GROUND</font>]
 <br>RACE: <font color="00FF00">UAC</font>
 <br>Max hits: 1000
 <br>Always fast death: NO
@@ -2532,9 +2532,9 @@ time.
 <br><font color="00FF00">Produced by: </font>Barracks
 <br><br>
 <br>Arming:
-<br>- heal/repair, max. range: 64, targets: 
-[<font color="00FF00">ALIVE</font>,<font color="3232FF">MECHANICAL</font>], base impact <font color="00FF00">20</font>, hits per sec.: 2, 
-upgrade: "Advanced Tools"(+6)
+<br>- heal/repair, max. range: 64, targets: [<font color="00FF00">ALIVE</font>,<font color="3232FF">MECHAN.</font>],
+ base impact <font color="00FF00">20</font>, hits per sec.: 2, upgrade: "Advanced 
+Tools"(+6)
 <br>- ranged attack, max. range: sight range, targets: 
 [<font color="00FF00">ALIVE</font>,<font color="00FF00">GROUND</font>], base impact <font color="FF0000">22</font>, hits per sec.: 2, 
 upgrade: "UAC Weapons Upgrade"(+8)
@@ -2551,7 +2551,7 @@ upgrade: "UAC Weapons Upgrade"(+8)
 <center><b>Medic</b></center>
 <br>Hot key: <font color="00FF00">B</font>
 <br>Attributes:
-<br>[<font color="787878">UNIT</font>,<font color="FF8C00">BIOLOGICAL</font>,<font color="FFFF00">LIGHT</font>,<font color="00FF00">GROUND</font>]
+<br>[<font color="787878">UNIT</font>,<font color="FF8C00">BIOLOG.</font>,<font color="FFFF00">LIGHT</font>,<font color="00FF00">GROUND</font>]
 <br>RACE: <font color="00FF00">UAC</font>
 <br>Max hits: 1000
 <br>Always fast death: NO
@@ -2575,9 +2575,9 @@ upgrade: "UAC Weapons Upgrade"(+8)
 <br><font color="00FF00">Produced by: </font>Barracks
 <br><br>
 <br>Arming:
-<br>- heal/repair, max. range: 64, targets: 
-[<font color="00FF00">ALIVE</font>,<font color="FF8C00">BIOLOGICAL</font>], base impact <font color="00FF00">20</font>, hits per sec.: 2, 
-upgrade: "Advanced Tools"(+6)
+<br>- heal/repair, max. range: 64, targets: [<font color="00FF00">ALIVE</font>,<font color="FF8C00">BIOLOG.</font>],
+ base impact <font color="00FF00">20</font>, hits per sec.: 2, upgrade: "Advanced 
+Tools"(+6)
 <br>- ranged attack, max. range: sight range, targets: 
 [<font color="00FF00">ALIVE</font>,<font color="00FF00">GROUND</font>], base impact <font color="FF0000">22</font>, hits per sec.: 2, 
 upgrade: "UAC Weapons Upgrade"(+8)
@@ -2594,7 +2594,7 @@ upgrade: "UAC Weapons Upgrade"(+8)
 <center><b>Shotguner</b></center>
 <br>Hot key: <font color="00FF00">R</font>
 <br>Attributes:
-<br>[<font color="787878">UNIT</font>,<font color="FF8C00">BIOLOGICAL</font>,<font color="FFFF00">LIGHT</font>,<font color="00FF00">GROUND</font>]
+<br>[<font color="787878">UNIT</font>,<font color="FF8C00">BIOLOG.</font>,<font color="FFFF00">LIGHT</font>,<font color="00FF00">GROUND</font>]
 <br>RACE: <font color="00FF00">UAC</font>
 <br>Max hits: 1000
 <br>Always fast death: NO
@@ -2620,7 +2620,7 @@ upgrade: "UAC Weapons Upgrade"(+8)
 <br>- ranged attack, max. range: sight range, targets: 
 [<font color="00FF00">ALIVE</font>,<font color="00FF00">GROUND</font>], base impact <font color="FF0000">45</font>, hits per sec.: 1, 
 upgrade: "UAC Weapons Upgrade"(+8), factor: 200% 
-[<font color="787878">UNIT</font>,<font color="FF8C00">BIOLOGICAL</font>,<font color="009600">HEAVY</font>]
+[<font color="787878">UNIT</font>,<font color="FF8C00">BIOLOG.</font>,<font color="009600">HEAVY</font>]
 <br><br>
 <br>Upgrades:
 <br>- Armor: "Infantry Combat Armor Upgrade"(+8)
@@ -2634,7 +2634,7 @@ upgrade: "UAC Weapons Upgrade"(+8), factor: 200%
 <center><b>SuperShotguner</b></center>
 <br>Hot key: <font color="00FF00">T</font>
 <br>Attributes:
-<br>[<font color="787878">UNIT</font>,<font color="FF8C00">BIOLOGICAL</font>,<font color="009600">HEAVY</font>,<font color="00FF00">GROUND</font>]
+<br>[<font color="787878">UNIT</font>,<font color="FF8C00">BIOLOG.</font>,<font color="009600">HEAVY</font>,<font color="00FF00">GROUND</font>]
 <br>RACE: <font color="00FF00">UAC</font>
 <br>Max hits: 1000
 <br>Always fast death: NO
@@ -2660,7 +2660,7 @@ upgrade: "UAC Weapons Upgrade"(+8), factor: 200%
 <br>- ranged attack, max. range: sight range, targets: 
 [<font color="00FF00">ALIVE</font>,<font color="00FF00">GROUND</font>], base impact <font color="FF0000">135</font>, hits per sec.: 0.67, 
 upgrade: "UAC Weapons Upgrade"(+8), factor: 200% 
-[<font color="787878">UNIT</font>,<font color="FF8C00">BIOLOGICAL</font>,<font color="009600">HEAVY</font>],50% [<font color="3232FF">MECHANICAL</font>]
+[<font color="787878">UNIT</font>,<font color="FF8C00">BIOLOG.</font>,<font color="009600">HEAVY</font>],50% [<font color="3232FF">MECHAN.</font>]
 <br><br>
 <br>Upgrades:
 <br>- Armor: "Infantry Combat Armor Upgrade"(+8)
@@ -2674,7 +2674,7 @@ upgrade: "UAC Weapons Upgrade"(+8), factor: 200%
 <center><b>Commando</b></center>
 <br>Hot key: <font color="00FF00">Y</font>
 <br>Attributes:
-<br>[<font color="787878">UNIT</font>,<font color="FF8C00">BIOLOGICAL</font>,<font color="FFFF00">LIGHT</font>,<font color="00FF00">GROUND</font>]
+<br>[<font color="787878">UNIT</font>,<font color="FF8C00">BIOLOG.</font>,<font color="FFFF00">LIGHT</font>,<font color="00FF00">GROUND</font>]
 <br>RACE: <font color="00FF00">UAC</font>
 <br>Max hits: 1000
 <br>Always fast death: NO
@@ -2700,7 +2700,7 @@ upgrade: "UAC Weapons Upgrade"(+8), factor: 200%
 <br>- ranged attack, max. range: sight range, targets: 
 [<font color="00FF00">ALIVE</font>], base impact <font color="FF0000">45</font>, hits per sec.: 1, upgrade: 
 "UAC Weapons Upgrade"(+8), factor: 200% 
-[<font color="787878">UNIT</font>,<font color="FF8C00">BIOLOGICAL</font>,<font color="FFFF00">LIGHT</font>]
+[<font color="787878">UNIT</font>,<font color="FF8C00">BIOLOG.</font>,<font color="FFFF00">LIGHT</font>]
 <br>Bonus anti-fly range: -50
 <br><br>
 <br>Upgrades:
@@ -2720,7 +2720,7 @@ upgrade: "UAC Weapons Upgrade"(+8), factor: 200%
 <center><b>Anti-Aircrafter</b></center>
 <br>Hot key: <font color="00FF00">F</font>
 <br>Attributes:
-<br>[<font color="787878">UNIT</font>,<font color="FF8C00">BIOLOGICAL</font>,<font color="009600">HEAVY</font>,<font color="00FF00">GROUND</font>]
+<br>[<font color="787878">UNIT</font>,<font color="FF8C00">BIOLOG.</font>,<font color="009600">HEAVY</font>,<font color="00FF00">GROUND</font>]
 <br>RACE: <font color="00FF00">UAC</font>
 <br>Max hits: 1000
 <br>Always fast death: NO
@@ -2750,8 +2750,8 @@ upgrade: "UAC Weapons Upgrade"(+8), factor: 200%
 <br>- ranged attack, max. range: sight range, targets: 
 [<font color="00FF00">ALIVE</font>,<font color="00FF00">GROUND</font>], base impact <font color="FF0000">45</font>, hits per sec.: 1, 
 upgrade: "UAC Weapons Upgrade"(+8), factor: 200% 
-[<font color="787878">UNIT</font>,<font color="FF8C00">BIOLOGICAL</font>,<font color="FFFF00">LIGHT</font>], {<font color="FFFF00">Req.: </font>upgrade "Surface-to-
-Surface Missiles"}
+[<font color="787878">UNIT</font>,<font color="FF8C00">BIOLOG.</font>,<font color="FFFF00">LIGHT</font>],75% [<font color="FF8C00">BIOLOG.</font>,<font color="009600">HEAVY</font>,<font color="FF8C00">HELL</font>], {<font color="FFFF00">Req.: </font>
+upgrade "Surface-to-Surface
 <br>Bonus anti-fly range: +75
 <br><br>
 <br>Upgrades:
@@ -2772,7 +2772,7 @@ do extra damage around the target.
 <center><b>Siege Marine</b></center>
 <br>Hot key: <font color="00FF00">G</font>
 <br>Attributes:
-<br>[<font color="787878">UNIT</font>,<font color="FF8C00">BIOLOGICAL</font>,<font color="009600">HEAVY</font>,<font color="00FF00">GROUND</font>]
+<br>[<font color="787878">UNIT</font>,<font color="FF8C00">BIOLOG.</font>,<font color="009600">HEAVY</font>,<font color="00FF00">GROUND</font>]
 <br>RACE: <font color="00FF00">UAC</font>
 <br>Max hits: 1000
 <br>Always fast death: NO
@@ -2799,7 +2799,7 @@ do extra damage around the target.
 <br>- ranged attack, min. range: 40, max. range: sight 
 range, targets: [<font color="00FF00">ALIVE</font>,<font color="00FF00">GROUND</font>], base impact <font color="FF0000">45</font>, hits 
 per sec.: 1, upgrade: "UAC Weapons Upgrade"(+8), factor:
- 300% [<font color="FF0000">BUILDING</font>]
+ 300% [<font color="FF0000">BUILD.</font>]
 <br><br>
 <br>Upgrades:
 <br>- Armor: "Infantry Combat Armor Upgrade"(+8)
@@ -2815,7 +2815,7 @@ calculation"(+50)
 <center><b>Plasmagunner</b></center>
 <br>Hot key: <font color="00FF00">H</font>
 <br>Attributes:
-<br>[<font color="787878">UNIT</font>,<font color="FF8C00">BIOLOGICAL</font>,<font color="009600">HEAVY</font>,<font color="00FFFF">FLYING</font>]
+<br>[<font color="787878">UNIT</font>,<font color="FF8C00">BIOLOG.</font>,<font color="009600">HEAVY</font>,<font color="00FFFF">FLYING</font>]
 <br>RACE: <font color="00FF00">UAC</font>
 <br>Max hits: 1000
 <br>Always fast death: YES
@@ -2841,8 +2841,7 @@ calculation"(+50)
 <br>Arming:
 <br>- ranged attack, max. range: sight range, targets: 
 [<font color="00FF00">ALIVE</font>], base impact <font color="FF0000">45</font>, hits per sec.: 2, upgrade: 
-"UAC Weapons Upgrade"(+8), factor: 200% 
-[<font color="787878">UNIT</font>,<font color="3232FF">MECHANICAL</font>]
+"UAC Weapons Upgrade"(+8), factor: 200% [<font color="787878">UNIT</font>,<font color="3232FF">MECHAN.</font>]
 <br>Bonus anti-fly range: +50
 <br><br>
 <br>Upgrades:
@@ -2857,7 +2856,7 @@ calculation"(+50)
 <center><b>BFG Marine</b></center>
 <br>Hot key: <font color="00FF00">V</font>
 <br>Attributes:
-<br>[<font color="787878">UNIT</font>,<font color="FF8C00">BIOLOGICAL</font>,<font color="009600">HEAVY</font>,<font color="00FF00">GROUND</font>]
+<br>[<font color="787878">UNIT</font>,<font color="FF8C00">BIOLOG.</font>,<font color="009600">HEAVY</font>,<font color="00FF00">GROUND</font>]
 <br>RACE: <font color="00FF00">UAC</font>
 <br>Max hits: 1000
 <br>Always fast death: NO
@@ -2884,7 +2883,7 @@ calculation"(+50)
 <br>- ranged attack, max. range: sight range, targets: 
 [<font color="00FF00">ALIVE</font>], base impact <font color="FF0000">270</font>, hits per sec.: 0.5, splash 
 damage radius: 160, upgrade: "UAC Weapons Upgrade"(+8), 
-factor: 50% [<font color="FF0000">BUILDING</font>]
+factor: 50% [<font color="FF0000">BUILD.</font>]
 <br>Bonus anti-unit range: +50
 <br><br>
 <br>Upgrades:
@@ -2899,7 +2898,7 @@ factor: 50% [<font color="FF0000">BUILDING</font>]
 <center><b>Dropship</b></center>
 <br>Hot key: <font color="00FF00">I</font>
 <br>Attributes:
-<br>[<font color="787878">UNIT</font>,<font color="3232FF">MECHANICAL</font>,<font color="009600">HEAVY</font>,<font color="00FFFF">FLYING</font>]
+<br>[<font color="787878">UNIT</font>,<font color="3232FF">MECHAN.</font>,<font color="009600">HEAVY</font>,<font color="00FFFF">FLYING</font>]
 <br>RACE: <font color="00FF00">UAC</font>
 <br>Max hits: 2000
 <br>Always fast death: YES
@@ -2936,7 +2935,7 @@ factor: 50% [<font color="FF0000">BUILDING</font>]
 <center><b>Drone</b></center>
 <br>Hot key: <font color="00FF00">U</font>
 <br>Attributes:
-<br>[<font color="787878">UNIT</font>,<font color="3232FF">MECHANICAL</font>,<font color="FFFF00">LIGHT</font>,<font color="00FF00">GROUND</font>]
+<br>[<font color="787878">UNIT</font>,<font color="3232FF">MECHAN.</font>,<font color="FFFF00">LIGHT</font>,<font color="00FF00">GROUND</font>]
 <br>RACE: <font color="00FF00">UAC</font>
 <br>Max hits: 1000
 <br>Always fast death: YES
@@ -2960,7 +2959,7 @@ factor: 50% [<font color="FF0000">BUILDING</font>]
 <br>- ranged attack, max. range: sight range, targets: 
 [<font color="00FF00">ALIVE</font>,<font color="00FF00">GROUND</font>], base impact <font color="FF0000">45</font>, hits per sec.: 1, 
 upgrade: "UAC Weapons Upgrade"(+8), factor: 200% 
-[<font color="787878">UNIT</font>,<font color="3232FF">MECHANICAL</font>]
+[<font color="787878">UNIT</font>,<font color="3232FF">MECHAN.</font>]
 <br><br>
 <br>Upgrades:
 <br>- Armor: "Mech Combat Armor Upgrade"(+8)
@@ -2982,7 +2981,7 @@ upgrade: "UAC Weapons Upgrade"(+8), factor: 200%
 <center><b>Terminator</b></center>
 <br>Hot key: <font color="00FF00">O</font>
 <br>Attributes:
-<br>[<font color="787878">UNIT</font>,<font color="3232FF">MECHANICAL</font>,<font color="009600">HEAVY</font>,<font color="00FF00">GROUND</font>]
+<br>[<font color="787878">UNIT</font>,<font color="3232FF">MECHAN.</font>,<font color="009600">HEAVY</font>,<font color="00FF00">GROUND</font>]
 <br>RACE: <font color="00FF00">UAC</font>
 <br>Max hits: 2000
 <br>Always fast death: YES
@@ -3007,7 +3006,7 @@ upgrade: "UAC Weapons Upgrade"(+8), factor: 200%
 <br>- ranged attack, max. range: sight range, targets: 
 [<font color="00FF00">ALIVE</font>,<font color="00FF00">GROUND</font>], base impact <font color="FF0000">45</font>, hits per sec.: 4, 
 upgrade: "UAC Weapons Upgrade"(+8), factor: 150% 
-[<font color="787878">UNIT</font>,<font color="FF8C00">BIOLOGICAL</font>],50% [<font color="FF0000">BUILDING</font>]
+[<font color="787878">UNIT</font>,<font color="FF8C00">BIOLOG.</font>],50% [<font color="FF0000">BUILD.</font>]
 <br>- ranged attack, max. range: sight range, targets: 
 [<font color="00FF00">ALIVE</font>,<font color="00FFFF">FLYING</font>], base impact <font color="FF0000">67</font>, hits per sec.: 1, 
 upgrade: "UAC Weapons Upgrade"(+8), {<font color="FFFF00">Req.: </font>upgrade 
@@ -3032,7 +3031,7 @@ do extra damage around the target.
 <center><b>Tank</b></center>
 <br>Hot key: <font color="00FF00">J</font>
 <br>Attributes:
-<br>[<font color="787878">UNIT</font>,<font color="3232FF">MECHANICAL</font>,<font color="009600">HEAVY</font>,<font color="00FF00">GROUND</font>]
+<br>[<font color="787878">UNIT</font>,<font color="3232FF">MECHAN.</font>,<font color="009600">HEAVY</font>,<font color="00FF00">GROUND</font>]
 <br>RACE: <font color="00FF00">UAC</font>
 <br>Max hits: 5000
 <br>Always fast death: YES
@@ -3057,7 +3056,7 @@ do extra damage around the target.
 <br>- ranged attack, min. range: 40, max. range: sight 
 range, targets: [<font color="00FF00">ALIVE</font>,<font color="00FF00">GROUND</font>], base impact <font color="FF0000">45</font>x2, hits 
 per sec.: 1.33, splash damage radius: 20, upgrade: "UAC 
-Weapons Upgrade"(+8), factor: 300% [<font color="FF0000">BUILDING</font>]
+Weapons Upgrade"(+8), factor: 300% [<font color="FF0000">BUILD.</font>]
 <br>Bonus anti-building range: +50
 <br><br>
 <br>Upgrades:
@@ -3072,7 +3071,7 @@ Weapons Upgrade"(+8), factor: 300% [<font color="FF0000">BUILDING</font>]
 <center><b>Fighter</b></center>
 <br>Hot key: <font color="00FF00">K</font>
 <br>Attributes:
-<br>[<font color="787878">UNIT</font>,<font color="3232FF">MECHANICAL</font>,<font color="009600">HEAVY</font>,<font color="00FFFF">FLYING</font>]
+<br>[<font color="787878">UNIT</font>,<font color="3232FF">MECHAN.</font>,<font color="009600">HEAVY</font>,<font color="00FFFF">FLYING</font>]
 <br>RACE: <font color="00FF00">UAC</font>
 <br>Max hits: 3000
 <br>Always fast death: YES
@@ -3145,6 +3144,7 @@ Note: this data is calculated for "ideal" conditions with fully upgraded units w
 <img style="border:1px solid #666666" src="imgs\unitBTN25.bmp" title="Hell Knight">
 <img style="border:1px solid #666666" src="imgs\unitBTN26.bmp" title="Baron of Hell">
 <img style="border:1px solid #666666" src="imgs\unitBTN43.bmp" title="Zombie BFG Marine">
+<img style="border:1px solid #666666" src="imgs\unitBTN85.bmp" title="Anti-Aircrafter">
 <img style="border:1px solid #666666" src="imgs\unitBTN88.bmp" title="BFG Marine">
 <img style="border:1px solid #666666" src="imgs\unitBTN91.bmp" title="Terminator">
 <br><br>
@@ -3497,6 +3497,7 @@ due to "pain state" effect this unit can be bad againt frequent attacks
 <img style="border:1px solid #666666" src="imgs\unitBTN80.bmp" title="Engineer">
 <img style="border:1px solid #666666" src="imgs\unitBTN81.bmp" title="Medic">
 <img style="border:1px solid #666666" src="imgs\unitBTN84.bmp" title="Commando">
+<img style="border:1px solid #666666" src="imgs\unitBTN85.bmp" title="Anti-Aircrafter">
 <img style="border:1px solid #666666" src="imgs\unitBTN90.bmp" title="Drone">
 <br><br>
 <font color="FF0000">Bad against</font>:
@@ -3543,6 +3544,7 @@ due to "pain state" effect this unit can be bad againt frequent attacks
 <img style="border:1px solid #666666" src="imgs\unitBTN42.bmp" title="Zombie Plasmaguner">
 <img style="border:1px solid #666666" src="imgs\unitBTN50.bmp" title="Command Center">
 <img style="border:1px solid #666666" src="imgs\unitBTN51.bmp" title="Advanced Command Center">
+<img style="border:1px solid #666666" src="imgs\unitBTN85.bmp" title="Anti-Aircrafter">
 <img style="border:1px solid #666666" src="imgs\unitBTN87.bmp" title="Plasmagunner">
 <img style="border:1px solid #666666" src="imgs\unitBTN89.bmp" title="Dropship">
 <img style="border:1px solid #666666" src="imgs\unitBTN93.bmp" title="Fighter">
@@ -3654,6 +3656,7 @@ due to "pain state" effect this unit can be bad againt frequent attacks
 <img style="border:1px solid #666666" src="imgs\unitBTN60.bmp" title="UAC Academy">
 <img style="border:1px solid #666666" src="imgs\unitBTN61.bmp" title="Hell Artifacts Storage">
 <img style="border:1px solid #666666" src="imgs\unitBTN62.bmp" title="Rocket Launcher Station">
+<img style="border:1px solid #666666" src="imgs\unitBTN85.bmp" title="Anti-Aircrafter">
 <br><br>
 <font color="FF0000">Bad against</font>:
 <br>
@@ -4037,6 +4040,7 @@ due to "pain state" effect this unit can be bad againt frequent attacks
 <img style="border:1px solid #666666" src="imgs\unitBTN80.bmp" title="Engineer">
 <img style="border:1px solid #666666" src="imgs\unitBTN81.bmp" title="Medic">
 <img style="border:1px solid #666666" src="imgs\unitBTN84.bmp" title="Commando">
+<img style="border:1px solid #666666" src="imgs\unitBTN85.bmp" title="Anti-Aircrafter">
 <br><br>
 <font color="FF0000">Bad against</font>:
 <br>
@@ -4194,8 +4198,9 @@ due to "pain state" effect this unit can be bad againt frequent attacks
 <br>
 <img style="border:1px solid #666666" src="imgs\unitBTN25.bmp" title="Hell Knight">
 <img style="border:1px solid #666666" src="imgs\unitBTN26.bmp" title="Baron of Hell">
+<img style="border:1px solid #666666" src="imgs\unitBTN85.bmp" title="Anti-Aircrafter">
 <br>
-due to big splash damage - good against big groups of [<font color="FF8C00">BIOLOGICAL</font>] units
+due to big splash damage - good against big groups of [<font color="FF8C00">BIOLOG.</font>] units
 <br><br>
 <font color="FF0000">Bad against</font>:
 <br>
@@ -4594,11 +4599,17 @@ due to "pain state" effect this unit can be bad againt frequent attacks
 <br><br>
 <font color="FF0000">Bad against</font>:
 <br>
+<img style="border:1px solid #666666" src="imgs\unitBTN9.bmp" title="Totem of Horror">
 <img style="border:1px solid #666666" src="imgs\unitBTN14.bmp" title="Hell Command Center">
 <img style="border:1px solid #666666" src="imgs\unitBTN15.bmp" title="Advanced Hell Command Center">
 <img style="border:1px solid #666666" src="imgs\unitBTN23.bmp" title="Pinky Demon">
+<img style="border:1px solid #666666" src="imgs\unitBTN26.bmp" title="Baron of Hell">
+<img style="border:1px solid #666666" src="imgs\unitBTN27.bmp" title="Revenant">
+<img style="border:1px solid #666666" src="imgs\unitBTN29.bmp" title="Mancubus">
 <img style="border:1px solid #666666" src="imgs\unitBTN33.bmp" title="Spider Mastermind">
 <img style="border:1px solid #666666" src="imgs\unitBTN38.bmp" title="Zombie SuperShotguner">
+<img style="border:1px solid #666666" src="imgs\unitBTN39.bmp" title="Zombie Commando">
+<img style="border:1px solid #666666" src="imgs\unitBTN43.bmp" title="Zombie BFG Marine">
 <img style="border:1px solid #666666" src="imgs\unitBTN83.bmp" title="SuperShotguner">
 <img style="border:1px solid #666666" src="imgs\unitBTN91.bmp" title="Terminator">
 <br>
@@ -4720,7 +4731,7 @@ due to "pain state" effect this unit can be bad againt frequent attacks
 <font color="00FF00">Good against</font>:
 <br>
 <br>
-due to big splash damage - good against big groups of [<font color="FF8C00">BIOLOGICAL</font>] units
+due to big splash damage - good against big groups of [<font color="FF8C00">BIOLOG.</font>] units
 <br><br>
 <font color="FF0000">Bad against</font>:
 <br>

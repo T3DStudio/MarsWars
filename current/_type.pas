@@ -506,7 +506,8 @@ TUID = record
    uid_PainState_upgrV   : integer;
    uid_PainState_upgr    : byte;
 
-   uid_Regen_Base        : integer;
+   uid_Regen_Base,
+   uid_Regen_upgrV       : integer;
    uid_Regen_upgr        : byte;
 
    uid_Armor_upgr1,

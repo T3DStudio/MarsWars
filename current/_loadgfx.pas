@@ -577,9 +577,18 @@ begin
    gfx_SetTransparent(fsurf);
    for x:=0 to fsurf^.w-1 do
    for y:=0 to fsurf^.h-1 do
+   begin
      //if(((x div 3)+(y div 3))mod 2)=0 then
-     if((x+y)mod 4)=0 then
-       pixelColor(fsurf,x,y,c_purple);
+     //if((x+y)mod 4)=0 then
+     //if((y mod 2)=1)then
+     //and(((x div 4) mod 2)=1)then
+      {case (y mod 2) of
+      0 : if(x div 8)mod 3 <>0 then continue;
+      1 :
+      end;  }
+      if((x div 16)mod 3)=(y mod 3)then
+        pixelColor(fsurf,x,y,c_purple);
+   end;
 
    for b10:=false to true do
    for b01:=false to true do
@@ -600,7 +609,7 @@ begin
          if(b21)then draw_sdlsurface(ui_fog_Tiles[x], fog_cw-fog_ds,       -fog_ds,fsurf);
          if(b12)then draw_sdlsurface(ui_fog_Tiles[x],       -fog_ds, fog_cw-fog_ds,fsurf);
 
-         gfx_SetTransparent(ui_fog_Tiles[x],2);
+         gfx_SetTransparent(ui_fog_Tiles[x],0,2);
       end;
    end;
 
@@ -612,7 +621,7 @@ begin
    for x:=0 to 4 do
    for y:=0 to 4 do
      draw_sdlsurface(ui_fog_TileFx5,x*fog_cw,y*fog_cw,ui_fog_Tiles[0]);
-   gfx_SetTransparent(ui_fog_TileFx5,2);
+   gfx_SetTransparent(ui_fog_TileFx5,0,2);
 end;
 
 procedure gfx_MakeScoreSurface;

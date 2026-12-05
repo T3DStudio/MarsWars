@@ -1189,7 +1189,7 @@ begin
         AddLineUnitDocHint(str_ui_Tab[tab_Upgrades]+':');
         AddLineUnitDocHint(str_DocUpgradeLine('- '+str_doc_UpgrArmor    ,uid_Armor_upgr1      ,uid_Armor_upgrV       ));
         AddLineUnitDocHint(str_DocUpgradeLine('- '+str_doc_UpgrArmor    ,uid_Armor_upgr2      ,uid_Armor_upgrV       ));
-        AddLineUnitDocHint(str_DocUpgradeLine('- '+str_doc_UpgrRegen    ,uid_Regen_upgr       ,BaseRegen1            ));
+        AddLineUnitDocHint(str_DocUpgradeLine('- '+str_doc_UpgrRegen    ,uid_Regen_upgr       ,uid_Regen_upgrV       ));
         AddLineUnitDocHint(str_DocUpgradeLine('- '+str_doc_UpgrSpeed    ,uid_MSpeed_upgr      ,uid_MSpeed_upgrV      ));
         AddLineUnitDocHint(str_DocUpgradeLine('- '+str_doc_UpgrPainS    ,uid_PainState_upgr   ,uid_PainState_upgrV   ));
         AddLineUnitDocHint(str_DocUpgradeLine('- '+str_doc_UpgrSightR   ,uid_SightR_upgr      ,uid_SightR_upgrV      ));

@@ -203,7 +203,7 @@ begin
 end;
 UID_Demon:
 begin
-   uid_AnimStepWalk :=15;
+   uid_AnimStepWalk :=16;
    uid_AnimStepDeath:=9;
    setMWSModel  (0,@spr_demon);
    setCommandSND(snd_demon_ready,snd_hell_move,snd_demon_ready,snd_hell_pain,snd_hell_move);
