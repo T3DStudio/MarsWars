@@ -1322,7 +1322,7 @@ end;
 UID_UACDron:
 begin
    uid_MaxHits1        := 1000;
-   uid_req_EnergyLevel := 200;
+   uid_req_EnergyLevel := 250;
    uid_r               := 14;
    uid_MSpeed_Base     := 15;
    uid_MSpeed_Upgr     := upgr_uac_MechSpeed;
@@ -1330,7 +1330,7 @@ begin
    uid_SightR_upgr     := upgr_uac_UnitSightR;
    uid_SightR_Base     := 200;
    uid_uibtn           := 9;
-   uid_ProdTimeSec     := ptime1;
+   uid_ProdTimeSec     := ptime1-ptimeq;
    uid_CanAttack       := true;
    uid_ismech          := true;
    uid_islight         := true;

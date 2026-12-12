@@ -182,6 +182,14 @@ function net_LastinPort:word    ;begin net_LastinPort:=net_buffer^.address.port;
 
 ////////////////////////////////////////////////////////////////////////////////
 
+function c2ip(c:cardinal):shortstring;
+begin
+   c2ip:=b2s (c and $000000FF)
+    +'.'+b2s((c and $0000FF00) shr 8 )
+    +'.'+b2s((c and $00FF0000) shr 16)
+    +'.'+b2s((c and $FF000000) shr 24);
+end;
+
 {$IFDEF _FULLGAME}
 
 procedure menu_GetServerPort;
@@ -215,14 +223,6 @@ begin
          else exit;
    if(isip<>nil)then isip^:=true;
    ip2c:=cardinal((@e)^);
-end;
-
-function c2ip(c:cardinal):shortstring;
-begin
-   c2ip:=b2s (c and $000000FF)
-    +'.'+b2s((c and $0000FF00) shr 8 )
-    +'.'+b2s((c and $00FF0000) shr 16)
-    +'.'+b2s((c and $FF000000) shr 24);
 end;
 
 function DNSCache_Find(dns:shortstring;pip:pcardinal):boolean;

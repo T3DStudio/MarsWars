@@ -74,6 +74,7 @@ begin
    str_team                       := 'Team';
    str_srace                      := 'Race';
    str_ping                       := 'Ping';
+   str_IP                         := 'IP';
 
    str_ps_AI                      := 'AI';
    str_ps_Hum                     := 'Hum.';
@@ -183,13 +184,14 @@ begin
    GotoXY(1,ded_logY);
 end;
 
-procedure dedicated_Line5(pY:byte;
+procedure dedicated_Line6(pY:byte;
                           s1:shortstring;x1:byte;
                           s2:shortstring;x2:byte;
                           s3:shortstring;x3:byte;
                           s4:shortstring;x4:byte;
                           s5:shortstring;x5:byte;
-                          s6:shortstring;x6:byte);
+                          s6:shortstring;x6:byte;
+                          s7:shortstring;x7:byte);
 var s: shortstring;
 procedure ss(sp:pshortstring;x:byte);
 var i,t:byte;
@@ -214,6 +216,7 @@ begin
    if(x4>0)then ss(@s4,x4);
    if(x5>0)then ss(@s5,x5);
    if(x6>0)then ss(@s6,x6);
+   if(x7>0)then ss(@s7,x7);
    writeln(s);
    GotoXY(1,ded_logY);
 end;
@@ -226,14 +229,21 @@ begin
    with g_PlayersTemp[p] do
      if(state=ps_human)then PlayerGetPINGStr:=w2s(net_ping);
 end;
+function PlayerGetIP:shortstring;
+begin
+   PlayerGetIP:='';
+   with g_PlayersGame[p] do
+   with g_PlayersTemp[p] do
+     if(state=ps_human)then PlayerGetIP:=c2ip(net_ip)+':'+w2s(swap(net_port));
+end;
 begin
    with g_PlayersGame[p] do
      if(state=ps_none)
-     then   dedicated_Line5(pY,b2s(p+1),1,player_GetStateString(p),3,name,11,'',29,'',39,'',49)
+     then   dedicated_Line6(pY,b2s(p+1),1,player_GetStateString(p),3,name,11,'',29,'',39,'',49,'',0)
      else
        if(isobserver)
-       then dedicated_Line5(pY,b2s(p+1),1,player_GetStateString(p),3,name,11,str_observer   ,29, ''         ,39, PlayerGetPINGStr,49)
-       else dedicated_Line5(pY,b2s(p+1),1,player_GetStateString(p),3,name,11,str_race[mrace],29, b2s(team+1),39, PlayerGetPINGStr,49);
+       then dedicated_Line6(pY,b2s(p+1),1,player_GetStateString(p),3,name,11,str_observer   ,29, ''         ,39, PlayerGetPINGStr,49,PlayerGetIP,55)
+       else dedicated_Line6(pY,b2s(p+1),1,player_GetStateString(p),3,name,11,str_race[mrace],29, b2s(team+1),39, PlayerGetPINGStr,49,PlayerGetIP,55);
 end;
 
 function Dedicated_GameStatusStr:shortstring;
@@ -277,14 +287,14 @@ begin
       0 : dedicated_Line1(1 ,str_wcaption+' '+str_copyright+str_net_UDPPort+w2s(net_ServerPort));
       2 : dedicated_Line1(2 ,str_gstat_Status+Dedicated_GameStatusStr);
       4 : dedicated_Line1(3 ,str_Caption_GOptions);
-      6 : dedicated_Line5(4 ,str_GO_FixedStarts   ,1, str_GO_AISlots,22, str_GO_NewObservers,40, str_SR_RecordGames,72,'',55,'',70);
-      8 : dedicated_Line5(5 ,b2c[g_FixedPositions],1, g_AISlotsStr  ,22, b2c[g_NewObservers],40, b2c[rpls_Record]  ,72,'',55,'',70);
+      6 : dedicated_Line6(4 ,str_GO_FixedStarts   ,1, str_GO_AISlots,22, str_GO_NewObservers,40, str_SR_RecordGames,72,'',55,'',70,'',70);
+      8 : dedicated_Line6(5 ,b2c[g_FixedPositions],1, g_AISlotsStr  ,22, b2c[g_NewObservers],40, b2c[rpls_Record]  ,72,'',55,'',70,'',70);
       10: dedicated_Line1(6 );
       12: dedicated_Line1(7 ,str_Caption_Map);
-      14: dedicated_Line5(8 ,str_map_Scenario               ,1, str_map_Generators                 ,15, str_map_Seed ,30, str_map_Size  ,45, str_map_Template               ,55, str_map_Symmetry               ,70);
-      16: dedicated_Line5(9 ,str_map_ScenarioL[map_scenario],1, str_map_GeneratorsL[map_generatorT],15, c2s(map_seed),30, i2s(map_Size1),45, str_map_TemplateL[map_Template],55, str_map_SymmetryL[map_symmetry],70);
+      14: dedicated_Line6(8 ,str_map_Scenario               ,1, str_map_Generators                 ,15, str_map_Seed ,30, str_map_Size  ,45, str_map_Template               ,55, str_map_Symmetry               ,70,'',70);
+      16: dedicated_Line6(9 ,str_map_ScenarioL[map_scenario],1, str_map_GeneratorsL[map_generatorT],15, c2s(map_seed),30, i2s(map_Size1),45, str_map_TemplateL[map_Template],55, str_map_SymmetryL[map_symmetry],70,'',70);
       18: dedicated_Line1(10);
-      20: dedicated_Line5(11,'#',1,str_State                ,3, str_Player,11,str_srace,29,str_team ,39, str_ping,49);   // captions
+      20: dedicated_Line6(11,'#',1,str_State                ,3, str_Player,11,str_srace,29,str_team ,39, str_ping,49,str_IP,55);   // captions
       22: PlayerDataLine(12,0);
       24: PlayerDataLine(13,1);
       26: PlayerDataLine(14,2);

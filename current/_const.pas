@@ -205,7 +205,7 @@ g_GameStartTime        = fr_fps1*5+fr_fps1-1;
 //  BASE STRINGS
 //
 
-str_version            = 'v54rc3';
+str_version            = 'v54.1';
 str_gcaption           = 'MarsWars: HELL & UAC';
 str_wcaption           : shortstring = str_gcaption+', '+str_version+#0;
 str_copyright          : shortstring = 'TGA[T3DStudio] (c) 2016-2026';
@@ -343,7 +343,7 @@ Quality2Units             : array[0..net_MaxQuality] of byte = (15,35 ,55 ,75 ,9
 
 TTLMaxClientLobby         = fr_fps1*10;
 TTLMaxClientGame          = fr_fps1*60;
-TTLServer                 = fr_fpsh;
+TTLServer                 = fr_fps1;
 
 net_MaxPing               = word.MaxValue-fr_FrameMS;
 

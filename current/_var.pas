@@ -1753,6 +1753,7 @@ str_State,
 str_team,
 str_srace,
 str_ping,
+str_IP,
 
 str_ps_AI,
 str_ps_Hum,

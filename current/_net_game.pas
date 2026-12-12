@@ -61,7 +61,7 @@ begin
        if(state=PS_human)and(not isobserver)and(not isdefeated)then
        begin
           c_players+=1;
-          if(net_ttl>=fr_fps1)then c_out+=1;
+          if(net_ttl>=TTLServer)then c_out+=1;
        end;
    net_PlayersCheckTTL:=(c_out>0)and(c_players>0);
 end;

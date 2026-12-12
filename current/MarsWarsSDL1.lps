@@ -13,25 +13,26 @@
       </Unit0>
       <Unit1>
         <Filename Value="_const.pas"/>
+        <IsVisibleTab Value="True"/>
         <EditorIndex Value="2"/>
-        <TopLine Value="763"/>
-        <CursorPos Y="777"/>
+        <TopLine Value="203"/>
+        <CursorPos X="57" Y="219"/>
         <UsageCount Value="100"/>
         <Loaded Value="True"/>
       </Unit1>
       <Unit2>
         <Filename Value="_type.pas"/>
         <EditorIndex Value="3"/>
-        <TopLine Value="496"/>
-        <CursorPos X="19" Y="510"/>
+        <TopLine Value="679"/>
+        <CursorPos X="10" Y="696"/>
         <UsageCount Value="100"/>
         <Loaded Value="True"/>
       </Unit2>
       <Unit3>
         <Filename Value="_var.pas"/>
         <EditorIndex Value="4"/>
-        <TopLine Value="164"/>
-        <CursorPos X="146" Y="183"/>
+        <TopLine Value="1740"/>
+        <CursorPos X="7" Y="1756"/>
         <UsageCount Value="100"/>
         <Loaded Value="True"/>
       </Unit3>
@@ -94,7 +95,7 @@
       <Unit11>
         <Filename Value="_menu.pas"/>
         <EditorIndex Value="42"/>
-        <TopLine Value="1448"/>
+        <TopLine Value="1627"/>
         <CursorPos X="6" Y="1470"/>
         <UsageCount Value="100"/>
         <Loaded Value="True"/>
@@ -150,16 +151,16 @@
       <Unit18>
         <Filename Value="_net_com.pas"/>
         <EditorIndex Value="10"/>
-        <TopLine Value="9"/>
-        <CursorPos X="55" Y="23"/>
+        <TopLine Value="161"/>
+        <CursorPos X="10" Y="181"/>
         <UsageCount Value="100"/>
         <Loaded Value="True"/>
       </Unit18>
       <Unit19>
         <Filename Value="_net_game.pas"/>
         <EditorIndex Value="38"/>
-        <TopLine Value="692"/>
-        <CursorPos X="62" Y="687"/>
+        <TopLine Value="772"/>
+        <CursorPos X="76" Y="803"/>
         <UsageCount Value="100"/>
         <Loaded Value="True"/>
       </Unit19>
@@ -230,8 +231,8 @@
       <Unit28>
         <Filename Value="_ded.pas"/>
         <EditorIndex Value="37"/>
-        <TopLine Value="268"/>
-        <CursorPos X="115" Y="288"/>
+        <TopLine Value="227"/>
+        <CursorPos X="47" Y="236"/>
         <UsageCount Value="102"/>
         <Loaded Value="True"/>
       </Unit28>
@@ -270,8 +271,8 @@
       <Unit33>
         <Filename Value="_objects_main_data.pas"/>
         <EditorIndex Value="11"/>
-        <TopLine Value="334"/>
-        <CursorPos X="47" Y="346"/>
+        <TopLine Value="309"/>
+        <CursorPos X="70" Y="321"/>
         <UsageCount Value="159"/>
         <Loaded Value="True"/>
       </Unit33>
@@ -347,9 +348,8 @@
       </Unit42>
       <Unit43>
         <Filename Value="_main.pas"/>
-        <IsVisibleTab Value="True"/>
         <EditorIndex Value="1"/>
-        <CursorPos X="5" Y="6"/>
+        <CursorPos X="3" Y="6"/>
         <UsageCount Value="110"/>
         <Loaded Value="True"/>
       </Unit43>
@@ -364,124 +364,124 @@
     </Units>
     <JumpHistory Count="30" HistoryIndex="29">
       <Position1>
-        <Filename Value="_campaings.pas"/>
-        <Caret Line="813" Column="28" TopLine="787"/>
-      </Position1>
-      <Position2>
-        <Filename Value="_campaings.pas"/>
-        <Caret Line="873" Column="28" TopLine="847"/>
-      </Position2>
-      <Position3>
-        <Filename Value="_campaings.pas"/>
-        <Caret Line="1039" Column="28" TopLine="1013"/>
-      </Position3>
-      <Position4>
-        <Filename Value="_campaings.pas"/>
-        <Caret Line="1104" Column="28" TopLine="1078"/>
-      </Position4>
-      <Position5>
-        <Filename Value="_campaings.pas"/>
-        <Caret Line="872" Column="79" TopLine="856"/>
-      </Position5>
-      <Position6>
-        <Filename Value="_objects_main_data.pas"/>
-        <Caret Line="360" Column="62" TopLine="331"/>
-      </Position6>
-      <Position7>
-        <Filename Value="_loadgfx.pas"/>
-        <Caret Line="875" Column="52" TopLine="829"/>
-      </Position7>
-      <Position8>
-        <Filename Value="_loadgfx.pas"/>
-        <Caret Line="581" Column="22" TopLine="592"/>
-      </Position8>
-      <Position9>
-        <Filename Value="_loadgfx.pas"/>
-        <Caret Line="587" Column="33" TopLine="569"/>
-      </Position9>
-      <Position10>
-        <Filename Value="_loadgfx.pas"/>
-        <Caret Line="590" Column="7" TopLine="567"/>
-      </Position10>
-      <Position11>
-        <Filename Value="_campaings.pas"/>
-        <Caret Line="881" Column="21" TopLine="868"/>
-      </Position11>
-      <Position12>
-        <Filename Value="_campaings.pas"/>
-        <Caret Line="885" Column="53" TopLine="858"/>
-      </Position12>
-      <Position13>
-        <Filename Value="_missiles.pas"/>
-        <Caret Line="323" Column="85" TopLine="321"/>
-      </Position13>
-      <Position14>
-        <Filename Value="_missiles.pas"/>
-        <Caret Line="36" Column="14" TopLine="20"/>
-      </Position14>
-      <Position15>
-        <Filename Value="_missiles.pas"/>
-        <Caret Line="44" Column="14" TopLine="20"/>
-      </Position15>
-      <Position16>
-        <Filename Value="_missiles.pas"/>
-        <Caret Line="101" Column="14" TopLine="74"/>
-      </Position16>
-      <Position17>
-        <Filename Value="_objects_main_data.pas"/>
-        <Caret Line="811" Column="210" TopLine="793"/>
-      </Position17>
-      <Position18>
-        <Filename Value="_loadgfx.pas"/>
-        <Caret Line="605" Column="53" TopLine="570"/>
-      </Position18>
-      <Position19>
-        <Filename Value="_objects_main_data.pas"/>
-        <Caret Line="327" Column="28" TopLine="314"/>
-      </Position19>
-      <Position20>
-        <Filename Value="_units.pas"/>
-        <Caret Line="766" Column="181" TopLine="759"/>
-      </Position20>
-      <Position21>
-        <Filename Value="_units.pas"/>
-        <Caret Line="2418" Column="45" TopLine="2395"/>
-      </Position21>
-      <Position22>
-        <Filename Value="_units.pas"/>
-        <Caret Line="2419" Column="65" TopLine="2395"/>
-      </Position22>
-      <Position23>
-        <Filename Value="_units.pas"/>
-        <Caret Line="2418" Column="45" TopLine="2395"/>
-      </Position23>
-      <Position24>
-        <Filename Value="_units.pas"/>
-        <Caret Line="2419" Column="65" TopLine="2395"/>
-      </Position24>
-      <Position25>
-        <Filename Value="_strings.pas"/>
-        <Caret Line="661" Column="55" TopLine="655"/>
-      </Position25>
-      <Position26>
         <Filename Value="_strings.pas"/>
         <Caret Line="1192" Column="88" TopLine="1160"/>
-      </Position26>
-      <Position27>
+      </Position1>
+      <Position2>
         <Filename Value="_objects_main_data.pas"/>
         <Caret Line="320" Column="43" TopLine="314"/>
-      </Position27>
-      <Position28>
+      </Position2>
+      <Position3>
         <Filename Value="_objects_main_data.pas"/>
         <Caret Line="328" Column="18" TopLine="314"/>
-      </Position28>
-      <Position29>
+      </Position3>
+      <Position4>
         <Filename Value="_objects_main_data.pas"/>
         <Caret Line="357" Column="18" TopLine="334"/>
-      </Position29>
-      <Position30>
+      </Position4>
+      <Position5>
         <Filename Value="_objects_main_data.pas"/>
         <Caret Line="359" Column="40" TopLine="334"/>
+      </Position5>
+      <Position6>
+        <Filename Value="_net_game.pas"/>
+        <Caret Line="687" Column="62" TopLine="402"/>
+      </Position6>
+      <Position7>
+        <Filename Value="_ded.pas"/>
+        <Caret Line="289" Column="25" TopLine="258"/>
+      </Position7>
+      <Position8>
+        <Filename Value="_ded.pas"/>
+        <Caret Line="231" Column="15" TopLine="212"/>
+      </Position8>
+      <Position9>
+        <Filename Value="_ded.pas"/>
+        <Caret Line="229" Column="21" TopLine="218"/>
+      </Position9>
+      <Position10>
+        <Filename Value="_ded.pas"/>
+        <Caret Line="231" Column="56" TopLine="222"/>
+      </Position10>
+      <Position11>
+        <Filename Value="_ded.pas"/>
+        <Caret Line="241" Column="28" TopLine="222"/>
+      </Position11>
+      <Position12>
+        <Filename Value="_ded.pas"/>
+        <Caret Line="244" Column="28" TopLine="222"/>
+      </Position12>
+      <Position13>
+        <Filename Value="_ded.pas"/>
+        <Caret Line="245" Column="28" TopLine="222"/>
+      </Position13>
+      <Position14>
+        <Filename Value="_ded.pas"/>
+        <Caret Line="285" Column="101" TopLine="266"/>
+      </Position14>
+      <Position15>
+        <Filename Value="_ded.pas"/>
+        <Caret Line="289" Column="26" TopLine="266"/>
+      </Position15>
+      <Position16>
+        <Filename Value="_ded.pas"/>
+        <Caret Line="290" Column="26" TopLine="275"/>
+      </Position16>
+      <Position17>
+        <Filename Value="_ded.pas"/>
+        <Caret Line="289" Column="53" TopLine="275"/>
+      </Position17>
+      <Position18>
+        <Filename Value="_ded.pas"/>
+        <Caret Line="290" Column="26" TopLine="275"/>
+      </Position18>
+      <Position19>
+        <Filename Value="_ded.pas"/>
+        <Caret Line="293" Column="26" TopLine="275"/>
+      </Position19>
+      <Position20>
+        <Filename Value="_ded.pas"/>
+        <Caret Line="294" Column="26" TopLine="275"/>
+      </Position20>
+      <Position21>
+        <Filename Value="_ded.pas"/>
+        <Caret Line="289" Column="105" TopLine="275"/>
+      </Position21>
+      <Position22>
+        <Filename Value="_ded.pas"/>
+        <Caret Line="290" Column="26" TopLine="275"/>
+      </Position22>
+      <Position23>
+        <Filename Value="_ded.pas"/>
+        <Caret Line="293" Column="26" TopLine="275"/>
+      </Position23>
+      <Position24>
+        <Filename Value="_ded.pas"/>
+        <Caret Line="294" Column="26" TopLine="275"/>
+      </Position24>
+      <Position25>
+        <Filename Value="_ded.pas"/>
+        <Caret Line="296" Column="26" TopLine="275"/>
+      </Position25>
+      <Position26>
+        <Filename Value="_ded.pas"/>
+        <Caret Line="186" Column="21" TopLine="280"/>
+      </Position26>
+      <Position27>
+        <Filename Value="_ded.pas"/>
+        <Caret Line="298" Column="25" TopLine="221"/>
+      </Position27>
+      <Position28>
+        <Filename Value="_net_game.pas"/>
+        <Caret Line="216" Column="40" TopLine="206"/>
+      </Position28>
+      <Position29>
+        <Filename Value="_net_game.pas"/>
+        <Caret Line="272" Column="120" TopLine="260"/>
+      </Position29>
+      <Position30>
+        <Filename Value="_net_game.pas"/>
+        <Caret Line="393" Column="91" TopLine="361"/>
       </Position30>
     </JumpHistory>
     <RunParams>
