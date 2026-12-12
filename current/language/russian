@@ -972,7 +972,8 @@ tc_docbr
 '- Monolith Productions за игру "BLOOD";'
 '- cybermind aka Mistranger за игру "DoomWars";'
 '- Doom Hacker за игру "Doom: The Battle For Mars";'
-'- Bertie Butts за фон меню.'
+'- BertieButts за фон меню;'
+'- NekoRanger, Jet, BertieButts, Am$ek, marat за тестирование.'
 tc_docbr
 'Голоса юнитов:'+tc_default+tc_doccpt
 '- Jake Crusher - Shotgunner, Super Shotgunner;'

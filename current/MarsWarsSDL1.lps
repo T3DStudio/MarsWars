@@ -13,7 +13,6 @@
       </Unit0>
       <Unit1>
         <Filename Value="_const.pas"/>
-        <IsVisibleTab Value="True"/>
         <EditorIndex Value="2"/>
         <TopLine Value="203"/>
         <CursorPos X="57" Y="219"/>
@@ -348,8 +347,9 @@
       </Unit42>
       <Unit43>
         <Filename Value="_main.pas"/>
+        <IsVisibleTab Value="True"/>
         <EditorIndex Value="1"/>
-        <CursorPos X="3" Y="6"/>
+        <CursorPos X="5" Y="6"/>
         <UsageCount Value="110"/>
         <Loaded Value="True"/>
       </Unit43>

@@ -969,7 +969,8 @@ tc_docbr
 '- Monolith Productions for "BLOOD" game;'
 '- cybermind aka Mistranger for "DoomWars" game;'
 '- Doom Hacker for "Doom: The Battle For Mars" game;'
-'- Bertie Butts for main menu background image.'
+'- BertieButts for main menu background image;'
+'- NekoRanger, Jet, BertieButts, Am$ek, marat for testing.'
 tc_docbr
 'Unit voices:'+tc_default+tc_doccpt
 '- Jake Crusher - Shotgunner, Super Shotgunner;'
